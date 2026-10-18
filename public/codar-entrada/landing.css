@@ -421,8 +421,24 @@ body {
     font-size: 11px;
 }
 
-.teach-features i {
+.teach-features iconify-icon {
     color: var(--landing-blue);
+}
+
+.teach-features li:nth-child(4n + 1) iconify-icon {
+    color: #2563eb;
+}
+
+.teach-features li:nth-child(4n + 2) iconify-icon {
+    color: #7c3aed;
+}
+
+.teach-features li:nth-child(4n + 3) iconify-icon {
+    color: #0f9d75;
+}
+
+.teach-features li:nth-child(4n) iconify-icon {
+    color: #d97706;
 }
 
 .service-icon {
@@ -432,6 +448,26 @@ body {
     background: #eaf2fc;
     color: var(--landing-blue);
     box-shadow: none;
+}
+
+.service-card:nth-child(4n + 1) .service-icon {
+    color: #2563eb;
+    background: #eaf2fc;
+}
+
+.service-card:nth-child(4n + 2) .service-icon {
+    color: #7c3aed;
+    background: #f2edff;
+}
+
+.service-card:nth-child(4n + 3) .service-icon {
+    color: #0f9d75;
+    background: #e8f7f1;
+}
+
+.service-card:nth-child(4n) .service-icon {
+    color: #d97706;
+    background: #fff4df;
 }
 
 .avm-banner {

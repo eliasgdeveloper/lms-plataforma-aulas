@@ -5,16 +5,16 @@
     
     <!-- ===== BREADCRUMB ===== -->
     <div class="mb-6 text-sm text-gray-600">
-        <a href="{{ route('admin.usuarios.index') }}" class="text-blue-600 hover:underline"><i class="fa-solid fa-users" aria-hidden="true"></i> Usuários</a>
+        <a href="{{ route('admin.usuarios.index') }}" class="text-blue-600 hover:underline"><iconify-icon icon="solar:users-group-rounded-linear" aria-hidden="true"></iconify-icon> Usuários</a>
         <span class="mx-2">/</span>
         <a href="{{ route('admin.usuarios.show', $user) }}" class="text-blue-600 hover:underline">{{ $user->name }}</a>
         <span class="mx-2">/</span>
-        <span class="text-gray-900 font-semibold"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</span>
+        <span class="text-gray-900 font-semibold"><iconify-icon icon="solar:pen-2-linear" aria-hidden="true"></iconify-icon> Editar</span>
     </div>
 
     <!-- ===== HEADER ===== -->
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar Usuário</h1>
+        <h1 class="text-3xl font-bold text-gray-900"><iconify-icon icon="solar:pen-2-linear" aria-hidden="true"></iconify-icon> Editar Usuário</h1>
         <p class="text-gray-600 mt-2">
             Atualize as informações de <strong>{{ $user->name }}</strong>
         </p>
@@ -27,7 +27,7 @@
         @if ($errors->any())
             <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
                 <div class="flex items-start gap-2">
-                    <span class="text-2xl"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i></span>
+                    <span class="text-2xl"><iconify-icon icon="solar:close-circle-linear" aria-hidden="true"></iconify-icon></span>
                     <div>
                         <h3 class="font-semibold text-red-800">Erros ao salvar</h3>
                         <ul class="list-disc list-inside text-red-700 text-sm mt-2">
@@ -44,7 +44,7 @@
         @if (session('success'))
             <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
                 <div class="flex items-start gap-2">
-                    <span class="text-2xl"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                    <span class="text-2xl"><iconify-icon icon="solar:check-circle-linear" aria-hidden="true"></iconify-icon></span>
                     <div>
                         <h3 class="font-semibold text-green-800">{{ session('success') }}</h3>
                     </div>
@@ -68,7 +68,7 @@
                         <button type="button" 
                                 @click="alert('Upload de avatar virá em breve')"
                                 class="mt-2 px-3 py-1 bg-blue-100 text-blue-600 rounded text-sm font-semibold hover:bg-blue-200 transition">
-                            <i class="fa-solid fa-camera" aria-hidden="true"></i> Alterar Avatar
+                            <iconify-icon icon="solar:camera-linear" aria-hidden="true"></iconify-icon> Alterar Avatar
                         </button>
                     </div>
                 </div>
@@ -76,7 +76,7 @@
                 <!-- ===== NOME ===== -->
                 <div class="md:col-span-2">
                     <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">
-                        <i class="fa-solid fa-user" aria-hidden="true"></i> Nome Completo
+                        <iconify-icon icon="solar:user-rounded-linear" aria-hidden="true"></iconify-icon> Nome Completo
                     </label>
                     <input type="text"
                            id="name"
@@ -93,7 +93,7 @@
                 <!-- ===== EMAIL ===== -->
                 <div class="md:col-span-2">
                     <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
-                        <i class="fa-solid fa-envelope" aria-hidden="true"></i> Email
+                        <iconify-icon icon="solar:letter-linear" aria-hidden="true"></iconify-icon> Email
                     </label>
                     <input type="email"
                            id="email"
@@ -111,7 +111,7 @@
                 <!-- ===== ROLE (PAPEL) ===== -->
                 <div>
                     <label for="role" class="block text-sm font-semibold text-gray-700 mb-2">
-                        <i class="fa-solid fa-list" aria-hidden="true"></i> Papel
+                        <iconify-icon icon="solar:clipboard-list-linear" aria-hidden="true"></iconify-icon> Papel
                     </label>
                     <select id="role"
                             name="role"
@@ -130,7 +130,7 @@
                 <!-- ===== STATUS ===== -->
                 <div>
                     <label for="status" class="block text-sm font-semibold text-gray-700 mb-2">
-                        <i class="fa-solid fa-bolt" aria-hidden="true"></i> Status
+                        <iconify-icon icon="solar:bolt-linear" aria-hidden="true"></iconify-icon> Status
                     </label>
                     <select id="status"
                             name="status"
@@ -147,13 +147,13 @@
 
                 <!-- ===== CAMPOS OPCIONAIS ===== -->
                 <details class="md:col-span-2" open>
-                    <summary class="cursor-pointer font-semibold text-gray-700 mb-4"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Campos Opcionais</summary>
+                    <summary class="cursor-pointer font-semibold text-gray-700 mb-4"><iconify-icon icon="solar:document-text-linear" aria-hidden="true"></iconify-icon> Campos Opcionais</summary>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
                         <!-- Telefone -->
                         <div>
                             <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
-                                <i class="fa-solid fa-phone" aria-hidden="true"></i> Telefone
+                                <iconify-icon icon="solar:smartphone-linear" aria-hidden="true"></iconify-icon> Telefone
                             </label>
                             <input type="tel"
                                    id="phone"
@@ -167,7 +167,7 @@
                         <!-- Bio -->
                         <div class="md:col-span-2">
                             <label for="bio" class="block text-sm font-semibold text-gray-700 mb-2">
-                                <i class="fa-solid fa-comment" aria-hidden="true"></i> Bio
+                                <iconify-icon icon="solar:chat-round-line-linear" aria-hidden="true"></iconify-icon> Bio
                             </label>
                             <textarea id="bio"
                                       name="bio"
@@ -181,7 +181,7 @@
 
                 <!-- ===== SEÇÃO SENHA (Colapsível) ===== -->
                 <details class="md:col-span-2">
-                    <summary class="cursor-pointer font-semibold text-gray-700 mb-4"><i class="fa-solid fa-lock" aria-hidden="true"></i> Alterar Senha</summary>
+                    <summary class="cursor-pointer font-semibold text-gray-700 mb-4"><iconify-icon icon="solar:lock-keyhole-linear" aria-hidden="true"></iconify-icon> Alterar Senha</summary>
                     
                     <div class="space-y-4 mt-4 p-4 bg-gray-50 rounded-md">
                         <p class="text-sm text-gray-600">Deixe em branco para manter a senha atual</p>
@@ -189,7 +189,7 @@
                         <!-- Nova Senha -->
                         <div>
                             <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
-                                <i class="fa-solid fa-lock" aria-hidden="true"></i> Nova Senha
+                                <iconify-icon icon="solar:lock-keyhole-linear" aria-hidden="true"></iconify-icon> Nova Senha
                             </label>
                             <input type="password"
                                    id="password"
@@ -205,7 +205,7 @@
                         <!-- Confirmar Senha -->
                         <div>
                             <label for="password_confirmation" class="block text-sm font-semibold text-gray-700 mb-2">
-                                <i class="fa-solid fa-lock" aria-hidden="true"></i> Confirmar Nova Senha
+                                <iconify-icon icon="solar:lock-keyhole-linear" aria-hidden="true"></iconify-icon> Confirmar Nova Senha
                             </label>
                             <input type="password"
                                    id="password_confirmation"
@@ -218,10 +218,10 @@
 
                 <!-- ===== INFO METADATA ===== -->
                 <div class="md:col-span-2 p-4 bg-gray-50 rounded-md text-sm text-gray-600 space-y-1">
-                    <p><strong><i class="fa-solid fa-calendar" aria-hidden="true"></i> Criado em:</strong> {{ $user->created_at->format('d/m/Y H:i') }}</p>
-                    <p><strong><i class="fa-solid fa-pen" aria-hidden="true"></i> Última atualização:</strong> {{ $user->updated_at->format('d/m/Y H:i') }}</p>
+                    <p><strong><iconify-icon icon="solar:calendar-linear" aria-hidden="true"></iconify-icon> Criado em:</strong> {{ $user->created_at->format('d/m/Y H:i') }}</p>
+                    <p><strong><iconify-icon icon="solar:pen-2-linear" aria-hidden="true"></iconify-icon> Última atualização:</strong> {{ $user->updated_at->format('d/m/Y H:i') }}</p>
                     @if($user->deleted_at)
-                        <p><strong><i class="fa-solid fa-trash" aria-hidden="true"></i> Deletado em:</strong> {{ $user->deleted_at->format('d/m/Y H:i') }}</p>
+                        <p><strong><iconify-icon icon="solar:trash-bin-trash-linear" aria-hidden="true"></iconify-icon> Deletado em:</strong> {{ $user->deleted_at->format('d/m/Y H:i') }}</p>
                     @endif
                 </div>
 
@@ -231,11 +231,11 @@
             <div class="mt-8 flex gap-4 justify-between">
                 <a href="{{ route('admin.usuarios.show', $user) }}" 
                    class="px-6 py-2 bg-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-400 transition">
-                    <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Cancelar
+                    <iconify-icon icon="solar:close-circle-linear" aria-hidden="true"></iconify-icon> Cancelar
                 </a>
                 <button type="submit"
                         class="px-6 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition">
-                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Salvar Alterações
+                    <iconify-icon icon="solar:diskette-linear" aria-hidden="true"></iconify-icon> Salvar Alterações
                 </button>
             </div>
         </form>

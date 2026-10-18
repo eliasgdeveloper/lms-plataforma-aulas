@@ -34,22 +34,22 @@
     <div class="hero-actions">
         @auth
             <a class="cta-primary" href="{{ route('dashboard') }}">
-                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <iconify-icon icon="solar:square-academic-cap-linear" aria-hidden="true"></iconify-icon>
                 Ir para minha área
             </a>
         @else
             <a class="cta-primary" href="{{ route('login') }}">
-                <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                <iconify-icon icon="solar:login-2-linear" aria-hidden="true"></iconify-icon>
                 Entrar na plataforma
             </a>
         @endauth
         <a class="cta-whatsapp" href="https://wa.me/5532998369193" target="_blank" rel="noopener">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <iconify-icon icon="logos:whatsapp-icon" aria-hidden="true"></iconify-icon>
             Falar no WhatsApp
         </a>
         <a class="cta-ghost" href="#em-breve">
             Ver o que vem por aí
-            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            <iconify-icon icon="solar:alt-arrow-down-linear" aria-hidden="true"></iconify-icon>
         </a>
     </div>
     <ul class="offers">

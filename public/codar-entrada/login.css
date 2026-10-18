@@ -586,11 +586,27 @@ body {
     line-height: 1.25;
 }
 
-.teach-features i {
+.teach-features iconify-icon {
     color: var(--gold);
     width: 1em;
     text-align: center;
     flex: 0 0 auto;
+}
+
+.teach-features li:nth-child(4n + 1) iconify-icon {
+    color: #5b8fd0;
+}
+
+.teach-features li:nth-child(4n + 2) iconify-icon {
+    color: #a78bfa;
+}
+
+.teach-features li:nth-child(4n + 3) iconify-icon {
+    color: #34d399;
+}
+
+.teach-features li:nth-child(4n) iconify-icon {
+    color: #fbbf24;
 }
 
 .service-icon {
@@ -602,6 +618,26 @@ body {
     color: var(--navy);
     background: linear-gradient(135deg, var(--gold), #f3e2a8);
     font-size: 18px;
+}
+
+.service-card:nth-child(4n + 1) .service-icon {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.service-card:nth-child(4n + 2) .service-icon {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+.service-card:nth-child(4n + 3) .service-icon {
+    color: #059669;
+    background: #d1fae5;
+}
+
+.service-card:nth-child(4n) .service-icon {
+    color: #b45309;
+    background: #fef3c7;
 }
 
 .avm-banner {
@@ -793,12 +829,12 @@ label {
     margin-bottom: 12px;
 }
 
-.field i {
+.field iconify-icon {
     position: absolute;
     left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: rgba(255, 255, 255, 0.55);
+    color: #8ec5ff;
 }
 
 .field input {

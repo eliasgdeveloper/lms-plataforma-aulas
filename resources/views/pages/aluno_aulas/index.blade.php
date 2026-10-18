@@ -2,7 +2,7 @@
 
 @section('aluno-content')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pages/aluno_aulas/style.css') }}">
+<link rel="stylesheet" href="{{ asset('pages/aluno_aulas/style.css') }}?v=20261017a">
 @endpush
 
 <div class="page-header">

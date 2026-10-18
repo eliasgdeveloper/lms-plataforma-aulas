@@ -1,12 +1,17 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Profile Information') }}
-        </h2>
+        <span class="profile-section__icon profile-section__icon--identity" aria-hidden="true">
+            <iconify-icon icon="solar:user-rounded-linear"></iconify-icon>
+        </span>
+        <div>
+            <h2 class="text-lg font-medium text-gray-900">
+                {{ __('Profile Information') }}
+            </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __("Update your account's profile information and email address.") }}
-        </p>
+            <p class="mt-1 text-sm text-gray-600">
+                {{ __("Update your account's profile information and email address.") }}
+            </p>
+        </div>
     </header>
 
     <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">

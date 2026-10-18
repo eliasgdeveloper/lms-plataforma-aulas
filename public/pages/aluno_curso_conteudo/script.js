@@ -733,7 +733,7 @@ document.addEventListener('DOMContentLoaded', function () {
         wrap.className = 'desafio-win';
         wrap.innerHTML = ''
             + '<div class="desafio-win__card">'
-            +   (badgeUrl ? '<img class="desafio-win__badge" src="' + escapeHtml(badgeUrl) + '" alt="Selo">' : '<div class="desafio-win__icon"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i></div>')
+            +   (badgeUrl ? '<img class="desafio-win__badge" src="' + escapeHtml(badgeUrl) + '" alt="Selo">' : '<div class="desafio-win__icon"><iconify-icon icon="solar:rocket-linear" aria-hidden="true"></iconify-icon></div>')
             +   '<h3>' + escapeHtml(title) + '</h3>'
             +   '<p>' + escapeHtml(body) + '</p>'
             +   '<button type="button" class="btn btn-primary" data-win-close>Continuar a trilha</button>'
@@ -855,7 +855,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         send.textContent = 'Enviar ao juiz';
                         bubble.hidden = false;
                         bubble.className = 'juiz-bubble juiz-bubble--' + (data.mood || (data.ok ? 'pass' : 'almost'));
-                        let inner = '<div class="juiz-bubble__face"><i class="fa-solid ' + (data.ok ? 'fa-face-smile-beam' : (data.mood === 'nudge' ? 'fa-face-smile' : 'fa-face-frown')) + '" aria-hidden="true"></i></div>';
+                        let inner = '<div class="juiz-bubble__face"><iconify-icon icon="solar:' + (data.ok ? 'check-circle-linear' : (data.mood === 'nudge' ? 'chat-round-line-linear' : 'close-circle-linear')) + '" aria-hidden="true"></iconify-icon></div>';
                         inner += '<div><p>' + escapeHtml(data.message || '') + '</p>';
                         if (data.hints && data.hints.length) {
                             inner += '<ul>';

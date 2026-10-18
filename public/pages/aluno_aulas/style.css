@@ -1,22 +1,12 @@
 /* Aluno Aulas Page */
 
 :root {
-    --primary: #2563eb;
-    --text-dark: #1b1b18;
-    --text-light: #706f6c;
-    --bg-light: #fdfdfc;
+    --primary: #1557a6;
+    --text-dark: #14233b;
+    --text-light: #65758b;
+    --bg-light: #f5f8fc;
     --bg-white: #ffffff;
-    --border: #e3e3e0;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text-dark: #ededec;
-        --text-light: #a1a09a;
-        --bg-light: #0a0a0a;
-        --bg-white: #161615;
-        --border: #3e3e3a;
-    }
+    --border: #e2e9f2;
 }
 
 .page-header {
@@ -25,9 +15,10 @@
 
 .page-header h1 {
     font-size: 2rem;
-    font-weight: 700;
-    color: var(--primary);
+    font-weight: 800;
+    color: var(--text-dark);
     margin-bottom: 0.5rem;
+    letter-spacing: -0.04em;
 }
 
 .page-header p {
@@ -44,23 +35,24 @@
 .aula-card {
     background-color: var(--bg-white);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 16px;
     padding: 2rem;
     transition: all 0.3s;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 24px rgba(28, 66, 112, 0.045);
 }
 
 .aula-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(28, 66, 112, 0.1);
+    border-color: #b6cce6;
 }
 
 .aula-card h3 {
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-dark);
     margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
 }
 
 .aula-desc {
@@ -73,7 +65,7 @@
 .btn {
     display: inline-block;
     padding: 0.75rem 1.5rem;
-    border-radius: 6px;
+    border-radius: 10px;
     text-decoration: none;
     font-weight: 600;
     transition: all 0.2s;
@@ -83,13 +75,15 @@
 }
 
 .btn-primary {
-    background-color: var(--primary);
+    background: linear-gradient(135deg, #1557a6, #2874c5);
     color: white;
+    box-shadow: 0 8px 18px rgba(21, 87, 166, 0.17);
 }
 
 .btn-primary:hover {
-    background-color: #1d4ed8;
-    transform: scale(1.05);
+    background: #10467f;
+    box-shadow: 0 12px 24px rgba(21, 87, 166, 0.22);
+    transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {

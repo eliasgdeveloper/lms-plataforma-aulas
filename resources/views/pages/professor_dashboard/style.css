@@ -70,6 +70,22 @@
     margin-bottom: 1rem;
 }
 
+.nav-card:nth-child(4n + 1) .icon {
+    color: #4f46e5;
+}
+
+.nav-card:nth-child(4n + 2) .icon {
+    color: #0891b2;
+}
+
+.nav-card:nth-child(4n + 3) .icon {
+    color: #0f9d75;
+}
+
+.nav-card:nth-child(4n) .icon {
+    color: #d97706;
+}
+
 .nav-card h3 {
     font-size: 1.3rem;
     font-weight: 600;

@@ -3,7 +3,10 @@
 @section('title', config('app.name', 'LMS') . ' - Admin')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('layouts/admin.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('layouts/admin.css') }}?v=20261017c">
 @endpush
 
 @section('content')
@@ -23,22 +26,22 @@
         <nav class="sidebar-nav">
             <a href="{{ route('admin.dashboard') }}" 
                class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i class="fa-solid fa-chart-column icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:chart-2-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Painel
             </a>
             <a href="{{ route('admin.usuarios.index') }}" 
                class="nav-link {{ request()->routeIs('admin.usuarios.index') ? 'active' : '' }}">
-                <i class="fa-solid fa-user icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:user-rounded-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Usuários
             </a>
             <a href="{{ route('admin.cursos') }}" 
                class="nav-link {{ request()->routeIs('admin.cursos') ? 'active' : '' }}">
-                <i class="fa-solid fa-graduation-cap icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:square-academic-cap-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Cursos
             </a>
             <a href="{{ route('admin.configuracoes') }}" 
                class="nav-link {{ request()->routeIs('admin.configuracoes') ? 'active' : '' }}">
-                <i class="fa-solid fa-gear icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:settings-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Configurações
             </a>
         </nav>

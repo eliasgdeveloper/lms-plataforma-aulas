@@ -11,8 +11,8 @@
             password.type = hidden ? "text" : "password";
             toggle.setAttribute("aria-label", hidden ? "Ocultar senha" : "Mostrar senha");
             toggle.innerHTML = hidden
-                ? '<i class="fa-solid fa-eye-slash"></i>'
-                : '<i class="fa-solid fa-eye"></i>';
+                ? '<iconify-icon icon="solar:eye-closed-linear"></iconify-icon>'
+                : '<iconify-icon icon="solar:eye-linear"></iconify-icon>';
         });
     }
 

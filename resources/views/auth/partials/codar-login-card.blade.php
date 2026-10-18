@@ -9,7 +9,7 @@
 
     <label for="email">Usuário ou e-mail</label>
     <div class="field">
-        <i class="fa-solid fa-user"></i>
+        <iconify-icon icon="solar:user-rounded-linear"></iconify-icon>
         <input id="email" name="email" type="text" value="{{ old('email') }}" required autocomplete="username" placeholder="Elias ou seu@email">
     </div>
     @error('email')
@@ -18,10 +18,10 @@
 
     <label for="password">Senha</label>
     <div class="field">
-        <i class="fa-solid fa-lock"></i>
+        <iconify-icon icon="solar:lock-keyhole-linear"></iconify-icon>
         <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Digite sua senha">
         <button class="toggle-pass" type="button" aria-label="Mostrar senha">
-            <i class="fa-solid fa-eye"></i>
+            <iconify-icon icon="solar:eye-linear"></iconify-icon>
         </button>
     </div>
     @error('password')

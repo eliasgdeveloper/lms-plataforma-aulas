@@ -2,35 +2,63 @@
 
 @section('title', 'Mudar papel')
 
+@push('styles')
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('pages/view_as/style.css') }}?v=20261017c">
+@endpush
+
 @section('content')
-<div style="max-width: 640px; margin: 2.5rem auto; padding: 0 1.25rem 3rem;">
-    <h1 style="font-size: 1.8rem; color: #042047; margin-bottom: 0.6rem;">Mudar papel para...</h1>
-    <p style="color: #475569; line-height: 1.5; margin-bottom: 0.4rem;">
+<div class="role-switch-page">
+    <header class="role-switch-heading">
+        <span class="role-switch-heading__icon" aria-hidden="true">
+            <iconify-icon icon="solar:users-group-rounded-linear"></iconify-icon>
+        </span>
+        <div>
+            <h1>Mudar papel para...</h1>
+            <p>
         Escolha um papel para ver a plataforma como essa pessoa vê.
         Sua conta continua sendo <strong>{{ \App\Support\ViewAs::label($realRole) }}</strong>.
         Nada do que você marcar na prévia é gravado, e o progresso do Leandro não muda.
-    </p>
-    <p style="color: #64748b; font-size: 0.92rem; margin-bottom: 1.4rem;">
-        Papel atual da tela: {{ \App\Support\ViewAs::label($effectiveRole) }}.
-    </p>
+            </p>
+        </div>
+    </header>
 
-    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.65rem;">
+    <section class="role-switch-card" aria-label="Papéis disponíveis">
+        <p class="role-switch-current">Papel atual da tela: <strong>{{ \App\Support\ViewAs::label($effectiveRole) }}</strong></p>
+        <div class="role-switch-options">
         @foreach ($roles as $role => $label)
-            <form method="POST" action="{{ route('view-as.update') }}">
+            <form method="POST" action="{{ route('view-as.update') }}" class="role-switch-form">
                 @csrf
                 <input type="hidden" name="role" value="{{ $role }}">
-                <button type="submit" style="min-width: 280px; text-align: left; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid #cbd5e1; background: {{ $effectiveRole === $role ? '#dbeafe' : '#f8fafc' }}; color: #0f172a; font-weight: 700; cursor: pointer;">
-                    {{ $label }}
-                    @if ($realRole === $role)
-                        <span style="font-weight: 500; color: #64748b;"> · seu papel</span>
-                    @endif
+                <button type="submit" class="role-option{{ $effectiveRole === $role ? ' is-current' : '' }}">
+                    @switch($role)
+                        @case('admin')
+                            <iconify-icon icon="solar:settings-linear" class="role-option__icon role-option__icon--admin" aria-hidden="true"></iconify-icon>
+                            @break
+                        @case('professor')
+                            <iconify-icon icon="solar:square-academic-cap-linear" class="role-option__icon role-option__icon--professor" aria-hidden="true"></iconify-icon>
+                            @break
+                        @case('aluno')
+                            <iconify-icon icon="solar:book-2-linear" class="role-option__icon role-option__icon--student" aria-hidden="true"></iconify-icon>
+                                @break
+                            @default
+                            <iconify-icon icon="solar:user-rounded-linear" class="role-option__icon role-option__icon--default" aria-hidden="true"></iconify-icon>
+                    @endswitch
+                    <span class="role-option__label">
+                        <span>{{ $label }}</span>
+                        @if ($realRole === $role)
+                            <small>Seu papel</small>
+                        @endif
+                    </span>
+                    <iconify-icon icon="solar:alt-arrow-right-linear" class="role-option__arrow" aria-hidden="true"></iconify-icon>
                 </button>
             </form>
         @endforeach
-    </div>
+        </div>
+    </section>
 
-    <p style="margin-top: 1.4rem;">
-        <a href="{{ url()->previous() }}" style="color: #1d4ed8;">Cancelar</a>
-    </p>
+    <a href="{{ url()->previous() }}" class="role-switch-cancel">Voltar</a>
 </div>
 @endsection

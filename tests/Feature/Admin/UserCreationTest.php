@@ -43,8 +43,9 @@ class UserCreationTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.usuarios.show', $createdUser))
             ->assertOk()
-            ->assertSee('font-awesome/7.3.1/css/all.css')
-            ->assertSee('fa-solid fa-user', false);
+            ->assertSee('iconify-icon')
+            ->assertSee('solar:user-rounded-linear', false)
+            ->assertDontSee('font-awesome/7.3.1/css/all.css');
     }
 
     public function test_non_admin_cannot_create_user(): void

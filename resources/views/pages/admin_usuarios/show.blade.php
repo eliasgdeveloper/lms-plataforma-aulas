@@ -11,7 +11,7 @@
                     <div style="padding: 20px 24px; border-bottom: 1px solid #cfeedd; background: #ecfff4; border-top-left-radius: 16px; border-top-right-radius: 16px;">
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                             <div style="display: flex; align-items: center; gap: 12px;">
-                                <span style="font-size: 22px;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                                <span style="font-size: 22px;"><iconify-icon icon="solar:check-circle-linear" aria-hidden="true"></iconify-icon></span>
                                 <div>
                                     <p style="font-size: 13px; color: #111; margin: 0;">Cadastro realizado</p>
                                     <h3 style="font-size: 18px; font-weight: 600; color: #111; margin: 2px 0 0 0;">{{ session('success') }}</h3>
@@ -33,9 +33,9 @@
     
     <!-- ===== BREADCRUMB ===== -->
     <div class="mb-6 text-sm text-gray-600">
-        <a href="{{ route('admin.usuarios.index') }}" class="text-blue-600 hover:underline"><i class="fa-solid fa-users" aria-hidden="true"></i> Usuários</a>
+        <a href="{{ route('admin.usuarios.index') }}" class="text-blue-600 hover:underline"><iconify-icon icon="solar:users-group-rounded-linear" aria-hidden="true"></iconify-icon> Usuários</a>
         <span class="mx-2">/</span>
-        <span class="text-gray-900 font-semibold"><i class="fa-solid fa-user" aria-hidden="true"></i> {{ $user->name }}</span>
+        <span class="text-gray-900 font-semibold"><iconify-icon icon="solar:user-rounded-linear" aria-hidden="true"></iconify-icon> {{ $user->name }}</span>
     </div>
 
     <!-- ===== HEADER COM AVATAR ===== -->
@@ -58,18 +58,18 @@
                         $badge = $roleBadges[$user->role] ?? ['bg-gray-100', 'text-gray-800', $user->role];
                     @endphp
                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold {{ $badge[0] }} {{ $badge[1] }}">
-                        <i class="fa-solid {{ match ($user->role) { 'admin' => 'fa-crown', 'professor' => 'fa-chalkboard-user', default => 'fa-user' } }} mr-1" aria-hidden="true"></i>
+                        <iconify-icon icon="{{ match ($user->role) { 'admin' => 'solar:crown-linear', 'professor' => 'solar:presentation-graph-linear', default => 'solar:user-rounded-linear' } }}" class="mr-1" aria-hidden="true"></iconify-icon>
                         {{ $badge[2] }}
                     </span>
 
                     <!-- Status Badge -->
                     @if($user->status === 'active')
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-800">
-                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Ativo
+                            <iconify-icon icon="solar:check-circle-linear" aria-hidden="true"></iconify-icon> Ativo
                         </span>
                     @else
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-800">
-                            <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Inativo
+                            <iconify-icon icon="solar:close-circle-linear" aria-hidden="true"></iconify-icon> Inativo
                         </span>
                     @endif
                 </div>
@@ -84,7 +84,7 @@
 
             <!-- ===== INFORMAÇÕES PESSOAIS ===== -->
             <div class="bg-white rounded-lg shadow-md p-6">
-                <h2 class="text-xl font-bold text-gray-900 mb-4"><i class="fa-solid fa-user" aria-hidden="true"></i> Informações Pessoais</h2>
+                <h2 class="text-xl font-bold text-gray-900 mb-4"><iconify-icon icon="solar:user-rounded-linear" aria-hidden="true"></iconify-icon> Informações Pessoais</h2>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -136,7 +136,7 @@
 
             <!-- ===== INFORMAÇÕES DO SISTEMA ===== -->
             <div class="bg-white rounded-lg shadow-md p-6">
-                <h2 class="text-xl font-bold text-gray-900 mb-4"><i class="fa-solid fa-gear" aria-hidden="true"></i> Informações do Sistema</h2>
+                <h2 class="text-xl font-bold text-gray-900 mb-4"><iconify-icon icon="solar:settings-linear" aria-hidden="true"></iconify-icon> Informações do Sistema</h2>
                 
                 <div class="space-y-3">
                     <div class="flex justify-between items-center">
@@ -177,9 +177,9 @@
                         <p class="text-sm text-gray-600 font-semibold">Email verificado</p>
                         <p class="text-gray-900">
                             @if($user->email_verified_at)
-                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ $user->email_verified_at->format('d/m/Y') }}
+                                <iconify-icon icon="solar:check-circle-linear" aria-hidden="true"></iconify-icon> {{ $user->email_verified_at->format('d/m/Y') }}
                             @else
-                                <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Não verificado
+                                <iconify-icon icon="solar:close-circle-linear" aria-hidden="true"></iconify-icon> Não verificado
                             @endif
                         </p>
                     </div>
@@ -189,7 +189,7 @@
             <!-- ===== ESTATÍSTICAS ===== -->
             @if($user->role === 'aluno' || $user->role === 'professor')
                 <div class="bg-white rounded-lg shadow-md p-6">
-                    <h2 class="text-xl font-bold text-gray-900 mb-4"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estatísticas</h2>
+                    <h2 class="text-xl font-bold text-gray-900 mb-4"><iconify-icon icon="solar:chart-2-linear" aria-hidden="true"></iconify-icon> Estatísticas</h2>
                     
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                         <div class="text-center">
@@ -217,13 +217,13 @@
 
             <!-- ===== AÇÕES RÁPIDAS ===== -->
             <div class="bg-white rounded-lg shadow-md p-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-4"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Ações</h2>
+                <h2 class="text-lg font-bold text-gray-900 mb-4"><iconify-icon icon="solar:bolt-linear" aria-hidden="true"></iconify-icon> Ações</h2>
                 
                 <div class="space-y-2">
                     <!-- Editar -->
                     <a href="{{ route('admin.usuarios.edit', ['usuario' => $user->id]) }}"
                        class="block w-full px-4 py-2 bg-yellow-50 text-yellow-600 hover:bg-yellow-100 rounded-md text-sm font-semibold text-center transition">
-                        <i class="fa-solid fa-pen" aria-hidden="true"></i> Editar Usuário
+                        <iconify-icon icon="solar:pen-2-linear" aria-hidden="true"></iconify-icon> Editar Usuário
                     </a>
 
                     <!-- Alternar Status -->
@@ -231,9 +231,9 @@
                             @click="toggleStatus = true"
                             class="w-full px-4 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-md text-sm font-semibold transition">
                         @if ($user->status === 'active')
-                            <i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Desativar
+                            <iconify-icon icon="solar:close-circle-linear" aria-hidden="true"></iconify-icon> Desativar
                         @else
-                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Ativar
+                            <iconify-icon icon="solar:check-circle-linear" aria-hidden="true"></iconify-icon> Ativar
                         @endif
                     </button>
 
@@ -241,28 +241,28 @@
                     <button type="button"
                             @click="changePwdModal = true"
                             class="w-full px-4 py-2 bg-purple-50 text-purple-600 hover:bg-purple-100 rounded-md text-sm font-semibold transition">
-                        <i class="fa-solid fa-lock" aria-hidden="true"></i> Alterar Senha
+                        <iconify-icon icon="solar:lock-keyhole-linear" aria-hidden="true"></iconify-icon> Alterar Senha
                     </button>
 
                     <!-- Deletar -->
                     <button type="button"
                             @click="deleteModal = true"
                             class="w-full px-4 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-md text-sm font-semibold transition">
-                        <i class="fa-solid fa-trash" aria-hidden="true"></i> Deletar Usuário
+                        <iconify-icon icon="solar:trash-bin-trash-linear" aria-hidden="true"></iconify-icon> Deletar Usuário
                     </button>
                 </div>
             </div>
 
             <!-- ===== AUDIT LOG (Últimas Ações) ===== -->
             <div class="bg-white rounded-lg shadow-md p-6">
-                <h2 class="text-lg font-bold text-gray-900 mb-4"><i class="fa-solid fa-list" aria-hidden="true"></i> Histórico de Ações</h2>
+                <h2 class="text-lg font-bold text-gray-900 mb-4"><iconify-icon icon="solar:clipboard-list-linear" aria-hidden="true"></iconify-icon> Histórico de Ações</h2>
                 
                 <div class="space-y-3">
                     <!-- Último acesso -->
                     <div class="p-3 bg-gray-50 rounded-md">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="font-semibold text-sm text-gray-900"><i class="fa-solid fa-eye" aria-hidden="true"></i> Visualizado</p>
+                                <p class="font-semibold text-sm text-gray-900"><iconify-icon icon="solar:eye-linear" aria-hidden="true"></iconify-icon> Visualizado</p>
                                 <p class="text-xs text-gray-600 mt-1">Há 2 minutos</p>
                             </div>
                             <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded">Info</span>
@@ -273,7 +273,7 @@
                     <div class="p-3 bg-gray-50 rounded-md">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="font-semibold text-sm text-gray-900"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editado</p>
+                                <p class="font-semibold text-sm text-gray-900"><iconify-icon icon="solar:pen-2-linear" aria-hidden="true"></iconify-icon> Editado</p>
                                 <p class="text-xs text-gray-600 mt-1">
                                     @if($user->updated_at)
                                         {{ $user->updated_at->diffForHumans() }}
@@ -290,7 +290,7 @@
                     <div class="p-3 bg-gray-50 rounded-md">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="font-semibold text-sm text-gray-900"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> Criado</p>
+                                <p class="font-semibold text-sm text-gray-900"><iconify-icon icon="solar:magic-stick-3-linear" aria-hidden="true"></iconify-icon> Criado</p>
                                 <p class="text-xs text-gray-600 mt-1">
                                     @if($user->created_at)
                                         {{ $user->created_at->diffForHumans() }}
@@ -321,7 +321,7 @@
     <!-- Modal Deletar Usuário -->
     <div x-show="deleteModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
         <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm">
-            <h3 class="text-lg font-semibold text-red-600 mb-4"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Confirmar Exclusão</h3>
+            <h3 class="text-lg font-semibold text-red-600 mb-4"><iconify-icon icon="solar:danger-triangle-linear" aria-hidden="true"></iconify-icon> Confirmar Exclusão</h3>
             <p class="text-gray-600 mb-2">Tem certeza que deseja deletar o usuário <strong>{{ $user->name }}</strong>?</p>
             <p class="text-sm text-gray-500 mb-6">Os dados serão preservados (soft delete GDPR-compliant).</p>
             <div class="flex gap-4">
@@ -345,7 +345,7 @@
     <!-- Modal Toggle Status -->
     <div x-show="toggleStatus" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
         <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm">
-            <h3 class="text-lg font-semibold text-blue-600 mb-4"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Alterar Status</h3>
+            <h3 class="text-lg font-semibold text-blue-600 mb-4"><iconify-icon icon="solar:bolt-linear" aria-hidden="true"></iconify-icon> Alterar Status</h3>
             <p class="text-gray-600 mb-6">
                 Deseja {{ $user->status === 'active' ? 'desativar' : 'ativar' }} o usuário <strong>{{ $user->name }}</strong>?
             </p>
@@ -370,7 +370,7 @@
     <!-- Modal Change Password -->
     <div x-show="changePwdModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
         <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm">
-            <h3 class="text-lg font-semibold text-purple-600 mb-4"><i class="fa-solid fa-lock" aria-hidden="true"></i> Alterar Senha</h3>
+            <h3 class="text-lg font-semibold text-purple-600 mb-4"><iconify-icon icon="solar:lock-keyhole-linear" aria-hidden="true"></iconify-icon> Alterar Senha</h3>
             <form action="{{ route('admin.usuarios.changePassword', ['usuario' => $user->id]) }}" method="POST">
                 @csrf
                 @method('PATCH')

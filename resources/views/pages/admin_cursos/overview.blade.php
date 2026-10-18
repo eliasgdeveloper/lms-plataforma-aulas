@@ -13,7 +13,7 @@
 
 @section('admin-content')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pages/cursos/style.css') }}">
+<link rel="stylesheet" href="{{ asset('pages/cursos/style.css') }}?v=20261017b">
 @endpush
 
 <section class="courses-page" aria-label="Visao geral dos cursos">

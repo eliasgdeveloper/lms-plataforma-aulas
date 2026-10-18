@@ -1,22 +1,13 @@
 /* Aluno Dashboard Page */
 
 :root {
-    --primary: #2563eb;
-    --text-dark: #1b1b18;
-    --text-light: #706f6c;
-    --bg-light: #fdfdfc;
+    color-scheme: light;
+    --primary: #1557a6;
+    --text-dark: #14233b;
+    --text-light: #65758b;
+    --bg-light: #f5f8fc;
     --bg-white: #ffffff;
-    --border: #e3e3e0;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text-dark: #ededec;
-        --text-light: #a1a09a;
-        --bg-light: #0a0a0a;
-        --bg-white: #161615;
-        --border: #3e3e3a;
-    }
+    --border: #e2e9f2;
 }
 
 .dashboard-hero {
@@ -25,9 +16,10 @@
 
 .dashboard-hero h1 {
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--primary);
     margin-bottom: 0.5rem;
+    letter-spacing: -0.045em;
 }
 
 .dashboard-hero p {
@@ -41,9 +33,10 @@
     gap: 1rem;
     margin-bottom: 2rem;
     padding: 1rem 1.25rem;
-    border-radius: 14px;
+    border-radius: 16px;
     border: 1px solid var(--border);
     background: var(--bg-white);
+    box-shadow: 0 10px 28px rgba(28, 66, 112, 0.045);
 }
 
 .chama-codar__flame {
@@ -94,16 +87,16 @@
 .nav-card {
     background-color: var(--bg-white);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 16px;
     overflow: hidden;
     transition: all 0.3s;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 24px rgba(28, 66, 112, 0.045);
 }
 
 .nav-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(28, 66, 112, 0.1);
+    border-color: #b6cce6;
 }
 
 .nav-card a {
@@ -117,21 +110,44 @@
 }
 
 .nav-card .icon {
-    font-size: 3rem;
+    font-size: 2.5rem;
     margin-bottom: 1rem;
-    display: block;
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 16px;
+    background: #edf4fc;
+    color: #1557a6;
+}
+
+.nav-card:nth-child(4n + 2) .icon {
+    background: #f2edff;
+    color: #7c3aed;
+}
+
+.nav-card:nth-child(4n + 3) .icon {
+    background: #e9f8f2;
+    color: #0f9d75;
+}
+
+.nav-card:nth-child(4n) .icon {
+    background: #fff7e8;
+    color: #d97706;
 }
 
 .nav-card h3 {
     font-size: 1.3rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-dark);
     margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
 }
 
 .nav-card p {
     font-size: 0.9rem;
     color: var(--text-light);
+    line-height: 1.6;
 }
 
 @media (max-width: 768px) {

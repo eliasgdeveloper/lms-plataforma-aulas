@@ -15,9 +15,13 @@ class AuthenticationTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertStatus(200);
-        $response->assertSee('Acesso reservado');
+        $response->assertSee('Acesse sua conta');
         $response->assertSee('Página inicial');
         $response->assertSee('auth-card');
+        $response->assertSee('iconify-icon/3.0.3/iconify-icon.min.js');
+        $response->assertSee('solar:user-rounded-linear', false);
+        $response->assertSee('solar:lock-keyhole-linear', false);
+        $response->assertSee('solar:eye-linear', false);
         $response->assertDontSee('Elias Gomes');
         $response->assertDontSee('wa.me');
     }
@@ -31,6 +35,10 @@ class AuthenticationTest extends TestCase
         $response->assertSee('Elias Gomes');
         $response->assertSee('35+');
         $response->assertSee('Falar no WhatsApp');
+        $response->assertSee('iconify-icon/3.0.3/iconify-icon.min.js');
+        $response->assertSee('solar:square-academic-cap-linear', false);
+        $response->assertSee('logos:whatsapp-icon', false);
+        $response->assertSee('solar:alt-arrow-down-linear', false);
         $response->assertSee(route('login'));
         $response->assertDontSee('name="password"', false);
     }

@@ -58,28 +58,28 @@
     }
 
     var avatars = {
-        starter: "seedling",
-        fox: "user-astronaut",
-        robot: "robot",
-        wizard: "hat-wizard",
-        ninja: "user-ninja",
-        champion: "trophy",
-        star: "star"
+        starter: "leaf-linear",
+        fox: "paw-linear",
+        robot: "cpu-linear",
+        wizard: "magic-stick-3-linear",
+        ninja: "shield-user-linear",
+        champion: "cup-star-linear",
+        star: "star-linear"
     };
 
     var surpriseIcon = {
-        avatar_fox: "user-astronaut",
-        badge_contador: "hashtag",
-        avatar_robot: "robot",
-        badge_indice: "crosshairs",
-        avatar_wizard: "hat-wizard",
-        badge_map: "map",
-        avatar_ninja: "user-ninja",
-        trophy: "trophy",
-        estrela_extra: "star"
+        avatar_fox: "paw-linear",
+        badge_contador: "hashtag-square-linear",
+        avatar_robot: "cpu-linear",
+        badge_indice: "target-linear",
+        avatar_wizard: "magic-stick-3-linear",
+        badge_map: "earth-linear",
+        avatar_ninja: "shield-user-linear",
+        trophy: "cup-star-linear",
+        estrela_extra: "star-linear"
     };
     var iconMarkup = function (icon) {
-        return '<i class="fa-solid fa-' + icon + '" aria-hidden="true"></i>';
+        return '<iconify-icon icon="solar:' + icon + '" aria-hidden="true"></iconify-icon>';
     };
 
     var missaoHooks = {
@@ -247,7 +247,7 @@
         if (!state.extraUnlocked) {
             btn.classList.add("locked");
             btn.disabled = true;
-            els.extraIco.innerHTML = iconMarkup("lock");
+            els.extraIco.innerHTML = iconMarkup("locked");
             els.extraTitle.textContent = "Relatório do Diretor";
             els.extraMeta.textContent = "Bloqueado · termine as 8 missões";
             return;
@@ -256,7 +256,7 @@
         btn.classList.add("unlocked");
         if (state.modoExtra) btn.classList.add("active");
         if (state.extraDone) btn.classList.add("done");
-        els.extraIco.innerHTML = iconMarkup(state.extraDone ? "star" : "lock-open");
+        els.extraIco.innerHTML = iconMarkup(state.extraDone ? "star" : "unlocked");
         els.extraTitle.textContent = data.extra.titulo.replace(/^Desafio Extra · /, "");
         els.extraMeta.textContent = state.extraDone
             ? "Conquistado · " + data.extra.pontos + " pts · pode treinar de novo"
@@ -331,7 +331,7 @@
         els.pontos.textContent = state.pontos + " pts";
         var base = state.concluidas.length + "/" + data.etapas.length + " missões";
         els.progresso.innerHTML = state.extraDone
-            ? base + ' · <i class="fa-solid fa-star" aria-hidden="true"></i> Extra'
+            ? base + ' · <iconify-icon icon="solar:star-linear" aria-hidden="true"></iconify-icon> Extra'
             : base;
         els.avatar.innerHTML = iconMarkup(avatars[state.avatar] || avatars.starter);
     }
@@ -359,8 +359,8 @@
 
         var msg = document.createElement("p");
         msg.className = "feedback-msg";
-        var icon = document.createElement("i");
-        icon.className = "fa-solid " + (warn ? "fa-circle-info" : ok ? "fa-circle-check" : "fa-circle-xmark");
+        var icon = document.createElement("iconify-icon");
+        icon.setAttribute("icon", "solar:" + (warn ? "info-circle-linear" : ok ? "check-circle-linear" : "close-circle-linear"));
         icon.setAttribute("aria-hidden", "true");
         var text = document.createElement("span");
         text.textContent = message || "";
@@ -448,7 +448,7 @@
         var isExtra = !!payload.extra;
         try {
             if (els.modalBox) els.modalBox.classList.toggle("extra-mode", isExtra);
-            els.modalIcon.innerHTML = iconMarkup(surpriseIcon[payload.surpresa] || (isExtra ? "star" : "wand-magic-sparkles"));
+            els.modalIcon.innerHTML = iconMarkup(surpriseIcon[payload.surpresa] || (isExtra ? "star" : "magic-wand"));
             els.modalTitle.textContent = payload.modal_title || (isExtra
                 ? "Desafio Extra conquistado, " + firstName + "!"
                 : "Surpresa pra você, " + firstName + "!");

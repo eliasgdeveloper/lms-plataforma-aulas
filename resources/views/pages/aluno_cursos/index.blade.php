@@ -12,7 +12,7 @@
 @endpush
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pages/cursos/style.css') }}">
+<link rel="stylesheet" href="{{ asset('pages/cursos/style.css') }}?v=20261017a">
 @endpush
 
 @section('aluno-content')

@@ -3,7 +3,10 @@
 @section('title', config('app.name', 'LMS') . ' - Professor')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('layouts/professor.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('layouts/professor.css') }}?v=20261017c">
 @endpush
 
 @section('content')
@@ -23,32 +26,32 @@
         <nav class="sidebar-nav">
                 <a href="{{ route('professor.dashboard') }}"
                     class="nav-link {{ request()->routeIs('professor.dashboard') ? 'active' : '' }}">
-                <i class="fa-solid fa-chart-column icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:chart-2-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Painel
             </a>
                 <a href="{{ route('professor.cursos') }}"
                     class="nav-link {{ request()->routeIs('professor.cursos') ? 'active' : '' }}">
-                     <i class="fa-solid fa-book icon" aria-hidden="true"></i>
+                     <iconify-icon icon="solar:book-2-linear" class="icon" aria-hidden="true"></iconify-icon>
                      Cursos
                 </a>
                 <a href="{{ route('professor.aulas') }}"
                     class="nav-link {{ request()->routeIs('professor.aulas') ? 'active' : '' }}">
-                <i class="fa-solid fa-pen icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:pen-2-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Criar Aula
             </a>
                 <a href="{{ route('professor.materiais') }}"
                     class="nav-link {{ request()->routeIs('professor.materiais') ? 'active' : '' }}">
-                <i class="fa-solid fa-upload icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:upload-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Postar Material
             </a>
                 <a href="{{ route('professor.alunos') }}"
                     class="nav-link {{ request()->routeIs('professor.alunos') ? 'active' : '' }}">
-                <i class="fa-solid fa-users icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:users-group-rounded-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Acompanhar Alunos
             </a>
                 <a href="{{ route('view-as.edit') }}"
                     class="nav-link {{ request()->routeIs('view-as.edit') ? 'active' : '' }}">
-                <i class="fa-solid fa-eye icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:eye-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Mudar papel
             </a>
         </nav>

@@ -3,7 +3,7 @@
 @section('title', 'Curso - ' . $curso->titulo)
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pages/aluno_curso_conteudo/style.css') }}?v=20261015g">
+<link rel="stylesheet" href="{{ asset('pages/aluno_curso_conteudo/style.css') }}?v=20261017a">
 @endpush
 
 @section('content')

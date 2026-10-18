@@ -3,7 +3,7 @@
 @section('title', 'Minha Página')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pages/minha_pagina/style.css') }}">
+<link rel="stylesheet" href="{{ asset('pages/minha_pagina/style.css') }}?v=20261017a">
 @endpush
 
 @section('content')

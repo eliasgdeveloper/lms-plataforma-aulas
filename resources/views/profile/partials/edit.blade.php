@@ -1,7 +1,10 @@
-<link rel="stylesheet" href="{{ asset('pages/profile/style.css') }}">
+<link rel="stylesheet" href="{{ asset('pages/profile/style.css') }}?v=20261017b">
 
 <div class="profile-container">
-    <h1>{{ __('Profile') }}</h1>
+    <header class="profile-heading">
+        <h1>{{ __('Profile') }}</h1>
+        <p>Gerencie seus dados, mantenha sua conta segura e controle suas preferências.</p>
+    </header>
 
     <div class="profile-sections">
         <section class="profile-section">

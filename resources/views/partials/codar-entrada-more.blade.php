@@ -31,7 +31,7 @@
         <div class="service-grid">
             <article class="service-card service-card--featured reveal">
                 <div class="service-card__top">
-                    <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></div>
+                    <div class="service-icon" aria-hidden="true"><iconify-icon icon="solar:laptop-minimalistic-linear"></iconify-icon></div>
                     <div>
                         <h3>Cursos de programação</h3>
                         <p>
@@ -41,40 +41,40 @@
                     </div>
                 </div>
                 <ul class="teach-features" aria-label="Materiais e metodologias de ensino">
-                    <li><i class="fa-solid fa-video" aria-hidden="true"></i> Aulas ao vivo</li>
-                    <li><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Aulas gravadas</li>
-                    <li><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDFs e apostilas</li>
-                    <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Cards interativos</li>
-                    <li><i class="fa-solid fa-brain" aria-hidden="true"></i> Memorização ativa</li>
-                    <li><i class="fa-solid fa-handshake" aria-hidden="true"></i> Interação e prática</li>
-                    <li><i class="fa-solid fa-trophy" aria-hidden="true"></i> Gamificação e XP</li>
-                    <li><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Progresso do aluno</li>
-                    <li><i class="fa-solid fa-flask" aria-hidden="true"></i> Arenas e desafios</li>
-                    <li><i class="fa-solid fa-rocket" aria-hidden="true"></i> Inovação e modernização</li>
+                    <li><iconify-icon icon="solar:videocamera-record-linear" aria-hidden="true"></iconify-icon> Aulas ao vivo</li>
+                    <li><iconify-icon icon="solar:play-circle-linear" aria-hidden="true"></iconify-icon> Aulas gravadas</li>
+                    <li><iconify-icon icon="solar:document-linear" aria-hidden="true"></iconify-icon> PDFs e apostilas</li>
+                    <li><iconify-icon icon="solar:book-2-linear" aria-hidden="true"></iconify-icon> Cards interativos</li>
+                    <li><iconify-icon icon="solar:brain-linear" aria-hidden="true"></iconify-icon> Memorização ativa</li>
+                    <li><iconify-icon icon="solar:hand-shake-linear" aria-hidden="true"></iconify-icon> Interação e prática</li>
+                    <li><iconify-icon icon="solar:cup-star-linear" aria-hidden="true"></iconify-icon> Gamificação e XP</li>
+                    <li><iconify-icon icon="solar:graph-up-linear" aria-hidden="true"></iconify-icon> Progresso do aluno</li>
+                    <li><iconify-icon icon="solar:test-tube-linear" aria-hidden="true"></iconify-icon> Arenas e desafios</li>
+                    <li><iconify-icon icon="solar:rocket-linear" aria-hidden="true"></iconify-icon> Inovação e modernização</li>
                 </ul>
             </article>
             <article class="service-card reveal">
-                <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-pen-ruler"></i></div>
+                <div class="service-icon" aria-hidden="true"><iconify-icon icon="solar:ruler-linear"></iconify-icon></div>
                 <h3>Cursos de Design</h3>
                 <p>UX/UI com olhar de produto: interfaces claras, bonitas e que convertem.</p>
             </article>
             <article class="service-card reveal">
-                <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-server"></i></div>
+                <div class="service-icon" aria-hidden="true"><iconify-icon icon="solar:monitor-linear"></iconify-icon></div>
                 <h3>Hospedagem de sites</h3>
                 <p>Planos para colocar projetos no ar com estabilidade, SSL e acompanhamento.</p>
             </article>
             <article class="service-card reveal">
-                <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-cubes"></i></div>
+                <div class="service-icon" aria-hidden="true"><iconify-icon icon="solar:box-linear"></iconify-icon></div>
                 <h3>Software robusto e escalável</h3>
                 <p>Arquitetura limpa, APIs, segurança e performance para crescer sem quebrar.</p>
             </article>
             <article class="service-card reveal">
-                <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="service-icon" aria-hidden="true"><iconify-icon icon="solar:square-academic-cap-linear"></iconify-icon></div>
                 <h3>LMS e aulas online</h3>
                 <p>Plataformas de ensino com progresso, materiais, arenas e experiência de aluno.</p>
             </article>
             <article class="service-card reveal">
-                <div class="service-icon" aria-hidden="true"><i class="fa-solid fa-robot"></i></div>
+                <div class="service-icon" aria-hidden="true"><iconify-icon icon="solar:cpu-linear"></iconify-icon></div>
                 <h3>IA, bots e automação</h3>
                 <p>Bots, reCAPTCHA, OCR, leitores de código, scripts e tarefas que se resolvem sozinhas.</p>
             </article>
@@ -82,7 +82,7 @@
 
         <article class="avm-banner reveal">
             <div class="avm-banner__glow" aria-hidden="true"></div>
-            <div class="avm-banner__icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></div>
+            <div class="avm-banner__icon" aria-hidden="true"><iconify-icon icon="solar:buildings-2-linear"></iconify-icon></div>
             <div class="avm-banner__body">
                 <p class="eyebrow">Sistemas inteligentes · AVM</p>
                 <h3>Plataformas SaaS, AVM e avaliação de imóveis com geolocalização</h3>
@@ -163,7 +163,7 @@
                 <p>Aluno, empresa ou ideia de produto — me chama no WhatsApp.</p>
             </div>
             <a class="cta-whatsapp cta-whatsapp--lg" href="https://wa.me/5532998369193" target="_blank" rel="noopener">
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                <iconify-icon icon="logos:whatsapp-icon" aria-hidden="true"></iconify-icon>
                 (32) 99836-9193
             </a>
         </aside>

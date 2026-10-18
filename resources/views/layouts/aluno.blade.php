@@ -3,7 +3,10 @@
 @section('title', config('app.name', 'LMS') . ' - Aluno')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('layouts/aluno.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('layouts/aluno.css') }}?v=20261017b">
 @endpush
 
 @section('content')
@@ -23,27 +26,27 @@
         <nav class="sidebar-nav">
                 <a href="{{ route('aluno.dashboard') }}"
                     class="nav-link {{ request()->routeIs('aluno.dashboard') ? 'active' : '' }}">
-                <i class="fa-solid fa-chart-column icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:chart-2-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Painel
             </a>
                 <a href="{{ route('aluno.cursos') }}"
                     class="nav-link {{ request()->routeIs('aluno.cursos') ? 'active' : '' }}">
-                     <i class="fa-solid fa-book icon" aria-hidden="true"></i>
+                     <iconify-icon icon="solar:book-2-linear" class="icon" aria-hidden="true"></iconify-icon>
                      Cursos
                 </a>
                 <a href="{{ route('aluno.aulas') }}"
                     class="nav-link {{ request()->routeIs('aluno.aulas') ? 'active' : '' }}">
-                <i class="fa-solid fa-book-open icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:book-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Aulas
             </a>
                 <a href="{{ route('aluno.materiais') }}"
                     class="nav-link {{ request()->routeIs('aluno.materiais') ? 'active' : '' }}">
-                <i class="fa-solid fa-file-lines icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:document-text-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Materiais
             </a>
                 <a href="{{ route('aluno.notas') }}"
                     class="nav-link {{ request()->routeIs('aluno.notas') ? 'active' : '' }}">
-                <i class="fa-solid fa-check icon" aria-hidden="true"></i>
+                <iconify-icon icon="solar:check-circle-linear" class="icon" aria-hidden="true"></iconify-icon>
                 Notas
             </a>
         </nav>

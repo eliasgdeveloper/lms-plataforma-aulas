@@ -1,0 +1,188 @@
+body.is-role-switch {
+    color-scheme: light;
+    --text-dark: #14233b;
+    --text-light: #65758b;
+    --bg-light: #f5f8fc;
+    --bg-white: #ffffff;
+    --border: #e2e9f2;
+    background: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.role-switch-page {
+    width: min(640px, calc(100% - 2.5rem));
+    margin: 2.5rem auto;
+    padding-bottom: 3rem;
+    color: #14233b;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+.role-switch-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.role-switch-heading__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 3rem;
+    border-radius: 14px;
+    background: #edf4fc;
+    color: #1557a6;
+    font-size: 1.5rem;
+}
+
+.role-switch-heading h1 {
+    margin: 0 0 0.6rem;
+    color: #14233b;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+}
+
+.role-switch-heading p {
+    margin: 0;
+    color: #65758b;
+    line-height: 1.65;
+}
+
+.role-switch-card {
+    padding: 1.25rem;
+    border: 1px solid #e2e9f2;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(28, 66, 112, 0.07);
+}
+
+.role-switch-current {
+    margin: 0 0 1rem;
+    color: #65758b;
+    font-size: 0.9rem;
+}
+
+.role-switch-current strong {
+    color: #14233b;
+}
+
+.role-switch-options {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+}
+
+.role-switch-form {
+    margin: 0;
+}
+
+.role-option {
+    width: 100%;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid #e2e9f2;
+    border-radius: 12px;
+    background: #fff;
+    color: #14233b;
+    text-align: left;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.role-option:hover {
+    transform: translateY(-1px);
+    border-color: #b6cce6;
+    background: #f8fbff;
+    box-shadow: 0 6px 16px rgba(28, 66, 112, 0.06);
+}
+
+.role-option.is-current {
+    border-color: #b6cce6;
+    background: #f1f6fc;
+}
+
+.role-option__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 2.5rem;
+    border-radius: 10px;
+    font-size: 1.3rem;
+}
+
+.role-option__icon--admin {
+    background: #fff1f2;
+    color: #e11d48;
+}
+
+.role-option__icon--professor {
+    background: #f2edff;
+    color: #7c3aed;
+}
+
+.role-option__icon--student {
+    background: #edf4fc;
+    color: #1557a6;
+}
+
+.role-option__icon--default {
+    background: #e9f8f2;
+    color: #0f9d75;
+}
+
+.role-option__label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.role-option__label small {
+    color: #65758b;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.role-option__arrow {
+    color: #91a1b8;
+    font-size: 1.1rem;
+}
+
+.role-switch-cancel {
+    display: inline-flex;
+    margin-top: 1.25rem;
+    color: #1557a6;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.role-switch-cancel:hover {
+    color: #10467f;
+    text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+    .role-switch-page {
+        width: min(100% - 2rem, 640px);
+        margin-top: 1.5rem;
+    }
+
+    .role-switch-heading h1 {
+        font-size: 1.5rem;
+    }
+
+    .role-switch-card {
+        padding: 1rem;
+    }
+}

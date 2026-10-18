@@ -2,7 +2,7 @@
 
 @section('professor-content')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pages/professor_dashboard/style.css') }}">
+<link rel="stylesheet" href="{{ asset('pages/professor_dashboard/style.css') }}?v=20261017c">
 @endpush
 
 <div class="dashboard-hero">
@@ -13,21 +13,21 @@
 <nav class="dashboard-nav">
     <div class="nav-card">
         <a href="{{ route('professor.aulas') }}">
-            <i class="fa-solid fa-pen icon" aria-hidden="true"></i>
+            <iconify-icon icon="solar:pen-2-linear" class="icon" aria-hidden="true"></iconify-icon>
             <h3>Criar Aula</h3>
             <p>Crie e gerencie suas aulas</p>
         </a>
     </div>
     <div class="nav-card">
         <a href="{{ route('professor.materiais') }}">
-            <i class="fa-solid fa-upload icon" aria-hidden="true"></i>
+            <iconify-icon icon="solar:upload-linear" class="icon" aria-hidden="true"></iconify-icon>
             <h3>Postar Material</h3>
             <p>Compartilhe recursos com alunos</p>
         </a>
     </div>
     <div class="nav-card">
         <a href="{{ route('professor.alunos') }}">
-            <i class="fa-solid fa-users icon" aria-hidden="true"></i>
+            <iconify-icon icon="solar:users-group-rounded-linear" class="icon" aria-hidden="true"></iconify-icon>
             <h3>Acompanhar Alunos</h3>
             <p>Veja progresso e desempenho</p>
         </a>
@@ -38,4 +38,3 @@
 <script src="{{ asset('pages/professor_dashboard/script.js') }}"></script>
 @endpush
 @endsection
-

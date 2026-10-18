@@ -52,6 +52,10 @@ body {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.avatar iconify-icon {
+    color: #7dd3fc;
+}
+
 .avatar.pop {
     transform: scale(1.12);
     box-shadow: 0 0 0 4px rgba(212, 180, 90, 0.25);
@@ -499,6 +503,22 @@ button.ghost {
     margin-bottom: 6px;
 }
 
+.reward-card:nth-child(4n + 1) .ico iconify-icon {
+    color: #7dd3fc;
+}
+
+.reward-card:nth-child(4n + 2) .ico iconify-icon {
+    color: #c4b5fd;
+}
+
+.reward-card:nth-child(4n + 3) .ico iconify-icon {
+    color: #fcd34d;
+}
+
+.reward-card:nth-child(4n) .ico iconify-icon {
+    color: #86efac;
+}
+
 .reward-card .t {
     font-size: 12px;
     font-weight: 700;
@@ -529,6 +549,10 @@ button.ghost {
 .modal .big {
     font-size: 48px;
     margin-bottom: 8px;
+}
+
+.modal .big iconify-icon {
+    color: #fcd34d;
 }
 
 .modal h3 {

@@ -136,12 +136,13 @@
 @php
     $courseFocus = trim($__env->yieldContent('professor-shell')) === 'course-focus'
         || trim($__env->yieldContent('admin-shell')) === 'course-focus';
+    $roleSwitchPage = request()->routeIs('view-as.edit');
     $appHome = '/';
     if (auth()->check()) {
         $appHome = \App\Support\ViewAs::homeFor(\App\Support\ViewAs::effectiveRole());
     }
 @endphp
-<body class="{{ $courseFocus ? 'is-course-player' : '' }}">
+<body class="{{ $courseFocus ? 'is-course-player' : '' }}{{ $roleSwitchPage ? ' is-role-switch' : '' }}">
     @include('partials.view-as-banner')
     @unless ($courseFocus)
     <!-- Navbar -->

@@ -6,6 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>Entrar | {{ config('app.name', 'Plataforma de Aulas') }}</title>
         @include('partials.site-icons')
+        <script src="https://code.iconify.design/iconify-icon/3.0.3/iconify-icon.min.js" defer></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">

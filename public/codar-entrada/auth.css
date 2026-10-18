@@ -245,11 +245,11 @@ body {
     position: relative;
 }
 
-.field > i {
+.field > iconify-icon {
     position: absolute;
     top: 50%;
     left: 1rem;
-    color: #8294ad;
+    color: #3b82f6;
     transform: translateY(-50%);
 }
 

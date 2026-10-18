@@ -2,7 +2,7 @@
 
 @section('aluno-content')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pages/aluno_dashboard/style.css') }}?v=20261002c">
+<link rel="stylesheet" href="{{ asset('pages/aluno_dashboard/style.css') }}?v=20261017b">
 @endpush
 
 <div class="dashboard-hero">
@@ -26,28 +26,28 @@
 <nav class="dashboard-nav">
     <div class="nav-card">
         <a href="{{ route('aluno.cursos') }}">
-            <i class="fa-solid fa-book-open icon" aria-hidden="true"></i>
+            <iconify-icon icon="solar:book-linear" class="icon" aria-hidden="true"></iconify-icon>
             <h3>Meus cursos</h3>
             <p>Continue a trilha PHP</p>
         </a>
     </div>
     <div class="nav-card">
         <a href="{{ route('aluno.aulas') }}">
-            <i class="fa-solid fa-graduation-cap icon" aria-hidden="true"></i>
+            <iconify-icon icon="solar:square-academic-cap-linear" class="icon" aria-hidden="true"></iconify-icon>
             <h3>Minhas Aulas</h3>
             <p>Acesse todas as suas aulas</p>
         </a>
     </div>
     <div class="nav-card">
         <a href="{{ route('aluno.materiais') }}">
-            <i class="fa-solid fa-file-lines icon" aria-hidden="true"></i>
+            <iconify-icon icon="solar:document-text-linear" class="icon" aria-hidden="true"></iconify-icon>
             <h3>Materiais</h3>
             <p>Baixe materiais de apoio</p>
         </a>
     </div>
     <div class="nav-card">
         <a href="{{ route('aluno.notas') }}">
-            <i class="fa-solid fa-check icon" aria-hidden="true"></i>
+            <iconify-icon icon="solar:check-circle-linear" class="icon" aria-hidden="true"></iconify-icon>
             <h3>Notas</h3>
             <p>Veja suas notas e desempenho</p>
         </a>

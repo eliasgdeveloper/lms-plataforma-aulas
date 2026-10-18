@@ -27,7 +27,7 @@
 
 @section('professor-content')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pages/cursos/style.css') }}">
+<link rel="stylesheet" href="{{ asset('pages/cursos/style.css') }}?v=20261017b">
 <link rel="stylesheet" href="{{ asset('pages/cursos/settings.css') }}">
 @endpush
 

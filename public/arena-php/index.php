@@ -20,7 +20,7 @@ $csrf = plm_csrf_token();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <script src="https://code.iconify.design/iconify-icon/3.0.3/iconify-icon.min.js" defer></script>
     <link rel="stylesheet" href="CSS_Estilo/Login/login.css">
 </head>
 <body>
@@ -80,16 +80,16 @@ $csrf = plm_csrf_token();
 
                 <label for="usuario">Usuário</label>
                 <div class="field">
-                    <i class="fa-solid fa-user"></i>
+                    <iconify-icon icon="solar:user-rounded-linear"></iconify-icon>
                     <input id="usuario" name="usuario" type="text" required autofocus placeholder="Seu nome de acesso">
                 </div>
 
                 <label for="senha">Senha</label>
                 <div class="field">
-                    <i class="fa-solid fa-lock"></i>
+                    <iconify-icon icon="solar:lock-keyhole-linear"></iconify-icon>
                     <input id="senha" name="senha" type="password" required placeholder="Digite sua senha">
                     <button class="toggle-pass" type="button" aria-label="Mostrar senha">
-                        <i class="fa-solid fa-eye"></i>
+                        <iconify-icon icon="solar:eye-linear"></iconify-icon>
                     </button>
                 </div>
 

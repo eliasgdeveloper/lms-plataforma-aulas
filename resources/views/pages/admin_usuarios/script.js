@@ -197,15 +197,15 @@ function showToast(message, type = 'info', duration = 3000) {
         info: 'bg-blue-500'
     };
     const icons = {
-        success: 'fa-circle-check',
-        error: 'fa-circle-xmark',
-        warning: 'fa-triangle-exclamation',
-        info: 'fa-circle-info'
+        success: 'check-circle-linear',
+        error: 'close-circle-linear',
+        warning: 'danger-triangle-linear',
+        info: 'info-circle-linear'
     };
 
     toast.className = `${bgColors[type] || bgColors.info} flex items-center gap-2 text-white px-4 py-3 rounded-lg shadow-lg animate-pulse`;
-    const icon = document.createElement('i');
-    icon.className = `fa-solid ${icons[type] || icons.info}`;
+    const icon = document.createElement('iconify-icon');
+    icon.setAttribute('icon', `solar:${icons[type] || icons.info}`);
     icon.setAttribute('aria-hidden', 'true');
     const text = document.createElement('span');
     text.textContent = message;

@@ -1,3 +1,21 @@
-/* Example styles for minha_pagina */
-body { background: #f8fafc; }
-.page-hero { padding: 2rem; }
+body {
+    background: #f5f8fc;
+    color: #14233b;
+}
+
+.page-hero {
+    padding: 2rem;
+    border: 1px solid #e2e9f2;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 16px 42px rgba(28, 66, 112, 0.07);
+}
+
+.page-hero h1 {
+    color: #14233b;
+    letter-spacing: -0.045em;
+}
+
+.page-hero p {
+    color: #65758b;
+}
