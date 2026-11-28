@@ -143,10 +143,10 @@ $courseTitle = 'CorelDRAW em Missão — Do Zero à Vetorização';
 $existingCourse = DB::table('cursos')->where('titulo', $courseTitle)->first();
 $coursePayload = [
     'titulo' => $courseTitle,
-    'descricao' => 'Curso completo de CorelDRAW Graphics Suite (2021–2024 PT-BR) e Design Gráfico em 14 módulos (34h a 44h). Inclui vídeo-aulas, guias em PDF, cards de memorização, 14 Arenas interativas com XP/estrelas/carinhas, remoção de fundo (CorelDRAW + remove.bg), vetorização, identidade visual, quizzes e provas.',
+    'descricao' => 'Curso completo de CorelDRAW Graphics Suite (2021–2026 PT-BR) e Design Gráfico em 14 módulos (48h a 58h). Inclui vídeo-aulas em Português do Brasil (Prof. Elias Gomes, CorelDRAW Oficial e Coisas de Designer), guias em PDF, cards de memorização, 14 Arenas interativas com XP/estrelas/carinhas, remoção de fundo (CorelDRAW + remove.bg), vetorização, identidade visual, quizzes e provas.',
     'categoria' => 'Design Grafico',
-    'duracao_horas_min' => 34,
-    'duracao_horas_max' => 44,
+    'duracao_horas_min' => 48,
+    'duracao_horas_max' => 58,
     'nivel_trilha' => 'trilha_completa',
     'capa_path' => 'cursos/capas/coreldraw-em-missao.svg',
     'matriz_path' => 'cursos/matrizes/curso-corel-matriz.pdf',
@@ -243,6 +243,10 @@ $modulesData = [
             vid('Vídeo Complementar · Tutorial Completo CorelDRAW 2021 (90 min) — Créditos: CorelDRAW', 'https://www.youtube.com/embed/kSQe1fEf4gU', 'Masterclass oficial do canal CorelDRAW cobrindo ferramentas essenciais e fluxo completo.'),
             vid('Vídeo Complementar · Visão Geral em Português — Créditos: CorelDRAW', 'https://www.youtube.com/embed/tAJJf5jvuBo', 'Apresentação oficial da suíte CorelDRAW em Português.'),
             vid('Vídeo Complementar · Vetor vs Bitmap na Prática — Créditos: CorelDRAW', 'https://www.youtube.com/embed/yS_6E2s5bho', 'Explicação oficial sobre a diferença entre gráficos vetoriais e raster/bitmap.'),
+            vid('Vídeo PT-BR · Curso Grátis de CorelDRAW (Aula 1 — Introdução e .CDR) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/8YI51oCgnA8', 'Aula introdutória em Português do Brasil sobre o CorelDRAW, extensão .cdr, suíte e requisitos.'),
+            vid('Vídeo PT-BR · CorelDRAW Graphics Suite do Zero: Guia para Iniciantes — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/7WxyeWDZhG0', 'Guia atualizado em Português do Brasil cobrindo interface, página e primeiros passos.'),
+            vid('Vídeo PT-BR · Conhecendo a Interface e Workspace do CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/qjrX2YKNGJI', 'Tour em Português do Brasil pela interface, barras, painéis e área de trabalho.'),
+            vid('Vídeo PT-BR · O que é um Vetor no CorelDRAW (Vetor vs. Bitmap) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/s5XJoZlTbvM', 'Explicação em Português do Brasil sobre imagens vetoriais versus bitmap no CorelDRAW.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -293,6 +297,10 @@ $modulesData = [
             vid('Vídeo 2 · Ferramenta Elipse no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/Bt4WTebCQZ0', 'Elipses, círculos perfeitos, setores (tortas) e arcos.'),
             vid('Vídeo 3 · Alinhar e Distribuir Objetos — Créditos: CorelDRAW', 'https://www.youtube.com/embed/2IC9AjACIyQ', 'Técnicas profissionais de alinhamento e distribuição com atalhos.'),
             vid('Vídeo 4 · Trabalhando com Camadas (Layers) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/YX8jo1y_m1Y', 'Organização de projetos complexos usando o Docker Objetos/Camadas.'),
+            vid('Vídeo PT-BR · Desenhando no CorelDRAW Usando Apenas Retângulos — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/j3q-HJkdFQ0', 'Prática em Português do Brasil construindo ilustração com formas geométricas (retângulos).'),
+            vid('Vídeo PT-BR · Como Arredondar Cantos no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/n6smi71OvvA', 'Edição de cantos em formas geométricas explicada em Português do Brasil.'),
+            vid('Vídeo PT-BR · Ferramentas de Alinhamento e Distribuição (L, R, T, B, C, E, P) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/b_m9I4I2lL4', 'Alinhamento e distribuição de objetos com atalhos em Português do Brasil.'),
+            vid('Vídeo PT-BR · Painel de Objetos (Camadas e Páginas) no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/3JRtdFbanRo', 'Como gerenciar camadas, ordem e objetos no CorelDRAW em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -335,6 +343,9 @@ $modulesData = [
             vid('Vídeo Principal · Aula 03: Caixa de Ferramentas, Importação e Bézier (Prof. Elias)', 'https://www.youtube.com/embed/3-4c5fbFfRs', 'Aula 03 do Prof. Elias Gomes sobre importação de referência, bloqueio e traçado com Bézier.'),
             vid('Vídeo Complementar · Visão Geral da Caixa de Ferramentas — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/cZpUOJemClI', 'Tour oficial pelos principais grupos de ferramentas do CorelDRAW.'),
             vid('Vídeo Complementar · Dominando Ferramentas de Curva e Bézier — Créditos: CorelDRAW', 'https://www.youtube.com/embed/raJUw_ednsg', 'Passo a passo oficial para desenhar curvas suaves com Bézier e Caneta.'),
+            vid('Vídeo PT-BR · Principais Atalhos da Caixa de Ferramentas no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/MNSpJsWaAoY', 'Guia em Português do Brasil com os principais atalhos de teclado e produtividade.'),
+            vid('Vídeo PT-BR · Como Importar Arquivos AI e EPS no CorelDRAW (Ctrl+I) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/COkOfTh846c', 'Importação (Ctrl+I) e compatibilidade de vetores externos em Português do Brasil.'),
+            vid('Vídeo PT-BR · Desenhando com as Ferramentas de Curvas e Bézier — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/TNvLD_0i71M', 'Aula em Português do Brasil sobre Bézier, Caneta e Mão Livre no CorelDRAW.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -384,6 +395,9 @@ $modulesData = [
             vid('Vídeo 1 · Trabalhando com Curvas e Nós (Passo a Passo) — Créditos: CorelDRAW', 'https://www.youtube.com/embed/7QIadz6YmA8', 'Guia completo oficial de edição de curvas e nós no CorelDRAW.'),
             vid('Vídeo 2 · Ferramentas de Edição de Forma (F10) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/VrLQRDSwg1Q', 'Como usar Forma, Suavizar, Manchar, Redemoinho e outros recursos.'),
             vid('Vídeo 3 · Cortar, Faca, Borracha e Edição Precisa — Créditos: CorelDRAW', 'https://www.youtube.com/embed/UcxpcvzN4E8', 'Como dividir, apagar e limpar segmentos vetoriais rapidamente.'),
+            vid('Vídeo PT-BR · Arredondar Cantos de Curvas e Objetos (Filete/Chanfro) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/4LloRkXtDlg', 'Edição de cantos em curvas e polígonos em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Separar Partes de um Objeto (Ctrl+K / Curvas) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/jNUUhIAONSM', 'Como separar curvas e quebrar objetos combinados em Português do Brasil.'),
+            vid('Vídeo PT-BR · Edição e Verificação de Nós Vetoriais no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/3Vymv5g5R40', 'Verificação e limpeza de nós vetoriais em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -426,6 +440,8 @@ $modulesData = [
             vid('Vídeo Principal · Aula 05: Aparar (Trim), Intersecção e Cores (Prof. Elias)', 'https://www.youtube.com/embed/NiJrvVn3DsE', 'Aula 05 do Prof. Elias Gomes com modelagem booleana aplicada na prática.'),
             vid('Vídeo Complementar · Soldar, Aparar e Combinar — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/YJfkX-YOVbY', 'Guia oficial detalhado de operações booleanas no CorelDRAW.'),
             vid('Vídeo Complementar · Criando um Ícone Vetorial — Créditos: CorelDRAW', 'https://www.youtube.com/embed/ZSa7y63B1iE', 'Aplicação prática de formas e modelagem na criação de ícones.'),
+            vid('Vídeo PT-BR · Como Aparar ou Soldar Elementos no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/XVWhhLhKn4M', 'Operações booleanas (Soldar e Aparar) passo a passo em Português do Brasil.'),
+            vid('Vídeo PT-BR · Desenhando Símbolos com Formas Simples e Modelagem — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/6u2g9kYPTVg', 'Construção de ícones e símbolos com operações booleanas em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -476,6 +492,11 @@ $modulesData = [
             vid('Vídeo Complementar · Entendendo RGB, CMYK e Modos de Cor — Créditos: CorelDRAW', 'https://www.youtube.com/embed/p75Iv-JJOSc', 'Explicação oficial sobre quando usar RGB, CMYK, Tons de Cinza e Paletas.'),
             vid('Vídeo Complementar · Criando Gradientes (Fountain Fill) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/E087ACwZWvM', 'Como criar degradês lineares, radiais e cônicos profissionais.'),
             vid('Vídeo Complementar · Harmonias de Cores no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/euNecd-PsT8', 'Usando o Docker Estilos de Cor para criar paletas harmônicas.'),
+            vid('Vídeo PT-BR · O que é CMYK e o que é RGB? Qual a Diferença? — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/ICu0G5aqCO8', 'Diferença prática entre CMYK (impressão) e RGB (telas) em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Usar a Paleta de Cores do CorelDRAW do Jeito Certo — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/lrnTsf42oSw', 'Gestão de paletas CMYK, RGB e Pantone no CorelDRAW em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Usar o Degradê (Efeito Gradiente) no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/y6FPDoBY2IA', 'Preenchimento gradiente linear, radial e ajustes em Português do Brasil.'),
+            vid('Vídeo PT-BR · Copiar Degradê de Imagem com Conta-gotas no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/RhUshi9ihPA', 'Uso do Conta-gotas para capturar e reproduzir gradientes em Português do Brasil.'),
+            vid('Vídeo PT-BR · Harmonia das Cores: Combinações e Paletas — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/Ir8KkOXasyg', 'Teoria e harmonia das cores aplicada ao design gráfico em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -518,6 +539,9 @@ $modulesData = [
             vid('Vídeo Principal · Projeto Ursinho e Ferramenta Texto (Prof. Elias)', 'https://drive.google.com/file/d/1MXTw185wPjeMC9kuqhuWq4pfnW6p_upk/preview', 'Aula do Prof. Elias Gomes iniciando o novo projeto (Ursinho) e demonstrando a Ferramenta Texto.'),
             vid('Vídeo Complementar · Masterclass de Tipografia e Fontes — Créditos: CorelDRAW', 'https://www.youtube.com/embed/AU7Hbt9p1Ak', 'Aula completa oficial sobre tipografia, fontes e composição textual no CorelDRAW.'),
             vid('Vídeo Complementar · Ajustar Texto ao Caminho — Créditos: CorelDRAW', 'https://www.youtube.com/embed/ZJbEZEM3tlE', 'Tutorial oficial de como ajustar texto artístico e de parágrafo em curvas e círculos.'),
+            vid('Vídeo PT-BR · Como Editar Textos no CorelDRAW (Artístico, Parágrafo e Curvas) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/VqrVuo8lIJw', 'Texto artístico vs. parágrafo, justificação e conversão em curvas em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Colocar Texto em Círculo (Texto ao Caminho) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/9sHZyIBH0jc', 'Ajustar texto ao caminho (Fit Text to Path) em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Ajustar Objetos e Textos ao Caminho no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/cqW1hBvtXNc', 'Distribuição de elementos ao longo de curvas e caminhos em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -568,6 +592,12 @@ $modulesData = [
             vid('Vídeo 2 · Ferramenta Transparência — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/SOB3Ha0koC0', 'Transparência uniforme, gradiente linear e modos de mesclagem.'),
             vid('Vídeo 3 · Sombras Projetadas e Sombras Internas — Créditos: CorelDRAW', 'https://www.youtube.com/embed/Ehd5fwNmWYA', 'Como criar profundidade realista com sombras suaves.'),
             vid('Vídeo 4 · Ferramenta Mistura (Blend) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/WRHi8pxHxOo', 'Transições progressivas de formas e cores com a ferramenta Mistura.'),
+            vid('Vídeo PT-BR · Como Usar o PowerClip no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/vBV1PpCg9ug', 'Recipiente PowerClip e edição de conteúdo interno em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Usar Sombra Projetada no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/cWUNm-QwQBM', 'Ferramenta Sombreamento passo a passo em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Usar Transparência no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/osdIcLApM88', 'Transparência uniforme, gradiente e mesclagem em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Usar Contornos (Caneta de Contorno) no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/GutmyBGNBj4', 'Espessura, cor, cantos e escala de contorno em Português do Brasil.'),
+            vid('Vídeo PT-BR · Ferramenta Contorno Interativo no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/UivwxhyAUVQ', 'Efeito Contorno interno, externo e central em Português do Brasil.'),
+            vid('Vídeo PT-BR · Ferramenta Mistura (Blend) no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/tzK4guc5npg', 'Transições progressivas entre objetos em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -611,6 +641,9 @@ $modulesData = [
             vid('Vídeo 2 · Remoção de Fundo no Corel PHOTO-PAINT — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/9w2aaDguVA0', 'Tutorial oficial usando Máscaras e Cutout Lab no Corel PHOTO-PAINT.'),
             vid('Vídeo 3 · Retirando o Fundo da Imagem com PowerClip — Créditos: Lenildo Brittes', 'https://www.youtube.com/embed/wvFPLBeLcDU', 'Passo a passo prático em Português usando Bézier + PowerClip dentro do CorelDRAW.'),
             vid('Vídeo 4 · Limpeza Rápida de Fotos de Produto com IA — Créditos: CorelDRAW', 'https://www.youtube.com/embed/3YWMqe269sA', 'Demonstração oficial de recorte automático de fundo em fotos de e-commerce.'),
+            vid('Vídeo PT-BR · Remover Fundo com Máscara de Cor de Bitmap no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/tUIBPHfxQic', 'Remoção de fundo nativa no CorelDRAW via Máscara de Cor de Bitmap em Português do Brasil.'),
+            vid('Vídeo PT-BR · Remover Fundo de Foto com Contorno e PowerClip no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/hnSaStr07sQ', 'Recorte manual preciso dentro do CorelDRAW em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Recortar uma Imagem no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/I1EC-F5Q70g', 'Recorte de imagens e bitmaps no CorelDRAW em Português do Brasil.'),
         ],
         'ref' => 'https://www.remove.bg/',
         'extra_links' => [
@@ -663,6 +696,10 @@ $modulesData = [
             vid('Vídeo 1 · Como Converter JPG em Vetor no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/RHjLQO251Fg', 'Guia oficial completo usando PowerTRACE passo a passo.'),
             vid('Vídeo 2 · Converter Raster em Vetor Monocromático — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/eVN9_8j6g4k', 'Ideal para logotipos de 1 cor, carimbos, laser e serigrafia.'),
             vid('Vídeo 3 · Converter Bitmaps em Vetores com IA — Créditos: CorelDRAW', 'https://www.youtube.com/embed/ykhgvxUba3I', 'Melhorando imagens antes do rastreio com recursos de IA.'),
+            vid('Vídeo PT-BR · Como Usar Rastrear Bitmap (PowerTRACE) no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/OeLQ9BZjEWE', 'Vetorização automática com PowerTRACE explicada em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Refazer (Vetorizar) um Logotipo no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/OiWzV5Hsr3o', 'Redesenho e vetorização manual limpa de logotipo em Português do Brasil.'),
+            vid('Vídeo PT-BR · Redesenhar um Logotipo no CorelDRAW de Modo Fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/pnKdg77B_8E', 'Técnica prática de vetorização limpa de logotipo em Português do Brasil.'),
+            vid('Vídeo PT-BR · Logo Pixelado vs. Profissional: Como Resolver Rápido — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/PmcJke5qmUo', 'Convertendo logo pixelado em vetor profissional em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -704,6 +741,7 @@ $modulesData = [
         'videos' => [
             vid('Vídeo Principal · Aula 09: Desenhando o Ursinho (Prof. Elias)', 'https://drive.google.com/file/d/1KlwjkOa2Lt_vPPHK7AKWnHHGzp24lLjF/preview', 'Projeto prático completo conduzido pelo Prof. Elias Gomes vetorizando o Ursinho.'),
             vid('Vídeo Complementar · Técnicas de Ilustração Vetorial Parte 2 — Créditos: CorelDRAW', 'https://www.youtube.com/embed/ktMzv-GxWAU', 'Técnicas oficiais de ilustração avançada, luz, sombra e acabamento.'),
+            vid('Vídeo PT-BR · Projeto Prático Complementar: Ilustração Vetorial e Pintura do Zero — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/Q_aI0D5Gqro', 'Prática complementar de desenho vetorial e preenchimento no CorelDRAW em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -753,6 +791,10 @@ $modulesData = [
             vid('Vídeo 1 · Como Criar seu Próprio Logo no CorelDRAW — Créditos: CorelDRAW (Stefan Lindblad)', 'https://www.youtube.com/embed/7CKEIXVT4Ac', 'Aula completa oficial do ilustrador Stefan Lindblad sobre criação de logotipos.'),
             vid('Vídeo 2 · Criando Template para Instagram no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/v2abr_iP8lI', 'Configuração de medidas em pixels, RGB e layout para redes sociais.'),
             vid('Vídeo 3 · Criando um Pôster de Impacto — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/yfvReux7n2I', 'Composição, hierarquia visual e contraste em peças promocionais.'),
+            vid('Vídeo PT-BR · Como Criar um Manual de Identidade Visual (Manual de Marca) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/PAi1hmVAgP8', 'Estruturação completa de manual de marca no CorelDRAW em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Criar um Logotipo no CorelDRAW (Passo a Passo) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/oc0O_saHIlk', 'Projeto completo de logotipo do zero no CorelDRAW em Português do Brasil.'),
+            vid('Vídeo PT-BR · Posts para Instagram no CorelDRAW (Medidas de Reels e Carrossel) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/GU6ew_0pb6M', 'Medidas corretas e montagem para redes sociais em Português do Brasil.'),
+            vid('Vídeo PT-BR · Criar Posts e Stories Profissionais para Instagram no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/ZkcNXjDrxlw', 'Aula prática de social media no CorelDRAW em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -795,6 +837,10 @@ $modulesData = [
             vid('Vídeo 1 · Criando um Cartão de Visitas Profissional — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/caJbQ96drsI', 'Configuração, layout frente/verso e preparação para gráfica.'),
             vid('Vídeo 2 · Criando um Flyer de Negócios no CorelDRAW — Créditos: Clube do Design', 'https://www.youtube.com/embed/FINJQjLAN9o', 'Aula completa em Português construindo um flyer comercial do zero.'),
             vid('Vídeo 3 · Impressão com Dados Variáveis (Print Merge) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/zh0t6zMH1sQ', 'Como gerar centenas de crachás, convites ou certificados automaticamente.'),
+            vid('Vídeo PT-BR · Como Criar um Cartão de Visitas no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/axP9I23OBrE', 'Montagem de cartão de visitas no CorelDRAW em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Montar um Cartão de Visitas Duplo no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/d-slu_yzsFE', 'Projeto de cartão dobrável/duplo no CorelDRAW em Português do Brasil.'),
+            vid('Vídeo PT-BR · Impressão Mesclada: Números Sequenciais Automáticos — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/bZ1i6T8f-nQ', 'Dados variáveis numéricos para talões, rifas e ingressos em Português do Brasil.'),
+            vid('Vídeo PT-BR · Impressão Mesclada: Nomes em Certificados Automaticamente — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/-GCdqCeD658', 'Dados variáveis com lista de nomes em certificados em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
@@ -838,6 +884,11 @@ $modulesData = [
             vid('Vídeo 2 · Preparando Designs para Impressão — Créditos: CorelDRAW', 'https://www.youtube.com/embed/VKl3-KFWKuI', 'Checklist oficial de pré-impressão no CorelDRAW.'),
             vid('Vídeo 3 · Pré-Impressão PDF/X-4 — Créditos: CorelDRAW', 'https://www.youtube.com/embed/SzatLNAjFCo', 'Padrão profissional PDF/X-4 mantendo transparências e cores fiéis.'),
             vid('Vídeo 4 · Exportando Múltiplos Arquivos ao Mesmo Tempo — Créditos: CorelDRAW', 'https://www.youtube.com/embed/y-AAmVmv0as', 'Docker Exportar para entregar PNG, SVG e JPG em lote para portfólio e web.'),
+            vid('Vídeo PT-BR · Como Salvar e Exportar JPG, PNG e PDF no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/d8hFCK3otpY', 'Exportação para formatos finais em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Exportar Vários Arquivos de uma Vez no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/NWLqRzMADfQ', 'Exportação em lote e múltiplas páginas em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Fechar um Arquivo para a Gráfica Passo a Passo — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/J7JgwUJGYas', 'Pré-impressão e fechamento de arquivo gráfico em Português do Brasil.'),
+            vid('Vídeo PT-BR · O que é DPI e Resolução no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/_ndCXzzDbNQ', 'Controle de DPI e resolução para impressão e digital em Português do Brasil.'),
+            vid('Vídeo PT-BR · Importância do Portfólio para Designer — Onde Fazer? — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/6IrDVDxPWSE', 'Como estruturar e publicar seu portfólio de design em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
         'cards' => [
