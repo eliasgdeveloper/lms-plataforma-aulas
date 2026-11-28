@@ -34,8 +34,7 @@ body {
     border-bottom: 1px solid var(--line);
     background: rgba(5, 11, 22, 0.75);
     backdrop-filter: blur(12px);
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 20;
 }
 

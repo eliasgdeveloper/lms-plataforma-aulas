@@ -1343,11 +1343,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (event.origin !== window.location.origin || !event.data || event.data.type !== 'arena-corel-complete') {
             return;
         }
-        if (!activeButton) {
-            return;
-        }
-        const activeData = parseContentData(activeButton);
-        if (!activeData || !isArenaUrl(activeData.url || '')) {
+        if (!activeButton || !preview || !preview.classList.contains('content-preview--arena')) {
             return;
         }
         const cid = activeButton.getAttribute('data-content-id');
