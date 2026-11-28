@@ -185,7 +185,14 @@ $modulesData = [
         'ordem' => 1,
         'titulo' => '01 · [Basico] Introdução ao CorelDRAW, .CDR e Primeiros Passos',
         'desc' => 'Apresentação do CorelDRAW, extensão .CDR, instalação, licenciamento e primeiros passos em PT-BR.',
-        'resumo' => '<h3>Missão 01 — Introdução ao CorelDRAW, .CDR e Primeiros Passos</h3><p>Apresentação do CorelDRAW, extensão .CDR, instalação, licenciamento e primeiros passos em PT-BR.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Salve seus arquivos editáveis sempre em .CDR antes de exportar para PDF, PNG ou JPG.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 01 — Introdução ao CorelDRAW, .CDR e Primeiros Passos
+
+Apresentação do CorelDRAW, extensão .CDR, instalação, licenciamento e primeiros passos em PT-BR.
+
+Dica de Designer & CorelDRAW:
+Salve seus arquivos editáveis sempre em .CDR antes de exportar para PDF, PNG ou JPG.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo Principal · Aula 01: Apresentação e Interface (Prof. Elias)', 'https://www.youtube.com/embed/cwAiXvqFuxw', 'Aula 01 do Prof. Elias Gomes apresentando a interface, primeiros passos e visão geral do CorelDRAW.'),
             vid('Vídeo PT-BR · Curso Grátis de Corel Draw Completo do zero ao avançado  2023 — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/8YI51oCgnA8', 'Curso Grátis de Corel Draw Completo do zero ao avançado  2023 (25 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -212,7 +219,14 @@ $modulesData = [
         'ordem' => 2,
         'titulo' => '02 · [Basico] Interface, Workspace, Tema Escuro e Barra de Ferramentas',
         'desc' => 'Domine a interface em PT-BR, janelas de encaixe (Dockers), tema escuro e restauração de barras.',
-        'resumo' => '<h3>Missão 02 — Interface, Workspace, Tema Escuro e Barra de Ferramentas</h3><p>Domine a interface em PT-BR, janelas de encaixe (Dockers), tema escuro e restauração de barras.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Se uma ferramenta sumir da barra, clique no \'+\' no final da Caixa de Ferramentas ou restaure o Workspace com F8 ao abrir.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 02 — Interface, Workspace, Tema Escuro e Barra de Ferramentas
+
+Domine a interface em PT-BR, janelas de encaixe (Dockers), tema escuro e restauração de barras.
+
+Dica de Designer & CorelDRAW:
+Se uma ferramenta sumir da barra, clique no \'+\' no final da Caixa de Ferramentas ou restaure o Workspace com F8 ao abrir.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · CorelDRAW Graphics Suite do Zero: Guia Completo para Iniciantes (Passo a Passo) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/7WxyeWDZhG0', 'CorelDRAW Graphics Suite do Zero: Guia Completo para Iniciantes (Passo a Passo) (34 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como usar o CorelDraw? - Conhecendo a interface — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/qjrX2YKNGJI', 'Conheça a interface do Corel Draw nessa aula do nosso Curso Grátis de Corel Draw. (16 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -239,7 +253,14 @@ $modulesData = [
         'ordem' => 3,
         'titulo' => '03 · [Basico] Vetor vs. Bitmap, DPI, Resolução e Formatos de Arquivo',
         'desc' => 'Entenda a diferença matemática entre vetor e bitmap, 72 vs 300 DPI, PPI e formatos de exportação.',
-        'resumo' => '<h3>Missão 03 — Vetor vs. Bitmap, DPI, Resolução e Formatos de Arquivo</h3><p>Entenda a diferença matemática entre vetor e bitmap, 72 vs 300 DPI, PPI e formatos de exportação.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Vetores escalam infinitamente sem perder nitidez; bitmaps (fotos) dependem de DPI adequado (300 DPI para impressão).</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 03 — Vetor vs. Bitmap, DPI, Resolução e Formatos de Arquivo
+
+Entenda a diferença matemática entre vetor e bitmap, 72 vs 300 DPI, PPI e formatos de exportação.
+
+Dica de Designer & CorelDRAW:
+Vetores escalam infinitamente sem perder nitidez; bitmaps (fotos) dependem de DPI adequado (300 DPI para impressão).
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · O que é um vetor como funciona uma imagem vetorial no coreldraw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/s5XJoZlTbvM', 'Aprenda a diferença entre uma imagem e um vetor. (12 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Entenda qual a diferença entre vetor e bitmap de modo fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/G3ngAf9vx2A', 'Aula em Português do Brasil (20 min) sobre Vetor vs. Bitmap, DPI, Resolução e Formatos de Arquivo. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -267,7 +288,14 @@ $modulesData = [
         'ordem' => 4,
         'titulo' => '04 · [Basico] Configuração de Página, Réguas, Linhas-Guia e Workspace',
         'desc' => 'Configure páginas (A4, cartão, outdoor), réguas, linhas-guia, distância de deslocamento (Nudge) e borda de página.',
-        'resumo' => '<h3>Missão 04 — Configuração de Página, Réguas, Linhas-Guia e Workspace</h3><p>Configure páginas (A4, cartão, outdoor), réguas, linhas-guia, distância de deslocamento (Nudge) e borda de página.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Configure as unidades (mm para gráfica, px para web) e a distância de deslocamento (Nudge) antes de começar o layout.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 04 — Configuração de Página, Réguas, Linhas-Guia e Workspace
+
+Configure páginas (A4, cartão, outdoor), réguas, linhas-guia, distância de deslocamento (Nudge) e borda de página.
+
+Dica de Designer & CorelDRAW:
+Configure as unidades (mm para gráfica, px para web) e a distância de deslocamento (Nudge) antes de começar o layout.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como configurar uma página no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/cpQGeSSCam8', 'MAis uma aula do nosso curso grátis de CorelDraw 2022. Como abrir um novo documento no Corel Draw? (22 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como usar régua e linhas guias no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/ocJFhfprBn4', 'Como usar régua no Corel Draw? Como usar Linhas Guias no corel? Pra que servem as linhas guias no corel? (23 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -308,7 +336,14 @@ $modulesData = [
         'ordem' => 5,
         'titulo' => '05 · [Basico] Caixa de Ferramentas, Atalhos, Seleção e Transformações',
         'desc' => 'Domine atalhos essenciais, ferramenta Seleção, inclinar, espelhar, rotacionar e painel Transformar.',
-        'resumo' => '<h3>Missão 05 — Caixa de Ferramentas, Atalhos, Seleção e Transformações</h3><p>Domine atalhos essenciais, ferramenta Seleção, inclinar, espelhar, rotacionar e painel Transformar.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Clique uma vez para redimensionar; clique uma segunda vez no mesmo objeto para ativar as alças de rotação, pivô e inclinação.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 05 — Caixa de Ferramentas, Atalhos, Seleção e Transformações
+
+Domine atalhos essenciais, ferramenta Seleção, inclinar, espelhar, rotacionar e painel Transformar.
+
+Dica de Designer & CorelDRAW:
+Clique uma vez para redimensionar; clique uma segunda vez no mesmo objeto para ativar as alças de rotação, pivô e inclinação.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo Principal · Aula 03: Caixa de Ferramentas, Importação e Bézier (Prof. Elias)', 'https://www.youtube.com/embed/3-4c5fbFfRs', 'Aula 03 do Prof. Elias Gomes sobre importação de referência (Ctrl+I), bloqueio de objeto e traçado com Bézier.'),
             vid('Vídeo PT-BR · Principais Atalhos para o Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/MNSpJsWaAoY', 'Quais são os principais atalhos no Corel Draw? Pra que servem os atalhos no corel? (27 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -336,7 +371,14 @@ $modulesData = [
         'ordem' => 6,
         'titulo' => '06 · [Basico] Formas Geométricas, Cantos Arredondados e Pixel Art',
         'desc' => 'Construa ilustrações com Retângulos (F6), Elipses (F7), arredondamento de cantos e desenho em grade.',
-        'resumo' => '<h3>Missão 06 — Formas Geométricas, Cantos Arredondados e Pixel Art</h3><p>Construa ilustrações com Retângulos (F6), Elipses (F7), arredondamento de cantos e desenho em grade.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Segure Ctrl ao desenhar com Retângulo ou Elipse para criar quadrados e círculos perfeitos.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 06 — Formas Geométricas, Cantos Arredondados e Pixel Art
+
+Construa ilustrações com Retângulos (F6), Elipses (F7), arredondamento de cantos e desenho em grade.
+
+Dica de Designer & CorelDRAW:
+Segure Ctrl ao desenhar com Retângulo ou Elipse para criar quadrados e círculos perfeitos.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Fácil - Como fazer um desenho no Corel Draw usando apenas retângulos — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/j3q-HJkdFQ0', 'Como fazer um desenho pixelizado? (11 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como arredondar cantos no CorelDraw? - Fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/n6smi71OvvA', 'Como arredondar cantos no CorelDraw? (7 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -363,7 +405,14 @@ $modulesData = [
         'ordem' => 7,
         'titulo' => '07 · [Basico] Alinhamento, Distribuição e Painel de Objetos (Camadas)',
         'desc' => 'Alinhe e distribua com atalhos (L, R, T, B, C, E, P), encontre objetos invisíveis e domine o Docker Objetos.',
-        'resumo' => '<h3>Missão 07 — Alinhamento, Distribuição e Painel de Objetos (Camadas)</h3><p>Alinhe e distribua com atalhos (L, R, T, B, C, E, P), encontre objetos invisíveis e domine o Docker Objetos.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Use Ctrl+PageUp/PageDown ou Shift+PageUp/PageDown para reordenar objetos na pilha rapidamente.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 07 — Alinhamento, Distribuição e Painel de Objetos (Camadas)
+
+Alinhe e distribua com atalhos (L, R, T, B, C, E, P), encontre objetos invisíveis e domine o Docker Objetos.
+
+Dica de Designer & CorelDRAW:
+Use Ctrl+PageUp/PageDown ou Shift+PageUp/PageDown para reordenar objetos na pilha rapidamente.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar as ferramentas de alinhamento e distribuição no Corel de modo fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/b_m9I4I2lL4', 'Como usar as ferramentas de alinhamento e distribuição no Corel de modo fácil? Como alinhar e distribuir objetos no Corel. (9 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Pra que serve o painel de objetos do Corel Draw como usar de modo fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/3JRtdFbanRo', 'Aula em Português do Brasil (12 min) sobre Alinhamento, Distribuição e Painel de Objetos (Camadas). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -390,7 +439,14 @@ $modulesData = [
         'ordem' => 8,
         'titulo' => '08 · [Basico] Importação (AI/EPS/PDF) e Exportação Básica (CDR, JPG, PNG, PDF)',
         'desc' => 'Importe arquivos externos (Ctrl+I), salve versões compatíveis em .CDR e exporte (Ctrl+E) para JPG, PNG e PDF.',
-        'resumo' => '<h3>Missão 08 — Importação (AI/EPS/PDF) e Exportação Básica (CDR, JPG, PNG, PDF)</h3><p>Importe arquivos externos (Ctrl+I), salve versões compatíveis em .CDR e exporte (Ctrl+E) para JPG, PNG e PDF.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Ao enviar arquivos .CDR para quem usa Corel mais antigo, escolha a versão de salvamento compatível na caixa Salvar Como.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 08 — Importação (AI/EPS/PDF) e Exportação Básica (CDR, JPG, PNG, PDF)
+
+Importe arquivos externos (Ctrl+I), salve versões compatíveis em .CDR e exporte (Ctrl+E) para JPG, PNG e PDF.
+
+Dica de Designer & CorelDRAW:
+Ao enviar arquivos .CDR para quem usa Corel mais antigo, escolha a versão de salvamento compatível na caixa Salvar Como.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como importar arquivos de Illustrator e EPS para o Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/COkOfTh846c', 'Aula em Português do Brasil (11 min) sobre Importação (AI/EPS/PDF) e Exportação Básica (CDR, JPG, PNG, PDF). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como salvar um arquivo no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/v6g2rhP1GFw', 'Aprenda a Salvar arquivos no Corel Draw. (8 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -430,7 +486,14 @@ $modulesData = [
         'ordem' => 9,
         'titulo' => '09 · [Intermediario] Curvas, Bézier, Caneta e Mídia Artística',
         'desc' => 'Trace vetores limpos com Bézier, Caneta e Mão Livre, e crie traços expressivos com Mídia Artística.',
-        'resumo' => '<h3>Missão 09 — Curvas, Bézier, Caneta e Mídia Artística</h3><p>Trace vetores limpos com Bézier, Caneta e Mão Livre, e crie traços expressivos com Mídia Artística.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Menos nós = curva mais suave e profissional! Evite excesso de pontos ao contornar desenhos com Bézier.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 09 — Curvas, Bézier, Caneta e Mídia Artística
+
+Trace vetores limpos com Bézier, Caneta e Mão Livre, e crie traços expressivos com Mídia Artística.
+
+Dica de Designer & CorelDRAW:
+Menos nós = curva mais suave e profissional! Evite excesso de pontos ao contornar desenhos com Bézier.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como fazer desenhos no Corel Draw com a ferramenta de curvas — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/TNvLD_0i71M', 'Como desenhar no corel draw? Como desenhar usando ferramentas de curvas? (28 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como desenhar usando a mídia artística no corel draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/lz4k71oqlg0', 'Como desenhar no corel draw? Como usar a mídia artística no coreldraw? (27 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -456,7 +519,14 @@ $modulesData = [
         'ordem' => 10,
         'titulo' => '10 · [Intermediario] Mesa Digitalizadora e Pressão de Traço no CorelDRAW',
         'desc' => 'Configure mesa digitalizadora (Wacom) e sensibilidade à pressão para ilustrações e pixel art vetorial.',
-        'resumo' => '<h3>Missão 10 — Mesa Digitalizadora e Pressão de Traço no CorelDRAW</h3><p>Configure mesa digitalizadora (Wacom) e sensibilidade à pressão para ilustrações e pixel art vetorial.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Ative o suporte à pressão na Mídia Artística ou ferramenta Mão Livre para variar a espessura do traço naturalmente.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 10 — Mesa Digitalizadora e Pressão de Traço no CorelDRAW
+
+Configure mesa digitalizadora (Wacom) e sensibilidade à pressão para ilustrações e pixel art vetorial.
+
+Dica de Designer & CorelDRAW:
+Ative o suporte à pressão na Mídia Artística ou ferramenta Mão Livre para variar a espessura do traço naturalmente.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar uma mesa digitalizadora no Corel de modo fácil - Wacom One — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/_pjH1CNUt-g', 'Como usar uma mesa digitalizadora no Corel de modo fácil - Wacom One? Como configurar mesa digitalizadora. (23 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como configurar pressão de mesa digitalizadora no Corel de modo fácil - wacon one — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/AcZmSHIJgzw', 'Como configurar pressão de mesa digitalizadora no Corel de modo fácil - wacon one? Como configurar mesa digitalizadora. (14 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -482,7 +552,14 @@ $modulesData = [
         'ordem' => 11,
         'titulo' => '11 · [Intermediario] Modelagem Booleana: Soldar, Aparar, Intersecção e Símbolos',
         'desc' => 'Domine Soldar, Aparar, Intersecção, Simplificar, Frente menos Verso, Combinar e criação de símbolos.',
-        'resumo' => '<h3>Missão 11 — Modelagem Booleana: Soldar, Aparar, Intersecção e Símbolos</h3><p>Domine Soldar, Aparar, Intersecção, Simplificar, Frente menos Verso, Combinar e criação de símbolos.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> A ordem de seleção importa em Aparar e Frente menos Verso: selecione primeiro o objeto cortador, depois o alvo!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 11 — Modelagem Booleana: Soldar, Aparar, Intersecção e Símbolos
+
+Domine Soldar, Aparar, Intersecção, Simplificar, Frente menos Verso, Combinar e criação de símbolos.
+
+Dica de Designer & CorelDRAW:
+A ordem de seleção importa em Aparar e Frente menos Verso: selecione primeiro o objeto cortador, depois o alvo!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo Principal · Aula 05: Aparar (Trim), Intersecção e Cores (Prof. Elias)', 'https://www.youtube.com/embed/NiJrvVn3DsE', 'Aula 05 do Prof. Elias Gomes com modelagem booleana (Aparar/Soldar/Intersecção) aplicada na prática.'),
             vid('Vídeo PT-BR · Como Aparar ou Soldar elementos no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/XVWhhLhKn4M', 'Como aparar ou soldar objetos no Corel Draw? Pra que serve a ferramenta de soldar e aparar no corel? (14 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -508,7 +585,14 @@ $modulesData = [
         'ordem' => 12,
         'titulo' => '12 · [Intermediario] Sistemas de Cores: CMYK, RGB, Pantone e Códigos HEX',
         'desc' => 'Entenda quando usar CMYK, RGB, Tons de Cinza, Pantone e códigos hexadecimais sem distorcer cores na gráfica.',
-        'resumo' => '<h3>Missão 12 — Sistemas de Cores: CMYK, RGB, Pantone e Códigos HEX</h3><p>Entenda quando usar CMYK, RGB, Tons de Cinza, Pantone e códigos hexadecimais sem distorcer cores na gráfica.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Nunca feche arquivo de gráfica em RGB: o verde limão e azul neon do RGB ficam opacos ao converter para CMYK.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 12 — Sistemas de Cores: CMYK, RGB, Pantone e Códigos HEX
+
+Entenda quando usar CMYK, RGB, Tons de Cinza, Pantone e códigos hexadecimais sem distorcer cores na gráfica.
+
+Dica de Designer & CorelDRAW:
+Nunca feche arquivo de gráfica em RGB: o verde limão e azul neon do RGB ficam opacos ao converter para CMYK.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · O que é CMYK e o que é RGB? Qual a diferença? — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/ICu0G5aqCO8', 'Nessa aula do curso grátis de Corel Draw 2022 você vai aprender: (19 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como converter cores CMYK, RGB, TONS DE CINZA no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/NL2qaUNNLH8', 'Aula em Português do Brasil (14 min) sobre Sistemas de Cores: CMYK, RGB, Pantone e Códigos HEX. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -548,7 +632,14 @@ $modulesData = [
         'ordem' => 13,
         'titulo' => '13 · [Intermediario] Paletas, Conta-gotas, Substituição e Harmonia de Cores',
         'desc' => 'Use paletas de cores, Conta-gotas (Prof. Elias), Localizar e Substituir cores e regras de harmonia cromática.',
-        'resumo' => '<h3>Missão 13 — Paletas, Conta-gotas, Substituição e Harmonia de Cores</h3><p>Use paletas de cores, Conta-gotas (Prof. Elias), Localizar e Substituir cores e regras de harmonia cromática.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Use a Paleta do Documento na parte inferior para reutilizar exatamente as mesmas cores em todo o projeto.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 13 — Paletas, Conta-gotas, Substituição e Harmonia de Cores
+
+Use paletas de cores, Conta-gotas (Prof. Elias), Localizar e Substituir cores e regras de harmonia cromática.
+
+Dica de Designer & CorelDRAW:
+Use a Paleta do Documento na parte inferior para reutilizar exatamente as mesmas cores em todo o projeto.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo Principal · Aula 06: Acabamento Vetorial, Ordenação e Conta-gotas (Prof. Elias)', 'https://www.youtube.com/embed/YjGU2QDu8uw', 'Aula 06 do Prof. Elias Gomes finalizando a vetorização com Conta-gotas, cores e ordenação de camadas.'),
             vid('Vídeo PT-BR · Como usar a paleta de cores do Corel Draw do jeito certo — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/lrnTsf42oSw', 'Aula em Português do Brasil (15 min) sobre Paletas, Conta-gotas, Substituição e Harmonia de Cores. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -576,7 +667,14 @@ $modulesData = [
         'ordem' => 14,
         'titulo' => '14 · [Intermediario] Degradês (Gradientes) e Acabamentos Metálicos',
         'desc' => 'Crie preenchimentos gradientes lineares, radiais, cônicos, copie degradês de imagens e aplique ouro/prata/cobre.',
-        'resumo' => '<h3>Missão 14 — Degradês (Gradientes) e Acabamentos Metálicos</h3><p>Crie preenchimentos gradientes lineares, radiais, cônicos, copie degradês de imagens e aplique ouro/prata/cobre.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Pressione F11 para abrir a caixa completa de Preenchimento Gradiente ou use a tecla G (Preenchimento Interativo).</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 14 — Degradês (Gradientes) e Acabamentos Metálicos
+
+Crie preenchimentos gradientes lineares, radiais, cônicos, copie degradês de imagens e aplique ouro/prata/cobre.
+
+Dica de Designer & CorelDRAW:
+Pressione F11 para abrir a caixa completa de Preenchimento Gradiente ou use a tecla G (Preenchimento Interativo).
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar o degradê no corel draw - Efeito Gradiente — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/y6FPDoBY2IA', 'Como usar o efeito gradiente ou o degradê no corel draw? (18 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como usar o preenchimento gradiente de modo profissional no Corel Draw? — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/y8NPzyRb85w', 'Aula em Português do Brasil (14 min) sobre Degradês (Gradientes) e Acabamentos Metálicos. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -603,7 +701,14 @@ $modulesData = [
         'ordem' => 15,
         'titulo' => '15 · [Intermediario] Tipografia: Texto Artístico, Parágrafo e Identificação de Fontes',
         'desc' => 'Domine Texto Artístico vs. Texto de Parágrafo, kerning, conversão em curvas (Ctrl+Q) e identificação de fontes.',
-        'resumo' => '<h3>Missão 15 — Tipografia: Texto Artístico, Parágrafo e Identificação de Fontes</h3><p>Domine Texto Artístico vs. Texto de Parágrafo, kerning, conversão em curvas (Ctrl+Q) e identificação de fontes.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Antes de enviar uma arte para a gráfica, converta todos os textos em curvas (Ctrl+Q) para não haver substituição de fonte!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 15 — Tipografia: Texto Artístico, Parágrafo e Identificação de Fontes
+
+Domine Texto Artístico vs. Texto de Parágrafo, kerning, conversão em curvas (Ctrl+Q) e identificação de fontes.
+
+Dica de Designer & CorelDRAW:
+Antes de enviar uma arte para a gráfica, converta todos os textos em curvas (Ctrl+Q) para não haver substituição de fonte!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo Principal · Projeto Ursinho e Ferramenta Texto (Prof. Elias)', 'https://drive.google.com/file/d/1MXTw185wPjeMC9kuqhuWq4pfnW6p_upk/preview', 'Aula do Prof. Elias Gomes iniciando o novo projeto (Ursinho) e demonstrando a Ferramenta Texto.'),
             vid('Vídeo PT-BR · Como editar textos no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/VqrVuo8lIJw', 'Como editar texto no corel draw? Como justificar texto? Como inserir a letra capitular? Como converter o texto em curvas? (29 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -629,7 +734,14 @@ $modulesData = [
         'ordem' => 16,
         'titulo' => '16 · [Intermediario] Texto ao Caminho, Redesenho de Fontes e Lettering',
         'desc' => 'Ajuste textos em círculos e curvas, distribua objetos ao caminho e redesenhe letras e logotipos tipográficos.',
-        'resumo' => '<h3>Missão 16 — Texto ao Caminho, Redesenho de Fontes e Lettering</h3><p>Ajuste textos em círculos e curvas, distribua objetos ao caminho e redesenhe letras e logotipos tipográficos.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Após usar Ajustar Texto ao Caminho, use Ctrl+K (Separar) se quiser mover ou apagar o círculo-guia sem apagar o texto.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 16 — Texto ao Caminho, Redesenho de Fontes e Lettering
+
+Ajuste textos em círculos e curvas, distribua objetos ao caminho e redesenhe letras e logotipos tipográficos.
+
+Dica de Designer & CorelDRAW:
+Após usar Ajustar Texto ao Caminho, use Ctrl+K (Separar) se quiser mover ou apagar o círculo-guia sem apagar o texto.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como colocar texto em circulo no Corel Draw (fácil) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/9sHZyIBH0jc', 'Aula em Português do Brasil (14 min) sobre Texto ao Caminho, Redesenho de Fontes e Lettering. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como ajustar objetos ao caminho no Corel Draw de modo fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/cqW1hBvtXNc', 'Aula em Português do Brasil (11 min) sobre Texto ao Caminho, Redesenho de Fontes e Lettering. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -669,7 +781,14 @@ $modulesData = [
         'ordem' => 17,
         'titulo' => '17 · [Intermediario] PowerClip, Pop-Out 3D e Enquadramento de Fotos',
         'desc' => 'Coloque fotos dentro de formas vetoriais, crie efeitos de imagem saindo do objeto e molduras personalizadas.',
-        'resumo' => '<h3>Missão 17 — PowerClip, Pop-Out 3D e Enquadramento de Fotos</h3><p>Coloque fotos dentro de formas vetoriais, crie efeitos de imagem saindo do objeto e molduras personalizadas.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Segure Ctrl e clique no PowerClip para entrar rapidamente no modo de edição sem precisar usar o menu.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 17 — PowerClip, Pop-Out 3D e Enquadramento de Fotos
+
+Coloque fotos dentro de formas vetoriais, crie efeitos de imagem saindo do objeto e molduras personalizadas.
+
+Dica de Designer & CorelDRAW:
+Segure Ctrl e clique no PowerClip para entrar rapidamente no modo de edição sem precisar usar o menu.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar o Power Clip no Corel Draw?  Inserir uma foto num quadro fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/vBV1PpCg9ug', 'Como inserir uma foto ou imagem dentro de um quadro? Como usar o powerclip? (9 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como fazer efeito de imagem saindo de objeto no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/lYxoqhEiwB4', 'Aula em Português do Brasil (8 min) sobre PowerClip, Pop-Out 3D e Enquadramento de Fotos. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -695,7 +814,14 @@ $modulesData = [
         'ordem' => 18,
         'titulo' => '18 · [Intermediario] Contornos, Sombras, Block Shadow e Transparência',
         'desc' => 'Configure Caneta de Contorno (F12), Contorno Interativo, Sombra Projetada, Block Shadow e Transparência.',
-        'resumo' => '<h3>Missão 18 — Contornos, Sombras, Block Shadow e Transparência</h3><p>Configure Caneta de Contorno (F12), Contorno Interativo, Sombra Projetada, Block Shadow e Transparência.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Sempre marque \'Escalar com objeto\' na Caneta de Contorno (F12) para que a borda não fique grossa ou fina demais ao redimensionar um logo!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 18 — Contornos, Sombras, Block Shadow e Transparência
+
+Configure Caneta de Contorno (F12), Contorno Interativo, Sombra Projetada, Block Shadow e Transparência.
+
+Dica de Designer & CorelDRAW:
+Sempre marque \'Escalar com objeto\' na Caneta de Contorno (F12) para que a borda não fique grossa ou fina demais ao redimensionar um logo!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar contornos no CorelDraw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/GutmyBGNBj4', 'Como usar fios e contorno no corel draw? Como engrossar uma linha? Como fazer linha pontilhada no Corel Draw? (25 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como usar a ferramenta de contorno no CorelDraw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/UivwxhyAUVQ', 'Como usar o efeito de contorno no corel draw? Como fazer no corel? (8 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -723,15 +849,19 @@ $modulesData = [
         'ordem' => 19,
         'titulo' => '19 · [Intermediario] Remoção de Fundo de Imagens no CorelDRAW + remove.bg',
         'desc' => 'Aprenda a remover fundos de imagens com Máscara de Cor de Bitmap, recorte Bézier+PowerClip, corte e remove.bg.',
-        'resumo' => '<h3>Missão 19 — Remoção de Fundo de Imagens no CorelDRAW + remove.bg</h3><p>Aprenda a remover fundos de imagens com Máscara de Cor de Bitmap, recorte Bézier+PowerClip, corte e remove.bg.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Para fundos simples e lisos, use Máscara de Cor de Bitmap no CorelDRAW; para cabelos e fotos complexas, use o remove.bg e importe o PNG transparente!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 19 — Remoção de Fundo de Imagens no CorelDRAW + remove.bg
+
+Aprenda a remover fundos de imagens com Máscara de Cor de Bitmap, recorte Bézier+PowerClip, corte e remove.bg.
+
+Dica de Designer & CorelDRAW:
+Para fundos simples e lisos, use Máscara de Cor de Bitmap no CorelDRAW; para cabelos e fotos complexas, use o remove.bg e importe o PNG transparente!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar a máscara de bitmap do Corel para remover o fundo de uma imagem — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/tUIBPHfxQic', 'Aula em Português do Brasil (8 min) sobre Remoção de Fundo de Imagens no CorelDRAW + remove.bg. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como remover o fundo de uma foto usando uma gambiarra no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/hnSaStr07sQ', 'Aula em Português do Brasil (6 min) sobre Remoção de Fundo de Imagens no CorelDRAW + remove.bg. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como Recortar uma imagem no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/I1EC-F5Q70g', 'Aula em Português do Brasil (7 min) sobre Remoção de Fundo de Imagens no CorelDRAW + remove.bg. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Remova o Fundo de Qualquer Imagem Grátis com Esta Ferramenta! — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/qD2MLyUtlyU', 'Remova o Fundo de Qualquer Imagem Grátis com Esta Ferramenta! (2 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
-        ],
-        'extra_links' => [
-            ['titulo' => 'Ferramenta Web · remove.bg (Remover Fundo com IA)', 'url' => 'https://www.remove.bg/', 'desc' => 'Site recomendado pelo Prof. Elias para remover fundos de fotos com 1 clique e importar em PNG no CorelDRAW.'],
         ],
         'cards' => [
             flip('Máscara de Cor de Bitmap', 'Bitmaps > Máscara de cor de bitmap: oculta cores sólidas de fundo diretamente no CorelDRAW.', 'CorelDRAW'),
@@ -753,7 +883,14 @@ $modulesData = [
         'ordem' => 20,
         'titulo' => '20 · [Intermediario] Efeitos Avançados: Mistura, Distorção, Envelope e Extrusão 3D',
         'desc' => 'Crie transições com Mistura (Blend), deformações com Envelope e Distorção, e profundidade com Extrusão 3D.',
-        'resumo' => '<h3>Missão 20 — Efeitos Avançados: Mistura, Distorção, Envelope e Extrusão 3D</h3><p>Crie transições com Mistura (Blend), deformações com Envelope e Distorção, e profundidade com Extrusão 3D.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Use Envelope em textos e logotipos para encaixá-los em bandeiras, escudos, círculos ou perspectivas.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 20 — Efeitos Avançados: Mistura, Distorção, Envelope e Extrusão 3D
+
+Crie transições com Mistura (Blend), deformações com Envelope e Distorção, e profundidade com Extrusão 3D.
+
+Dica de Designer & CorelDRAW:
+Use Envelope em textos e logotipos para encaixá-los em bandeiras, escudos, círculos ou perspectivas.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar a ferramenta de mistura do Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/tzK4guc5npg', 'Aula em Português do Brasil (11 min) sobre Efeitos Avançados: Mistura, Distorção, Envelope e Extrusão 3D. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como usar a Ferramenta de Distorção no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/wyIL2JfvTqs', 'Como usar a ferramenta de distorção no corel draw? Pra que serve a ferramenta de distorção no corel? (14 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -794,7 +931,14 @@ $modulesData = [
         'ordem' => 21,
         'titulo' => '21 · [Intermediario] PowerTRACE: Rastreio e Vetorização Automática de Bitmaps',
         'desc' => 'Transforme imagens pixeladas em vetores com Rastrear Bitmap, PowerTRACE 4x mais rápido e limpeza de imagem.',
-        'resumo' => '<h3>Missão 21 — PowerTRACE: Rastreio e Vetorização Automática de Bitmaps</h3><p>Transforme imagens pixeladas em vetores com Rastrear Bitmap, PowerTRACE 4x mais rápido e limpeza de imagem.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> No PowerTRACE, use \'Rastreio do Contorno > Logotipo\' ou \'Logotipo Detalhado\' e marque \'Remover cor de fundo\' para resultados mais limpos.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 21 — PowerTRACE: Rastreio e Vetorização Automática de Bitmaps
+
+Transforme imagens pixeladas em vetores com Rastrear Bitmap, PowerTRACE 4x mais rápido e limpeza de imagem.
+
+Dica de Designer & CorelDRAW:
+No PowerTRACE, use \'Rastreio do Contorno > Logotipo\' ou \'Logotipo Detalhado\' e marque \'Remover cor de fundo\' para resultados mais limpos.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar Rastrear Bitmap no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/OeLQ9BZjEWE', 'Como rastrear um bitmap no Corel Draw? Como redesenhar um logotipo no corel? Pra que serve rastrear bitmap no corel? (19 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · CORELDRAW 2026: NOVA ATUALIZAÇÃO! Text-to-Vector, PowerTRACE 4X MAIS RÁPIDO e MUITO MAIS — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/xud-wXc1-3s', 'CORELDRAW 2026: NOVA ATUALIZAÇÃO! Text-to-Vector, PowerTRACE 4X MAIS RÁPIDO e MUITO MAIS (20 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -822,7 +966,14 @@ $modulesData = [
         'ordem' => 22,
         'titulo' => '22 · [Intermediario] Vetorização Manual de Logotipos, Esboços e Recorte',
         'desc' => 'Refaça logotipos pixelados manualmente com perfeição, vetorize esboços e transforme logos ruins em vetores profissionais.',
-        'resumo' => '<h3>Missão 22 — Vetorização Manual de Logotipos, Esboços e Recorte</h3><p>Refaça logotipos pixelados manualmente com perfeição, vetorize esboços e transforme logos ruins em vetores profissionais.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Sempre bloqueie a imagem de referência (clique direito > Bloquear) antes de começar a redesenhar um logotipo por cima.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 22 — Vetorização Manual de Logotipos, Esboços e Recorte
+
+Refaça logotipos pixelados manualmente com perfeição, vetorize esboços e transforme logos ruins em vetores profissionais.
+
+Dica de Designer & CorelDRAW:
+Sempre bloqueie a imagem de referência (clique direito > Bloquear) antes de começar a redesenhar um logotipo por cima.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como refazer um logotipo no corel draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/OiWzV5Hsr3o', 'Como vetorizar um logo no Corel Draw? Como redesenhar um logotipo no corel? Pra que serve rastrear objetos no corel? (20 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Redesenhar um logotipo no Corel Draw de modo fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/pnKdg77B_8E', 'Aula em Português do Brasil (9 min) sobre Vetorização Manual de Logotipos, Esboços e Recorte. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -850,7 +1001,14 @@ $modulesData = [
         'ordem' => 23,
         'titulo' => '23 · [Intermediario] Projeto Prático: Desenho Vetorial do Zero (4 Partes)',
         'desc' => 'Série prática em 4 etapas: construção de formas, detalhamento, pintura com gradientes e acabamento 3D.',
-        'resumo' => '<h3>Missão 23 — Projeto Prático: Desenho Vetorial do Zero (4 Partes)</h3><p>Série prática em 4 etapas: construção de formas, detalhamento, pintura com gradientes e acabamento 3D.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Divida ilustrações complexas em camadas lógicas: esboço bloqueado, contorno base, preenchimentos, sombras e brilhos.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 23 — Projeto Prático: Desenho Vetorial do Zero (4 Partes)
+
+Série prática em 4 etapas: construção de formas, detalhamento, pintura com gradientes e acabamento 3D.
+
+Dica de Designer & CorelDRAW:
+Divida ilustrações complexas em camadas lógicas: esboço bloqueado, contorno base, preenchimentos, sombras e brilhos.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como fazer um desenho simples no Corel Draw de modo fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/iyE6wYQA9e0', 'Como fazer um desenho simples no Corel? Como desenhar no Corel Draw? (26 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como fazer um desenho simples no Corel Draw de modo fácil - Parte 2 — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/rPXVp3SJ-vQ', 'Como fazer um desenho simples no Corel? Como desenhar no Corel Draw? (18 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -877,7 +1035,14 @@ $modulesData = [
         'ordem' => 24,
         'titulo' => '24 · [Intermediario] Projeto Prático Completo: Vetorizando o Ursinho + Ilustração',
         'desc' => 'Acompanhe a aula completa do Prof. Elias vetorizando o Ursinho do zero e reforce com pintura vetorial em PT-BR.',
-        'resumo' => '<h3>Missão 24 — Projeto Prático Completo: Vetorizando o Ursinho + Ilustração</h3><p>Acompanhe a aula completa do Prof. Elias vetorizando o Ursinho do zero e reforce com pintura vetorial em PT-BR.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Use Elipses, Bézier, Aparar/Soldar e Conta-gotas combinados para vetorizar personagens com traços limpos e expressivos.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 24 — Projeto Prático Completo: Vetorizando o Ursinho + Ilustração
+
+Acompanhe a aula completa do Prof. Elias vetorizando o Ursinho do zero e reforce com pintura vetorial em PT-BR.
+
+Dica de Designer & CorelDRAW:
+Use Elipses, Bézier, Aparar/Soldar e Conta-gotas combinados para vetorizar personagens com traços limpos e expressivos.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo Principal · Aula 09: Desenhando o Ursinho do Zero (Prof. Elias)', 'https://drive.google.com/file/d/1KlwjkOa2Lt_vPPHK7AKWnHHGzp24lLjF/preview', 'Projeto prático completo conduzido pelo Prof. Elias Gomes vetorizando o Ursinho passo a passo.'),
             vid('Vídeo PT-BR · Como fazer um desenho e pintar no Corel Draw de modo fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/Q_aI0D5Gqro', 'Como fazer um desenho e pintar no Corel Draw de modo fácil? Como desenhar no Corel. (28 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -915,7 +1080,14 @@ $modulesData = [
         'ordem' => 25,
         'titulo' => '25 · [Avancado] Corel PHOTO-PAINT e Tratamento de Fotos na Suíte Corel',
         'desc' => 'Trate fotos dentro do CorelDRAW e domine o Corel PHOTO-PAINT: efeitos, preto e branco, ajuste e troca de cor.',
-        'resumo' => '<h3>Missão 25 — Corel PHOTO-PAINT e Tratamento de Fotos na Suíte Corel</h3><p>Trate fotos dentro do CorelDRAW e domine o Corel PHOTO-PAINT: efeitos, preto e branco, ajuste e troca de cor.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Clique em \'Editar Bitmap\' com uma foto selecionada no CorelDRAW para abri-la direto no Corel PHOTO-PAINT e salvar de volta!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 25 — Corel PHOTO-PAINT e Tratamento de Fotos na Suíte Corel
+
+Trate fotos dentro do CorelDRAW e domine o Corel PHOTO-PAINT: efeitos, preto e branco, ajuste e troca de cor.
+
+Dica de Designer & CorelDRAW:
+Clique em \'Editar Bitmap\' com uma foto selecionada no CorelDRAW para abri-la direto no Corel PHOTO-PAINT e salvar de volta!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Curso Completo de Corel Photo-Paint do Zero (Grátis) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/69PkKPi9UAU', 'Curso Completo de Corel Photo-Paint do Zero (Grátis) (40 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como tratar fotos no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/L1SyCkxBr-k', 'Como tratar uma imagem no Corel Draw? Como ajustar os níveis de uma foto no corel? Como tratar uma foto no corel? (16 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -944,13 +1116,20 @@ $modulesData = [
         'ordem' => 26,
         'titulo' => '26 · [Avancado] Inteligência Artificial no CorelDRAW 2026 e CorelDRAW Web/Go',
         'desc' => 'Explore Text-to-Vector, geração de imagens com IA, vetorização de esboços, CorelDRAW Go e CorelDRAW Web.',
-        'resumo' => '<h3>Missão 26 — Inteligência Artificial no CorelDRAW 2026 e CorelDRAW Web/Go</h3><p>Explore Text-to-Vector, geração de imagens com IA, vetorização de esboços, CorelDRAW Go e CorelDRAW Web.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Mesmo ao gerar vetores com IA (Text-to-Vector), sempre revise e limpe os nós na Ferramenta Forma antes de enviar para corte ou gráfica!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 26 — Inteligência Artificial no CorelDRAW 2026 e CorelDRAW Web/Go
+
+Explore Text-to-Vector, geração de imagens com IA, vetorização de esboços, CorelDRAW Go e CorelDRAW Web.
+
+Dica de Designer & CorelDRAW:
+Mesmo ao gerar vetores com IA (Text-to-Vector), sempre revise e limpe os nós na Ferramenta Forma antes de enviar para corte ou gráfica!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Testei as novas ferramentas de IA do novo CorelDRAW Graphics Suite 2026 — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/9Iu7SKB_HI0', 'Testei as novas ferramentas de IA do novo CorelDRAW Graphics Suite 2026 (15 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como usar a nova IA do CorelDRAW Graphics Suite 2026 para criar Imagens! — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/4pdw8KIkTE4', 'Como usar a nova IA do CorelDRAW Graphics Suite 2026 para criar Imagens! (8 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · O Jeito Mais Fácil de Vetorizar um Logo Hoje no CorelDRAW! — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/3Vymv5g5R40', 'O Jeito Mais Fácil de Vetorizar um Logo Hoje no CorelDRAW! (3 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como Transformar um Esboço em um Desenho Vetorial Profissional! — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/GHCmmBmCpds', 'Como Transformar um Esboço em um Desenho Vetorial Profissional! (3 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
-            vid('Vídeo PT-BR · Como Transformar um Esboço em um Desenho Vetorial Profissional! — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/hHcE6LbHR1Q', 'Como Transformar um Esboço em um Desenho Vetorial Profissional! (2 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
+            vid('Vídeo PT-BR · Como Transformar um Esboço em um Desenho Vetorial Profissional! (Parte 2 · 2 min) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/hHcE6LbHR1Q', 'Como Transformar um Esboço em um Desenho Vetorial Profissional! (2 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Conheça o CorelDRAW Go – Como usar Passo a Passo! (Fácil) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/LSDXF3B6FyE', 'Conheça o CorelDRAW Go – Como usar Passo a Passo! (Fácil) (24 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · CorelDRAW Web Funciona? Criando um Logo do Zero no Navegador! — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/nA0CH_emfOM', 'CorelDRAW Web Funciona? Criando um Logo do Zero no Navegador! (17 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
         ],
@@ -974,7 +1153,14 @@ $modulesData = [
         'ordem' => 27,
         'titulo' => '27 · [Avancado] Fundamentos de Logotipos, Grid Geométrico e Identidade Visual',
         'desc' => 'Aprenda teoria de logotipos (isotipo, isologo, imagotipo), briefing, grid geométrico e Manual de Marca.',
-        'resumo' => '<h3>Missão 27 — Fundamentos de Logotipos, Grid Geométrico e Identidade Visual</h3><p>Aprenda teoria de logotipos (isotipo, isologo, imagotipo), briefing, grid geométrico e Manual de Marca.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Um bom logotipo funciona primeiro em 1 cor (preto e branco) e em tamanho reduzido (como ícone de perfil) antes de receber efeitos!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 27 — Fundamentos de Logotipos, Grid Geométrico e Identidade Visual
+
+Aprenda teoria de logotipos (isotipo, isologo, imagotipo), briefing, grid geométrico e Manual de Marca.
+
+Dica de Designer & CorelDRAW:
+Um bom logotipo funciona primeiro em 1 cor (preto e branco) e em tamanho reduzido (como ícone de perfil) antes de receber efeitos!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · O que é um logotipo, como criar um bom logotipo — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/egsqaWwYacY', 'Aula em Português do Brasil (25 min) sobre Fundamentos de Logotipos, Grid Geométrico e Identidade Visual. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Tipos de logotipo - isotipo, isologo, imagotipo — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/lw4FW0z0yuM', 'Quais são os tipos de logotipo? Como classificar os logotipos? (15 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -1003,7 +1189,14 @@ $modulesData = [
         'ordem' => 28,
         'titulo' => '28 · [Avancado] Criação de Logotipos na Prática (Projetos Guiados)',
         'desc' => 'Acompanhe 8 projetos completos de criação de logotipos no CorelDRAW passo a passo, do esboço à apresentação.',
-        'resumo' => '<h3>Missão 28 — Criação de Logotipos na Prática (Projetos Guiados)</h3><p>Acompanhe 8 projetos completos de criação de logotipos no CorelDRAW passo a passo, do esboço à apresentação.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Entregue sempre ao cliente um pacote organizado: .CDR (em curvas), .PDF vetorial, .SVG e .PNG com fundo transparente.</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 28 — Criação de Logotipos na Prática (Projetos Guiados)
+
+Acompanhe 8 projetos completos de criação de logotipos no CorelDRAW passo a passo, do esboço à apresentação.
+
+Dica de Designer & CorelDRAW:
+Entregue sempre ao cliente um pacote organizado: .CDR (em curvas), .PDF vetorial, .SVG e .PNG com fundo transparente.
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como fazer um logotipo no Corel Draw (FÁCIL) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/oc0O_saHIlk', 'Como criar um bom logotipo no Corel? (52 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como criar um logotipo no Corel Draw - (passo a passo) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/erbokUs7fqE', 'Como criar um bom logotipo no Corel? Como criar um logo de pizzaria? (50 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -1047,11 +1240,18 @@ $modulesData = [
         'ordem' => 29,
         'titulo' => '29 · [Avancado] Redes Sociais, Thumbnails, Estampas, Camisetas e Canecas',
         'desc' => 'Crie posts e stories para Instagram, thumbnails para YouTube, camisetas esportivas, mockups, canecas e padrões de estampa.',
-        'resumo' => '<h3>Missão 29 — Redes Sociais, Thumbnails, Estampas, Camisetas e Canecas</h3><p>Crie posts e stories para Instagram, thumbnails para YouTube, camisetas esportivas, mockups, canecas e padrões de estampa.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Para redes sociais trabalhe em RGB e pixels (1080x1350 feed, 1080x1920 stories); para sublimação de canecas espelhe a arte antes de imprimir!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 29 — Redes Sociais, Thumbnails, Estampas, Camisetas e Canecas
+
+Crie posts e stories para Instagram, thumbnails para YouTube, camisetas esportivas, mockups, canecas e padrões de estampa.
+
+Dica de Designer & CorelDRAW:
+Para redes sociais trabalhe em RGB e pixels (1080x1350 feed, 1080x1920 stories); para sublimação de canecas espelhe a arte antes de imprimir!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Criar Posts Profissionais para Instagram — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/ZkcNXjDrxlw', 'Aula em Português do Brasil (38 min) sobre Redes Sociais, Thumbnails, Estampas, Camisetas e Canecas. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como criar Post para Instagram no Corel Draw Fácil (AULA GRÁTIS) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/839ESKizJ4U', 'Como criar Post para Instagram no Corel Draw Fácil (AULA GRÁTIS) (26 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
-            vid('Vídeo PT-BR · Como criar Post para Instagram no Corel Draw Fácil (AULA GRÁTIS) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/knab7eS8GxY', 'Como criar Post para Instagram no Corel Draw Fácil (AULA GRÁTIS) (24 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
+            vid('Vídeo PT-BR · Como criar Post para Instagram no Corel Draw Fácil (AULA GRÁTIS) (Parte 2 · 24 min) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/knab7eS8GxY', 'Como criar Post para Instagram no Corel Draw Fácil (AULA GRÁTIS) (24 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como fazer thumbnail - capa para youtube - no Corel de um modo fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/Xsb8LfbmAEs', 'Aula em Português do Brasil (25 min) sobre Redes Sociais, Thumbnails, Estampas, Camisetas e Canecas. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · (TUTORIAL) Como fazer uma camiseta no CorelDraw  - Camisa do Barcelona — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/ysIxSJnEPtc', 'Aula em Português do Brasil (26 min) sobre Redes Sociais, Thumbnails, Estampas, Camisetas e Canecas. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como fazer mudar as cores de uma camiseta no Corel estilo Mockup de camiseta personalizado? — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/kQFgcVupePw', 'Aula em Português do Brasil (15 min) sobre Redes Sociais, Thumbnails, Estampas, Camisetas e Canecas. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -1079,7 +1279,14 @@ $modulesData = [
         'ordem' => 30,
         'titulo' => '30 · [Avancado] Produção Gráfica: Cartões de Visita, Cotas Técnicas e Impressos',
         'desc' => 'Monte cartões de visita simples, duplos e mini, domine Dimensão Paralela, Conectores e preparo para plotter de recorte.',
-        'resumo' => '<h3>Missão 30 — Produção Gráfica: Cartões de Visita, Cotas Técnicas e Impressos</h3><p>Monte cartões de visita simples, duplos e mini, domine Dimensão Paralela, Conectores e preparo para plotter de recorte.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Cartão de visita padrão brasileiro mede 90x50 mm (ou 88x48 mm); adicione 2–3 mm de sangria de cada lado e 4–5 mm de margem de segurança interna!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 30 — Produção Gráfica: Cartões de Visita, Cotas Técnicas e Impressos
+
+Monte cartões de visita simples, duplos e mini, domine Dimensão Paralela, Conectores e preparo para plotter de recorte.
+
+Dica de Designer & CorelDRAW:
+Cartão de visita padrão brasileiro mede 90x50 mm (ou 88x48 mm); adicione 2–3 mm de sangria de cada lado e 4–5 mm de margem de segurança interna!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como Fazer um Cartão de Visitas no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/CcaPbN7exCk', 'Aula em Português do Brasil (30 min) sobre Produção Gráfica: Cartões de Visita, Cotas Técnicas e Impressos. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como criar um Cartão de Visitas no Corel Draw — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/axP9I23OBrE', 'Como fazer um cartão de visitas? Como criar um cartão de visitas no Corel Draw? Bem-vindo ao nosso curso gratuito de Corel Draw! (25 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -1124,7 +1331,14 @@ $modulesData = [
         'ordem' => 31,
         'titulo' => '31 · [Avancado] Dados Variáveis (Impressão Mesclada), Automação e Projetos Editoriais',
         'desc' => 'Gere centenas de números sequenciais, certificados, etiquetas, 100 posts com IA e diagrame jornais e livros.',
-        'resumo' => '<h3>Missão 31 — Dados Variáveis (Impressão Mesclada), Automação e Projetos Editoriais</h3><p>Gere centenas de números sequenciais, certificados, etiquetas, 100 posts com IA e diagrame jornais e livros.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Com Impressão Mesclada + arquivo CSV/TXT você gera 500 certificados ou 1.000 rifas numeradas em menos de 2 minutos!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 31 — Dados Variáveis (Impressão Mesclada), Automação e Projetos Editoriais
+
+Gere centenas de números sequenciais, certificados, etiquetas, 100 posts com IA e diagrame jornais e livros.
+
+Dica de Designer & CorelDRAW:
+Com Impressão Mesclada + arquivo CSV/TXT você gera 500 certificados ou 1.000 rifas numeradas em menos de 2 minutos!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como usar a impressão mesclada no corel - Criar números sequenciais automaticamente — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/bZ1i6T8f-nQ', 'Como usar a impressão mesclada no CorelDraw?Como fazer números sequenciais no Corel? (11 min, PT-BR). Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Usar a impressão mesclada no corel - Números sequênciais automaticamente para notas, talões e rifas — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/92GVLa9KzSI', 'Aula em Português do Brasil (9 min) sobre Dados Variáveis (Impressão Mesclada), Automação e Projetos Editoriais. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -1169,7 +1383,14 @@ $modulesData = [
         'ordem' => 32,
         'titulo' => '32 · [Avancado] Fechamento de Arquivo, Pré-Impressão, Portfólio e Mercado',
         'desc' => 'Feche PDF/X-1a para gráfica (sangria, marcas de corte, ink limit 240%, verniz localizado), exporte em lote e monte seu portfólio.',
-        'resumo' => '<h3>Missão 32 — Fechamento de Arquivo, Pré-Impressão, Portfólio e Mercado</h3><p>Feche PDF/X-1a para gráfica (sangria, marcas de corte, ink limit 240%, verniz localizado), exporte em lote e monte seu portfólio.</p><p><strong>Dica de Designer &amp; CorelDRAW:</strong> Checklist final antes da gráfica: 1) CMYK; 2) 300 DPI; 3) Textos em curvas (Ctrl+Q); 4) Sangria + Marcas de corte; 5) PDF/X-1a!</p><p><em>Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).</em></p>',
+        'resumo' => 'Missão 32 — Fechamento de Arquivo, Pré-Impressão, Portfólio e Mercado
+
+Feche PDF/X-1a para gráfica (sangria, marcas de corte, ink limit 240%, verniz localizado), exporte em lote e monte seu portfólio.
+
+Dica de Designer & CorelDRAW:
+Checklist final antes da gráfica: 1) CMYK; 2) 300 DPI; 3) Textos em curvas (Ctrl+Q); 4) Sangria + Marcas de corte; 5) PDF/X-1a!
+
+Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Nell).',
         'videos' => [
             vid('Vídeo PT-BR · Como fechar um arquivo para a gráfica- passo a passo - Designer Gráfico — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/J7JgwUJGYas', 'Aula em Português do Brasil (12 min) sobre Fechamento de Arquivo, Pré-Impressão, Portfólio e Mercado. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
             vid('Vídeo PT-BR · Como resolver ink limit 240% ao enviar arquivos para gráfica - Design Gráfico — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/4B4FVf8H0Kw', 'Aula em Português do Brasil (10 min) sobre Fechamento de Arquivo, Pré-Impressão, Portfólio e Mercado. Créditos do vídeo: canal Coisas de Designer (David Nell).'),
@@ -1227,7 +1448,7 @@ foreach ($modulesData as $m) {
 
     $tResumo = 'Resumo da missão';
     $keptTitles[] = $tResumo;
-    upsertConteudo($aulaId, $tResumo, 'texto', null, null, $m['resumo'], $ord++, 0);
+    upsertConteudo($aulaId, $tResumo, 'texto', $m['resumo'], null, $m['desc'], $ord++, 0);
 
     foreach ($m['videos'] as $v) {
         $keptTitles[] = $v['titulo'];
@@ -1237,11 +1458,13 @@ foreach ($modulesData as $m) {
     $pdfPath = sprintf('cursos/coreldraw/modulo-%02d.pdf', $m['ordem']);
     $tPdf = 'Guia · ' . preg_replace('/^\d+\s*·\s*\[[^\]]+\]\s*/', '', $m['titulo']);
     $keptTitles[] = $tPdf;
-    upsertConteudo($aulaId, $tPdf, 'pdf', null, $pdfPath, 'Apostila em PDF em Português do Brasil alinhada ao módulo.', $ord++, 0);
+    upsertConteudo($aulaId, $tPdf, 'pdf', null, $pdfPath, 'Apostila em PDF em Português do Brasil alinhada ao módulo.', $ord++, 1);
 
     $deck = [
+        'kind' => 'flip_deck',
         'titulo' => 'Cards · ' . preg_replace('/^\d+\s*·\s*\[[^\]]+\]\s*/', '', $m['titulo']),
-        'memorization_note' => $MEMO,
+        'hint' => 'Clique no card para virar.',
+        'memo' => $MEMO,
         'cards' => $m['cards'],
     ];
     $keptTitles[] = $deck['titulo'];
