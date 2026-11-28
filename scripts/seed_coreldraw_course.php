@@ -793,7 +793,7 @@ $modulesData = [
             vid('Vídeo 3 · Criando um Pôster de Impacto — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/yfvReux7n2I', 'Composição, hierarquia visual e contraste em peças promocionais.'),
             vid('Vídeo PT-BR · Como Criar um Manual de Identidade Visual (Manual de Marca) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/PAi1hmVAgP8', 'Estruturação completa de manual de marca no CorelDRAW em Português do Brasil.'),
             vid('Vídeo PT-BR · Como Criar um Logotipo no CorelDRAW (Passo a Passo) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/oc0O_saHIlk', 'Projeto completo de logotipo do zero no CorelDRAW em Português do Brasil.'),
-            vid('Vídeo PT-BR · Posts para Instagram no CorelDRAW (Medidas de Reels e Carrossel) — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/GU6ew_0pb6M', 'Medidas corretas e montagem para redes sociais em Português do Brasil.'),
+            vid('Vídeo PT-BR · Como Criar Post para Instagram no CorelDRAW Fácil — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/839ESKizJ4U', 'Aula gratuita e completa em Português do Brasil sobre criação de post para redes sociais no CorelDRAW.'),
             vid('Vídeo PT-BR · Criar Posts e Stories Profissionais para Instagram no CorelDRAW — Créditos: Coisas de Designer (David Nell)', 'https://www.youtube.com/embed/ZkcNXjDrxlw', 'Aula prática de social media no CorelDRAW em Português do Brasil.'),
         ],
         'ref' => $REF_COREL,
