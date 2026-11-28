@@ -1,13 +1,16 @@
 <?php
 /**
- * Cria/atualiza de forma idempotente o curso de CorelDRAW (2021-2024 PT-BR),
- * seguindo exatamente os moldes do curso modelo (PHP em Missao):
- * - 10 modulos tematicos em ordem
- * - Resumo da missao (texto), Video (YouTube embed / Drive preview), Guia (PDF)
- * - Cards flip (10 cards por modulo + memo), Referencia oficial (link)
- * - Quiz (10 questoes: mcq, input, match) por modulo
- * - Provas (30 questoes, anti-cola, 30 min, 1 tentativa) nos modulos-chave 1, 3, 5, 9 e 10
- * - XP gamificado automatico (10 XP por item concluido)
+ * Cria/atualiza de forma idempotente o curso completo de CorelDRAW & Design Gráfico (2021-2024 PT-BR):
+ * - 14 módulos temáticos em ordem pedagógica (34h a 44h estimadas)
+ * - Resumo da missão (texto com dicas de CorelDRAW + Design Gráfico)
+ * - Vídeos (aulas originais do Prof. Elias + vídeos oficiais CorelDRAW/Corel Discovery Center/neutros com créditos)
+ * - Guia em PDF (modulo-01.pdf a modulo-14.pdf) + Matriz Curricular atualizada
+ * - Cards flip (10 cards por módulo + memo)
+ * - Referência oficial (link) + remove.bg no Módulo 9 (Remoção de Fundo)
+ * - Arena Interativa CorelDRAW (/arena-corel/index.php?modulo=N) em TODOS os 14 módulos
+ * - Quiz (10 questões: mcq, input, match) por módulo
+ * - Provas (30 questões, anti-cola, 30 min, 1 tentativa) nos módulos-chave 1, 3, 5, 7, 9, 11 e 14
+ * - XP gamificado automático (10 XP por item concluído no LMS + XP/estrelas/carinhas na Arena)
  */
 require dirname(__DIR__) . '/vendor/autoload.php';
 $app = require_once dirname(__DIR__) . '/bootstrap/app.php';
@@ -69,6 +72,11 @@ function provaPack(string $titulo, array $questions, string $intro, string $succ
     ];
 }
 
+function vid(string $titulo, string $url, string $desc): array
+{
+    return ['titulo' => $titulo, 'url' => $url, 'desc' => $desc];
+}
+
 function upsertAula(int $cursoId, int $ordem, string $titulo, string $descricao): int
 {
     $existing = DB::table('aulas')
@@ -128,17 +136,17 @@ function upsertConteudo(int $aulaId, string $titulo, string $tipo, ?string $url,
     return (int) DB::table('conteudos')->insertGetId($payload);
 }
 
-$MEMO = 'Também serve como memorização: tente acertar na sua memória ou pensamento o que representa esta ferramenta ou atalho no CorelDRAW antes de virar. Ao virar, veja se você acertou ou errou, e mentalize onde precisa melhorar.';
+$MEMO = 'Também serve como memorização: tente acertar na sua memória ou pensamento o que representa esta ferramenta, conceito de design ou atalho no CorelDRAW antes de virar. Ao virar, veja se você acertou ou errou.';
 
 // 1. Upsert Curso
 $courseTitle = 'CorelDRAW em Missão — Do Zero à Vetorização';
 $existingCourse = DB::table('cursos')->where('titulo', $courseTitle)->first();
 $coursePayload = [
     'titulo' => $courseTitle,
-    'descricao' => 'Curso prático de design vetorial no CorelDRAW Graphics Suite (2021–2024, interface PT-BR). Aprenda da interface e formas geométricas até a vetorização profissional com Bézier, Ferramenta Forma, Aparar, Intersecção, Rastreio, Texto e fechamento para gráfica e web.',
+    'descricao' => 'Curso completo de CorelDRAW Graphics Suite (2021–2024 PT-BR) e Design Gráfico em 14 módulos (34h a 44h). Inclui vídeo-aulas, guias em PDF, cards de memorização, 14 Arenas interativas com XP/estrelas/carinhas, remoção de fundo (CorelDRAW + remove.bg), vetorização, identidade visual, quizzes e provas.',
     'categoria' => 'Design Grafico',
-    'duracao_horas_min' => 20,
-    'duracao_horas_max' => 30,
+    'duracao_horas_min' => 34,
+    'duracao_horas_max' => 44,
     'nivel_trilha' => 'trilha_completa',
     'capa_path' => 'cursos/capas/coreldraw-em-missao.svg',
     'matriz_path' => 'cursos/matrizes/curso-corel-matriz.pdf',
@@ -156,10 +164,17 @@ if ($existingCourse) {
     $cursoId = (int) DB::table('cursos')->insertGetId($coursePayload);
 }
 
-// Matricular alunos ativos do curso modelo (se ainda nao matriculados)
-foreach ([3, 11, 13] as $alunoId) {
-    $userExists = DB::table('users')->where('id', $alunoId)->exists();
-    if ($userExists) {
+// Matricular alunos ativos + usuário canário de testes
+$enrollEmails = ['usertesteai@codar.local', 'aluno@example.com', 'leandro@codar.local'];
+$enrollIds = [3, 11, 13];
+foreach ($enrollEmails as $em) {
+    $uid = DB::table('users')->where('email', $em)->value('id');
+    if ($uid) {
+        $enrollIds[] = (int) $uid;
+    }
+}
+foreach (array_values(array_unique($enrollIds)) as $alunoId) {
+    if (DB::table('users')->where('id', $alunoId)->exists()) {
         $hasMat = DB::table('matriculas')->where('aluno_id', $alunoId)->where('curso_id', $cursoId)->exists();
         if (!$hasMat) {
             DB::table('matriculas')->insert([
@@ -175,7 +190,6 @@ foreach ([3, 11, 13] as $alunoId) {
 
 $PROVA_INTRO = "Prova objetiva do módulo.\n1 tentativa · 30 minutos · mínimo 70%.\nNão saia da página. Anti-fraude ativo (cópia, cola e troca de aba são monitoradas).\nIsto protege o seu aprendizado — como em processo seletivo real.";
 
-// Helper to expand a base bank to 30 unique questions for Provas
 function buildProva30(array $specific, array $corelBank): array
 {
     $all = array_merge($specific, $corelBank);
@@ -198,453 +212,691 @@ $corelGeneralBank = [
     q_mcq('Na Ferramenta Forma (F10), dar duplo clique em um nó existente:', ['Exclui o nó', 'Duplica o documento', 'Exporta PDF', 'Muda para RGB'], 0),
     q_mcq('Na Ferramenta Forma (F10), dar duplo clique sobre uma linha/segmento:', ['Adiciona um novo nó', 'Apaga o objeto inteiro', 'Abre o PowerTRACE', 'Salva o arquivo'], 0),
     q_mcq('Qual operação booleana usa um objeto sobreposto como "faca" para recortar outro?', ['Soldar', 'Aparar (Trim)', 'Agrupar', 'Bloquear'], 1),
-    q_mcq('Qual operação cria um novo objeto apenas com a área comum de sobreposição?', ['Aparar', 'Intersecção', 'Excluir', 'Desagrupar'], 1),
-    q_mcq('Qual tecla mantemos pressionada para selecionar múltiplos objetos para Aparar/Intersecção?', ['Shift', 'CapsLock', 'Esc', 'F1'], 0),
-    q_mcq('Qual ferramenta captura a cor exata de um objeto ou bitmap na tela?', ['Mão Livre', 'Conta-gotas de Cor', 'Polígono', 'Espiral'], 1),
-    q_mcq('Qual atalho ativa a Ferramenta Texto?', ['F4', 'F6', 'F8', 'F10'], 2),
-    q_mcq('Qual atalho converte objetos ou textos em curvas editáveis?', ['Ctrl+Q', 'Ctrl+I', 'Ctrl+E', 'Ctrl+S'], 0),
-    q_mcq('Qual modelo de cor é padrão para impressão gráfica profissional?', ['RGB', 'CMYK', 'HEX', 'HSB'], 1),
-    q_mcq('Qual modelo de cor é padrão para telas, web e redes sociais?', ['CMYK', 'Pantone', 'RGB', 'Grayscale'], 2),
-    q_mcq('Qual atalho abre a janela de Exportar (PNG, JPG, SVG)?', ['Ctrl+E', 'Ctrl+I', 'Ctrl+P', 'Ctrl+N'], 0),
-    q_mcq('A extensão nativa dos arquivos editáveis do CorelDRAW é:', ['.psd', '.ai', '.cdr', '.svg'], 2),
-    q_mcq('O recurso que converte automaticamente um bitmap em vetor editável chama-se:', ['PowerTRACE', 'AutoSave', 'Mesh Fill', 'PageDown'], 0),
+    q_mcq('Qual operação une vários objetos selecionados em uma única forma contínua?', ['Soldar (Weld)', 'Aparar', 'Desagrupar', 'Bloquear'], 0),
+    q_mcq('Qual operação cria um novo objeto apenas com a área comum entre dois objetos?', ['Soldar', 'Intersecção (Intersect)', 'Faca', 'Texto'], 1),
+    q_mcq('Qual atalho converte formas geométricas ou textos em curvas editáveis?', ['Ctrl+Q', 'Ctrl+E', 'Ctrl+I', 'Ctrl+Z'], 0),
+    q_mcq('Qual atalho centraliza o objeto selecionado exatamente no centro da página?', ['C', 'P', 'X', 'M'], 1),
+    q_mcq('Qual atalho agrupa objetos selecionados?', ['Ctrl+G', 'Ctrl+U', 'Ctrl+K', 'Ctrl+L'], 0),
+    q_mcq('Qual atalho desagrupa um grupo de objetos?', ['Ctrl+U', 'Ctrl+G', 'Ctrl+Q', 'Ctrl+P'], 0),
+    q_mcq('Para alinhar dois objetos pelo centro horizontal e vertical usamos:', ['C e E', 'F2 e F4', 'Q e W', '1 e 2'], 0),
+    q_mcq('Qual ferramenta permite capturar a cor exata de uma foto ou objeto?', ['Conta-gotas', 'Mão livre', 'Espiral', 'Tabela'], 0),
+    q_mcq('Qual ferramenta aplica texto artístico ou texto de parágrafo?', ['F6', 'F7', 'F8', 'F10'], 2),
+    q_mcq('Qual recurso encaixa uma foto ou desenho dentro de um recipiente vetorial mantendo-o editável?', ['PowerClip', 'PowerTRACE', 'Soldar', 'Sangria'], 0),
+    q_mcq('Qual padrão de cores é obrigatório para impressão em gráfica?', ['RGB', 'CMYK', 'HEX', 'PNG'], 1),
+    q_mcq('Qual padrão de cores é usado para telas, sites e redes sociais?', ['CMYK', 'RGB', 'Pantone Coated apenas', 'PDF/X'], 1),
+    q_mcq('Qual atalho abre a janela Exportar (PNG, JPG, SVG)?', ['Ctrl+E', 'Ctrl+I', 'Ctrl+O', 'Ctrl+S'], 0),
+    q_mcq('Qual formato vetorial aberto nativo salva todo o projeto editável do CorelDRAW?', ['.cdr', '.jpg', '.bmp', '.mp4'], 0),
+    q_mcq('Por que devemos converter textos em curvas (Ctrl+Q) antes de fechar um arquivo para gráfica?', ['Para evitar substituição de fonte se a gráfica não tiver a fonte instalada', 'Para diminuir a resolução para 10 dpi', 'Para apagar as cores', 'Para transformar o vetor em MP3'], 0),
 ];
 
+$REF_COREL = 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm';
+
 $modulesData = [
+    // MÓDULO 1
     [
         'ordem' => 1,
-        'titulo' => '01 · [Basico] Apresentação, Interface e Visão Geral do CorelDRAW',
-        'desc' => 'Interface do CorelDRAW 2021–2024 (PT-BR), Vetor vs Bitmap e demonstração prática.',
-        'resumo' => "Missão 1 — Apresentação, Interface e Visão Geral (CorelDRAW 2021–2024 PT-BR)\n\nNesta aula introdutória você conhece a interface moderna do CorelDRAW em Português, a Caixa de Ferramentas à esquerda, a Barra de Propriedades no topo e a Paleta de Cores à direita, além de acompanhar uma demonstração prática de vetorização manual do cachorrinho (língua, focinho e olhos).\n\nChecklist:\n[ ] Identificar Caixa de Ferramentas, Barra de Propriedades e Paleta de Cores\n[ ] Entender a diferença entre Vetor (matemático) e Bitmap (pixels)\n[ ] Testar F4 para enquadrar o desenho na tela\n[ ] Assistir ao vídeo de demonstração prática (Aula 01)",
-        'video' => 'https://www.youtube.com/embed/cwAiXvqFuxw',
-        'video_desc' => 'Vídeo de demonstração prática do curso de CorelDRAW (versão 2021–2024 PT-BR), mostrando edição de língua, focinho e olhos com Forma e Seleção.',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('.cdr', 'Extensão nativa dos arquivos editáveis do CorelDRAW.', 'Formato de arquivo'),
-            flip('Vetor', 'Gráfico baseado em equações matemáticas; amplia sem perder qualidade.', 'Conceito fundamental'),
-            flip('Bitmap', 'Imagem formada por grade de pixels (JPG/PNG); perde nitidez ao ampliar.', 'Conceito fundamental'),
-            flip('Caixa de Ferramentas', 'Barra vertical à esquerda com Seleção, Forma, Bézier, Zoom e Formas.', 'Interface PT-BR'),
-            flip('Barra de Propriedades', 'Barra contextual superior que muda conforme a ferramenta ativa.', 'Interface PT-BR'),
-            flip('Paleta de Cores', 'Barra lateral com amostras; clique esquerdo preenche, direito contorna.', 'Cores'),
-            flip('F4', 'Enquadra todos os objetos da página na visualização.', 'Atalho de Zoom'),
-            flip('Barra de Espaço', 'Alterna rapidamente entre a ferramenta atual e a Seleção.', 'Atalho'),
-            flip('CorelDRAW 2021–2024', 'Geração moderna utilizada no curso, com interface em Português PT-BR.', 'Versão do curso'),
-            flip('Sem título-1.cdr', 'Documento padrão recém-criado antes do primeiro salvamento.', 'Área de trabalho'),
+        'titulo' => '01 · [Basico] Apresentação, Interface, Workspace e Vetor vs. Bitmap',
+        'desc' => 'Visão geral do CorelDRAW 2021–2024 PT-BR, interface, barras e diferença entre vetor e bitmap.',
+        'resumo' => "Missão 1 — Apresentação, Interface e Visão Geral do CorelDRAW\n\nBem-vindo(a) à trilha completa de CorelDRAW & Design Gráfico! Nesta missão conhecemos o ambiente CorelDRAW Graphics Suite (2021–2024 PT-BR), diferenciamos gráficos vetoriais de bitmaps e configuramos a área de trabalho para trabalhar com agilidade.\n\nDica de Design: Vetores são perfeitos para logotipos, ícones e tipografia porque mantêm nitidez infinita em qualquer escala.\n\nChecklist:\n[ ] Assistir à Aula 1 do Prof. Elias e aos vídeos complementares oficiais\n[ ] Ler o Guia PDF do Módulo 01\n[ ] Praticar os 10 Cards Flip de interface e atalhos\n[ ] Concluir a Arena 01 (Vetor vs Bitmap) e a Prova do Módulo 1",
+        'videos' => [
+            vid('Vídeo Principal · Aula 01: Apresentação e Interface (Prof. Elias)', 'https://www.youtube.com/embed/cwAiXvqFuxw', 'Aula 01 do Prof. Elias Gomes apresentando a interface e primeiros passos no CorelDRAW.'),
+            vid('Vídeo Complementar · Tutorial Completo CorelDRAW 2021 (90 min) — Créditos: CorelDRAW', 'https://www.youtube.com/embed/kSQe1fEf4gU', 'Masterclass oficial do canal CorelDRAW cobrindo ferramentas essenciais e fluxo completo.'),
+            vid('Vídeo Complementar · Visão Geral em Português — Créditos: CorelDRAW', 'https://www.youtube.com/embed/tAJJf5jvuBo', 'Apresentação oficial da suíte CorelDRAW em Português.'),
+            vid('Vídeo Complementar · Vetor vs Bitmap na Prática — Créditos: CorelDRAW', 'https://www.youtube.com/embed/yS_6E2s5bho', 'Explicação oficial sobre a diferença entre gráficos vetoriais e raster/bitmap.'),
         ],
-        'quiz' => quizPack('Quiz · Apresentação e Interface do CorelDRAW', [
-            q_mcq('Qual versão/interface do CorelDRAW é utilizada nas aulas deste curso?', ['CorelDRAW 9 em inglês', 'CorelDRAW Graphics Suite 2021–2024 em Português (PT-BR)', 'Corel Photo-Paint apenas', 'CorelDRAW 4 DOS'], 1),
-            q_mcq('Na demonstração da Aula 01, qual trabalho prático é exibido na tela?', ['Planilha financeira', 'Vetorização manual de um cachorrinho cartoon', 'Edição de vídeo 4K', 'Modelagem 3D CAD'], 1),
-            q_mcq('Qual a principal característica de uma arte vetorial?', ['Perde qualidade ao dar zoom', 'É formada por curvas matemáticas escaláveis sem serrilhado', 'Só pode ser salva em JPG', 'Não possui contornos'], 1),
-            q_mcq('Qual barra muda dinamicamente conforme a ferramenta selecionada?', ['Barra de Tarefas do Windows', 'Barra de Propriedades', 'Barra de Status apenas', 'Relógio do sistema'], 1),
-            q_input('Digite a extensão padrão dos arquivos editáveis do CorelDRAW (com ponto):', '.cdr'),
-            q_mcq('Qual tecla enquadra todos os objetos do projeto na tela?', ['F4', 'F1', 'F12', 'Delete'], 0),
-            q_match('Associe cada elemento da interface à sua função.', [
-                ['Caixa de Ferramentas', 'Selecionar, desenhar e editar objetos'],
-                ['Paleta de Cores', 'Aplicar preenchimento e contorno'],
-                ['Barra de Propriedades', 'Opções contextuais da ferramenta'],
-                ['F4', 'Zoom enquadrando todo o desenho'],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('Gráfico Vetorial', 'Desenho baseado em fórmulas matemáticas (nós e curvas). Pode ser ampliado infinitamente sem perder nitidez.', 'Conceito'),
+            flip('Bitmap (Raster)', 'Imagem composta por pixels (JPG, PNG). Perde qualidade e serrilha ao ampliar muito.', 'Conceito'),
+            flip('Barra de Propriedades', 'Barra dinâmica abaixo da Barra Padrão que muda conforme a ferramenta ou objeto selecionado.', 'Interface'),
+            flip('Caixa de Ferramentas', 'Barra vertical à esquerda com Seleção, Forma, Zoom, Bézier, Retângulo, Elipse e Texto.', 'Interface'),
+            flip('Paleta de Cores', 'Barra de amostras à direita: clique esquerdo = preenchimento; clique direito = contorno.', 'Interface'),
+            flip('F4', 'Enquadra todos os objetos do documento na tela.', 'Atalho'),
+            flip('F2 / F3', 'F2 ativa o Zoom pontual; F3 reduz o zoom.', 'Atalho'),
+            flip('Barra de Status', 'Exibe na parte inferior as dimensões, tipo de objeto, cor de preenchimento e contorno.', 'Interface'),
+            flip('Arquivo .CDR', 'Formato nativo editável do CorelDRAW que preserva nós, camadas e textos.', 'Arquivo'),
+            flip('X na Paleta de Cores', 'Remove o preenchimento (clique esquerdo) ou contorno (clique direito) do objeto selecionado.', 'Atalho visual'),
+        ],
+        'quiz' => quizPack('Quiz · Interface e Vetor vs Bitmap', [
+            q_mcq('Qual a principal característica de um objeto vetorial criado no CorelDRAW?', ['Perde nitidez ao ampliar', 'Mantém nitidez infinita em qualquer tamanho', 'É formado apenas por pixels', 'Só abre no Bloco de Notas'], 1),
+            q_input('Qual tecla enquadra todos os objetos do documento na tela?', 'F4'),
+            q_mcq('Onde ficam as opções dinâmicas da ferramenta ou objeto selecionado no momento?', ['Barra de Propriedades', 'Barra de Rolagem', 'Lixeira', 'Relógio do Windows'], 0),
+            q_mcq('Qual botão do mouse aplica cor de CONTORNO na paleta de cores?', ['Esquerdo', 'Direito', 'Scroll', 'Nenhum'], 1),
+            q_mcq('Qual botão do mouse aplica cor de PREENCHIMENTO na paleta de cores?', ['Esquerdo', 'Direito', 'Scroll', 'Shift + Direito'], 0),
+            q_match('Associe cada elemento da interface do CorelDRAW à sua função.', [
+                ['Caixa de Ferramentas', 'Seleção, Bézier, Retângulo, Elipse e Texto'],
+                ['Barra de Propriedades', 'Opções dinâmicas do objeto selecionado'],
+                ['Paleta de Cores', 'Amostras de preenchimento e contorno'],
+                ['Barra de Status', 'Resumo de posição, tamanho e cores do objeto'],
             ]),
-            q_mcq('Ao clicar com o botão ESQUERDO em uma cor da paleta, aplicamos:', ['Contorno', 'Preenchimento', 'Zoom', 'Exclusão'], 1),
-            q_mcq('Ao clicar com o botão DIREITO em uma cor da paleta, aplicamos:', ['Contorno', 'Preenchimento', 'Duplicação', 'Bloqueio'], 0),
-            q_mcq('Um arquivo PNG ou JPG importado para referência é um:', ['Vetor puro', 'Bitmap (pixels)', 'Arquivo de fonte', 'Script PHP'], 1),
-        ], 'Módulo 1 concluído! Você domina a interface do CorelDRAW 2021–2024.'),
-        'prova' => provaPack('Prova · Módulo 1 — Interface e Fundamentos', buildProva30([
-            q_input('Digite o atalho de teclado que enquadra todos os objetos na tela:', 'F4'),
-            q_input('Digite a extensão padrão de um projeto editável do CorelDRAW (ex: .cdr):', '.cdr'),
-            q_mcq('No vídeo da Aula 01, quais partes do cachorrinho são ajustadas com a ferramenta Forma?', ['Rodas e pneus', 'Língua, boca, focinho e olhos', 'Texto 3D', 'Tabela de preços'], 1),
-            q_mcq('Qual a diferença entre clique esquerdo e clique direito na paleta de cores?', ['Esquerdo contorna e direito preenche', 'Esquerdo preenche e direito contorna', 'Ambos apagam o objeto', 'Não há diferença'], 1),
-            q_mcq('Para alternar rapidamente para a ferramenta Seleção usando o teclado:', ['Barra de Espaço', 'Backspace', 'Insert', 'Pause'], 0),
-        ], $corelGeneralBank), $PROVA_INTRO, 'Prova do Módulo 1 concluída com sucesso!'),
+            q_mcq('Para remover completamente a cor de contorno de um objeto pela paleta, clicamos com o botão direito em:', ['No X (Sem cor) no topo da paleta', 'No Preto', 'No Branco', 'No Menu Ajuda'], 0),
+            q_input('Qual a extensão padrão dos arquivos editáveis do CorelDRAW?', '.cdr', 'Pode responder .cdr ou cdr'),
+            q_mcq('Qual tecla ativa rapidamente a lupa de Zoom?', ['F2', 'F8', 'F10', 'F12'], 0),
+            q_mcq('Por que o CorelDRAW é referência em gráficas e comunicação visual?', ['Porque gera vetores precisos prontos para impressão e corte', 'Porque só edita vídeos', 'Porque não usa cores', 'Porque roda apenas no celular'], 0),
+        ], 'Excelente! Você domina a interface e a base vetorial do CorelDRAW!'),
+        'prova' => provaPack('Prova · Módulo 1 — Fundamentos e Interface', buildProva30([
+            q_mcq('Um cliente pediu um logotipo que será usado tanto em um lápis quanto em um outdoor. Qual tipo de arte você deve criar no CorelDRAW?', ['Arte vetorial (.cdr)', 'Imagem bitmap 72 dpi', 'Print de tela JPG', 'GIF'], 0),
+            q_input('Qual tecla enquadra todos os objetos do projeto na janela (F4)?', 'F4'),
+            q_mcq('Como remover o preenchimento de um retângulo deixando apenas o contorno?', ['Clique esquerdo no ícone X (Sem cor) da paleta', 'Clique direito no Preto', 'Delete', 'Ctrl+E'], 0),
+            q_mcq('Qual barra exibe as coordenadas X/Y, largura e altura exatas do objeto selecionado?', ['Barra de Propriedades', 'Caixa de Ferramentas', 'Barra de Título', 'Paleta CMYK'], 0),
+            q_mcq('Ao usar a versão PT-BR do CorelDRAW 2021–2024, qual o nome da barra lateral esquerda com as ferramentas de desenho?', ['Caixa de Ferramentas', 'Gerenciador de Impressão', 'Tabela de Fontes', 'PowerTRACE'], 0),
+        ], $corelGeneralBank), $PROVA_INTRO, 'Parabéns! Você concluiu a Prova do Módulo 1!'),
     ],
+    // MÓDULO 2
     [
         'ordem' => 2,
-        'titulo' => '02 · [Basico] Formas Geométricas, Atalhos e Impressão em Mosaico',
-        'desc' => 'Retângulo, Elipse, Polígono, Estrela, Ctrl/Shift e impressão em formato mosaico.',
-        'resumo' => "Missão 2 — Formas Geométricas, Atalhos e Impressão em Mosaico\n\nAntes de vetorizar personagens complexos, dominamos as formas básicas (Retângulo F6, Elipse F7, Polígono Y, Estrela, Espiral), restrições com Ctrl e Shift, duplicação com Ctrl+D e o conceito de impressão em mosaico para artes maiores que uma folha A4.\n\nChecklist:\n[ ] Criar quadrados e círculos perfeitos segurando Ctrl\n[ ] Testar duplicação rápida com Ctrl+D\n[ ] Explorar Polígono, Estrela e Espiral\n[ ] Entender como dividir uma arte grande em mosaico A4",
-        'video' => null,
-        'video_desc' => '',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('F6', 'Ativa a ferramenta Retângulo.', 'Atalho de ferramenta'),
-            flip('F7', 'Ativa a ferramenta Elipse (círculos e ovais).', 'Atalho de ferramenta'),
-            flip('Y', 'Ativa a ferramenta Polígono.', 'Atalho de ferramenta'),
-            flip('Ctrl + Arrastar', 'Restringe a proporção (quadrado ou círculo perfeito).', 'Modificador'),
-            flip('Shift + Arrastar', 'Desenha a forma a partir do ponto central.', 'Modificador'),
-            flip('Ctrl+D', 'Duplica o objeto selecionado imediatamente.', 'Atalho de edição'),
-            flip('Estrela / Espiral', 'Formas paramétricas ajustáveis na Barra de Propriedades.', 'Ferramentas de forma'),
-            flip('Impressão em Mosaico', 'Divide uma arte maior que A4 em várias folhas alinhadas.', 'Impressão'),
-            flip('P', 'Centraliza o objeto selecionado no centro da página.', 'Atalho de alinhamento'),
-            flip('Z', 'Ativa a ferramenta Zoom para aproximar ou afastar.', 'Atalho de visualização'),
+        'titulo' => '02 · [Basico] Formas Geométricas, Alinhamento, Camadas e Mosaico',
+        'desc' => 'Retângulo (F6), Elipse (F7), Polígono, alinhamento (P, C, E), camadas e impressão em mosaico.',
+        'resumo' => "Missão 2 — Formas Geométricas, Alinhamento e Organização\n\nTodo grande projeto de design nasce de formas geométricas bem alinhadas. Aqui dominamos Retângulo (F6), Elipse (F7), Polígono (Y), travamento 1:1 com Ctrl, alinhamento instantâneo por teclado (P, C, E) e Gerenciador de Objetos/Camadas.\n\nChecklist:\n[ ] Assistir aos vídeos oficiais de Retângulo, Elipse, Alinhamento e Camadas\n[ ] Ler o Guia PDF do Módulo 02\n[ ] Praticar os Cards Flip e concluir a Arena 02\n[ ] Realizar o Quiz do Módulo 2",
+        'videos' => [
+            vid('Vídeo 1 · Ferramenta Retângulo no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/9D4xr8j0sTc', 'Como desenhar retângulos, quadrados perfeitos e arredondar cantos.'),
+            vid('Vídeo 2 · Ferramenta Elipse no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/Bt4WTebCQZ0', 'Elipses, círculos perfeitos, setores (tortas) e arcos.'),
+            vid('Vídeo 3 · Alinhar e Distribuir Objetos — Créditos: CorelDRAW', 'https://www.youtube.com/embed/2IC9AjACIyQ', 'Técnicas profissionais de alinhamento e distribuição com atalhos.'),
+            vid('Vídeo 4 · Trabalhando com Camadas (Layers) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/YX8jo1y_m1Y', 'Organização de projetos complexos usando o Docker Objetos/Camadas.'),
         ],
-        'quiz' => quizPack('Quiz · Formas Geométricas e Mosaico', [
-            q_mcq('Qual tecla restringe a Elipse (F7) para formar um círculo perfeito?', ['Shift', 'Ctrl', 'Alt', 'Tab'], 1),
-            q_mcq('Qual atalho duplica o objeto selecionado no CorelDRAW?', ['Ctrl+D', 'Ctrl+W', 'Ctrl+Q', 'Ctrl+I'], 0),
-            q_mcq('Para imprimir uma arte bem maior que uma folha A4 usando impressora comum, usamos:', ['Formato Mosaico (Ladrilho)', 'Modo Rascunho apenas', 'Exportar para MP3', 'Bloqueio de camada'], 0),
-            q_input('Digite o atalho da ferramenta Elipse (apenas tecla, ex: F7):', 'F7'),
-            q_input('Digite o atalho da ferramenta Retângulo (apenas tecla):', 'F6'),
-            q_mcq('Segurar Shift ao desenhar um retângulo faz com que ele cresça:', ['Apenas para baixo', 'A partir do centro', 'Em 3D', 'Sem contorno'], 1),
-            q_match('Associe o atalho à sua função no CorelDRAW.', [
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('F6', 'Ativa a Ferramenta Retângulo.', 'Ferramenta'),
+            flip('F7', 'Ativa a Ferramenta Elipse.', 'Ferramenta'),
+            flip('Ctrl + Arrastar', 'Trava proporção 1:1 (quadrado perfeito ou círculo perfeito).', 'Atalho'),
+            flip('Shift + Arrastar', 'Desenha a forma a partir do ponto central.', 'Atalho'),
+            flip('Tecla P', 'Centraliza o objeto selecionado exatamente no centro da página.', 'Alinhamento'),
+            flip('Teclas C e E', 'Alinham dois ou mais objetos selecionados pelos centros (Vertical e Horizontal).', 'Alinhamento'),
+            flip('Ctrl+D / Tecla +', 'Duplica o objeto selecionado (Ctrl+D aplica deslocamento; + duplica exatamente em cima).', 'Atalho'),
+            flip('Ctrl+PageUp / PageDown', 'Move o objeto 1 nível para frente ou 1 nível para trás na camada.', 'Ordenação'),
+            flip('Shift+PageUp / PageDown', 'Envia o objeto para a frente total ou fundo total da camada.', 'Ordenação'),
+            flip('Impressão em Mosaico', 'Divide um pôster grande em várias folhas A4 com marcas de corte para colagem.', 'Impressão'),
+        ],
+        'quiz' => quizPack('Quiz · Formas Geométricas e Alinhamento', [
+            q_input('Qual tecla ativa a Ferramenta Retângulo?', 'F6'),
+            q_input('Qual tecla ativa a Ferramenta Elipse?', 'F7'),
+            q_mcq('Qual tecla seguramos ao arrastar uma Elipse para criar um círculo perfeito?', ['Ctrl', 'Esc', 'Tab', 'CapsLock'], 0),
+            q_input('Qual tecla centraliza um objeto no meio da página?', 'P'),
+            q_mcq('Com dois objetos selecionados, quais teclas alinham seus centros?', ['C e E', 'F2 e F4', 'Q e W', 'Z e X'], 0),
+            q_match('Associe o atalho à ação geométrica.', [
                 ['F6', 'Retângulo'],
                 ['F7', 'Elipse'],
-                ['Ctrl+D', 'Duplicar'],
                 ['P', 'Centralizar na página'],
+                ['+', 'Duplicar exatamente no mesmo lugar'],
             ]),
-            q_mcq('Onde ajustamos o número de lados de um Polígono ou pontas de uma Estrela?', ['Barra de Propriedades', 'Menu Ajuda', 'Lixeira', 'Paleta CMYK'], 0),
-            q_mcq('Qual tecla centraliza rapidamente um objeto no meio da página?', ['P', 'C', 'M', 'X'], 0),
-            q_mcq('Qual ferramenta permite desenhar círculos, ovais e arcos?', ['Elipse', 'Bézier', 'Conta-gotas', 'Borracha'], 0),
-        ], 'Boa! Formas geométricas e atalhos essenciais dominados.'),
-        'prova' => null,
+            q_mcq('Para colocar um objeto atrás de TODOS os outros na camada:', ['Shift+PageDown', 'Ctrl+Z', 'F4', 'Ctrl+I'], 0),
+            q_mcq('Na Barra de Propriedades do Retângulo, podemos:', ['Arredondar ou chanfrar os cantos com precisão em mm', 'Converter para áudio', 'Deletar o Windows', 'Mudar o idioma'], 0),
+            q_mcq('O Docker Objetos (Gerenciador de Objetos) serve para:', ['Visualizar, renomear, ocultar, bloquear e reordenar camadas e objetos', 'Navegar na internet', 'Fazer chamadas de vídeo', 'Editar planilhas'], 0),
+            q_mcq('O recurso de Impressão em Mosaico é útil quando:', ['Queremos imprimir uma arte grande (ex: A1) dividida em várias folhas A4', 'Queremos apagar nós', 'Queremos exportar SVG', 'Queremos usar RGB'], 0),
+        ], 'Show! Suas formas e alinhamentos agora têm precisão cirúrgica!'),
     ],
+    // MÓDULO 3
     [
         'ordem' => 3,
         'titulo' => '03 · [Basico] Caixa de Ferramentas, Importação (Ctrl+I) e Bézier',
-        'desc' => 'Ferramentas principais, importar e bloquear imagem, e início da vetorização do cachorrinho.',
-        'resumo' => "Missão 3 — Caixa de Ferramentas, Importação e Início da Vetorização com Bézier\n\nBaseada diretamente na Aula 03 do curso: recapitulamos as ferramentas da barra lateral (Seleção, Forma, Borracha, Zoom, Bézier, Linha de 2 pontos, B-spline, Retângulo, Elipse, Polígono, Estrela, Espiral, Texto, Dimensão, Conector, Contorno/Sombra, Transparência), importamos a imagem do cachorrinho com Ctrl+I, bloqueamos a referência (botão direito > Bloquear) e iniciamos a vetorização dos olhos e do contorno externo com Bézier.\n\nChecklist:\n[ ] Importar a imagem do cachorrinho com Arquivo > Importar (Ctrl+I)\n[ ] Bloquear a imagem com botão direito > Bloquear\n[ ] Criar os olhos com Elipse (Ctrl) e duplicar (Ctrl+D)\n[ ] Contornar com Bézier e fechar o caminho para converter em curvas",
-        'video' => 'https://www.youtube.com/embed/3-4c5fbFfRs',
-        'video_desc' => 'Aula 03 completa: Caixa de ferramentas, impressão em mosaico, Ctrl+I, Bloquear imagem e início da vetorização do cachorrinho com Bézier.',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('Ctrl+I', 'Arquivo > Importar: traz imagens de referência para o documento.', 'Atalho de importação'),
-            flip('Botão Direito > Bloquear', 'Impede que a imagem de referência se mova ao desenhar por cima.', 'Organização'),
-            flip('Ferramenta Bézier', 'Principal ferramenta para vetorizar contornos ponto a ponto.', 'Vetorização'),
-            flip('Linha de 2 Pontos / B-spline', 'Ferramentas irmãs da Bézier para segmentos e curvas suaves.', 'Desenho'),
-            flip('Contorno / Sombra', 'Grupo de ferramentas para efeitos de sombra e deslocamento.', 'Efeitos'),
-            flip('Transparência', 'Aplica transparência uniforme ou gradiente em objetos.', 'Efeitos'),
-            flip('Sem preenchimento', 'Botão esquerdo no X da paleta deixa o vetor transparente por dentro.', 'Paleta de Cores'),
-            flip('Fechar caminho', 'Clicar no primeiro nó criado pela Bézier fecha o objeto para colorir.', 'Vetorização'),
-            flip('Ctrl+PageDown', 'Recua o objeto selecionado para trás de outro objeto.', 'Camadas'),
-            flip('Duplo clique no nó', 'Na ferramenta Forma, cria ou remove um nó dependendo do contexto.', 'Edição de nós'),
+        'desc' => 'Importação de referência, bloqueio de imagem e traçado vetorial com a ferramenta Bézier.',
+        'resumo' => "Missão 3 — Caixa de Ferramentas, Importação e Bézier\n\nAqui começa a verdadeira vetorização! Aprendemos a importar imagens de referência com Ctrl+I, bloqueá-las para não saírem do lugar e traçar contornos precisos ponto a ponto com a Ferramenta Bézier.\n\nDica de Design: Posicione nós apenas nos pontos extremos das curvas (topo, base, laterais). Menos nós = curvas mais elegantes!\n\nChecklist:\n[ ] Assistir à Aula 3 do Prof. Elias e aos vídeos complementares oficiais\n[ ] Ler o Guia PDF do Módulo 03\n[ ] Praticar os Cards Flip e concluir a Arena 03\n[ ] Concluir Quiz e Prova do Módulo 3",
+        'videos' => [
+            vid('Vídeo Principal · Aula 03: Caixa de Ferramentas, Importação e Bézier (Prof. Elias)', 'https://www.youtube.com/embed/3-4c5fbFfRs', 'Aula 03 do Prof. Elias Gomes sobre importação de referência, bloqueio e traçado com Bézier.'),
+            vid('Vídeo Complementar · Visão Geral da Caixa de Ferramentas — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/cZpUOJemClI', 'Tour oficial pelos principais grupos de ferramentas do CorelDRAW.'),
+            vid('Vídeo Complementar · Dominando Ferramentas de Curva e Bézier — Créditos: CorelDRAW', 'https://www.youtube.com/embed/raJUw_ednsg', 'Passo a passo oficial para desenhar curvas suaves com Bézier e Caneta.'),
         ],
-        'quiz' => quizPack('Quiz · Aula 03 — Importação, Bloqueio e Bézier', [
-            q_mcq('Na Aula 03, qual atalho é usado para importar a imagem do cachorrinho?', ['Ctrl+E', 'Ctrl+I', 'Ctrl+O', 'Ctrl+D'], 1),
-            q_mcq('Por que devemos clicar com o botão direito > Bloquear na imagem importada?', ['Para aumentar a resolução', 'Para ela não sair do lugar enquanto vetorizamos por cima', 'Para converter em CMYK', 'Para apagar o fundo'], 1),
-            q_mcq('Qual ferramenta foi usada na Aula 03 para contornar a parte externa do olho e o rosto?', ['Borracha', 'Bézier', 'Conector', 'Dimensão angular'], 1),
-            q_input('Qual atalho envia um objeto selecionado para trás de outro (ex: Ctrl+PageDown)?', 'Ctrl+PageDown'),
-            q_mcq('Para desenhar apenas o contorno do olhinho sem preenchimento tampando a imagem:', ['Deixar preenchimento sem cor (X com botão esquerdo) e contorno colorido (botão direito)', 'Usar Borracha', 'Converter em bitmap', 'Aumentar o zoom'], 0),
-            q_mcq('Na Aula 03, quais ferramentas o professor cita como pouco usadas no dia a dia da vetorização artística?', ['Seleção e Bézier', 'Dimensão angular e Conector', 'Zoom e Forma', 'Elipse e Retângulo'], 1),
-            q_match('Associe a ação da Aula 03 ao comando correto.', [
-                ['Importar imagem', 'Ctrl+I'],
-                ['Travar imagem', 'Botão direito > Bloquear'],
-                ['Duplicar bolinha do olho', 'Ctrl+D'],
-                ['Enviar cor para trás', 'Ctrl+PageDown'],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('Ctrl+I', 'Atalho para Importar imagens bitmap ou outros arquivos para o documento.', 'Atalho'),
+            flip('Botão direito > Bloquear', 'Trava a imagem de referência para que não se mova ao clicar por cima.', 'Fluxo'),
+            flip('Ferramenta Bézier', 'Desenha segmentos retos (cliques) e curvas (clique + arrasto) ponto a ponto.', 'Ferramenta'),
+            flip('Alças de Bézier', 'Hastes que controlam a direção e a intensidade da curvatura de um nó.', 'Vetorização'),
+            flip('Fechar Caminho', 'Conectar o último nó ao primeiro nó inicial para permitir preenchimento interno.', 'Vetorização'),
+            flip('Menos Nós', 'Boa prática: usar o mínimo de nós possível para obter curvas limpas e fluidas.', 'Design'),
+            flip('Ferramenta Caneta (Pen)', 'Semelhante à Bézier, mas mostra uma pré-visualização da linha antes do próximo clique.', 'Ferramenta'),
+            flip('B-Spline', 'Cria curvas extremamente orgânicas por pontos de controle externos sem quebras bruscas.', 'Ferramenta'),
+            flip('Desbloquear', 'Botão direito > Desbloquear libera a referência ao concluir a vetorização.', 'Fluxo'),
+            flip('Barra de Propriedades (Bézier)', 'Permite ajustar espessura de contorno e estilo de ponta da linha.', 'Interface'),
+        ],
+        'quiz' => quizPack('Quiz · Importação e Ferramenta Bézier', [
+            q_input('Qual atalho importa uma imagem de referência para o CorelDRAW?', 'Ctrl+I'),
+            q_mcq('Como travar a imagem de referência para ela não sair do lugar enquanto você contorna?', ['Botão direito na imagem > Bloquear', 'Pressionar F4', 'Converter em texto', 'Exportar PNG'], 0),
+            q_mcq('Qual ferramenta desenha linhas e curvas ponto a ponto com alças de controle?', ['Bézier', 'Zoom', 'Conta-gotas', 'Tabela'], 0),
+            q_mcq('Por que um contorno feito com Bézier às vezes não aceita preenchimento de cor?', ['Porque o caminho está aberto (não conectou o último nó ao primeiro)', 'Porque está bloqueado o monitor', 'Porque falta internet', 'Porque usa CMYK'], 0),
+            q_mcq('Qual a regra de ouro sobre quantidade de nós ao vetorizar com Bézier?', ['Usar o mínimo necessário de nós para curvas mais limpas', 'Colocar 500 nós por centímetro', 'Nunca usar nós', 'Usar apenas quadrados'], 0),
+            q_match('Associe a ação ao recurso correto.', [
+                ['Ctrl+I', 'Importar imagem de referência'],
+                ['Bloquear', 'Impedir movimentação acidental da foto'],
+                ['Bézier', 'Traçar pontos e curvas vetoriais'],
+                ['Fechar caminho', 'Permitir preenchimento interno do vetor'],
             ]),
-            q_mcq('Quando clicamos e arrastamos com a ferramenta Forma após selecionar todos os nós:', ['Podemos converter os segmentos em curva arredondada', 'Fechamos o CorelDRAW', 'Exportamos PNG', 'Mudamos a fonte'], 0),
-            q_mcq('Por que o professor prefere não criar nós extras logo no início da Bézier?', ['Porque menos nós deixam a curva mais suave e evitam "bicos"', 'Porque o Corel só permite 3 nós', 'Porque apaga a cor', 'Porque trava o mouse'], 0),
-            q_mcq('Como desbloquear a imagem de referência após terminar a vetorização?', ['Botão direito > Desbloquear', 'F4', 'Ctrl+D', 'Reiniciar o PC'], 0),
-        ], 'Excelente! Você dominou os fundamentos da Aula 03.'),
-        'prova' => provaPack('Prova · Módulo 3 — Ferramentas, Importação e Bézier', buildProva30([
-            q_input('Qual atalho abre a janela de Importar imagem no CorelDRAW?', 'Ctrl+I'),
-            q_mcq('Na Aula 03, ao desenhar o olho do cachorrinho, qual tecla é usada com a Elipse para fazer o círculo perfeito?', ['Ctrl', 'Esc', 'F1', 'Tab'], 0),
-            q_mcq('O que acontece se você esquecer de fechar o caminho na ferramenta Bézier?', ['O objeto fica aberto e pode não receber preenchimento normalmente', 'O Corel apaga o arquivo', 'Vira texto', 'Abre o navegador'], 0),
-            q_mcq('Qual ferramenta permite selecionar todos os nós de um objeto Bézier de uma vez?', ['Ferramenta Forma (F10)', 'Conta-gotas', 'Borracha', 'Zoom'], 0),
-            q_mcq('Na Aula 03, qual tecla volta a visualização para enquadrar tudo no centro da tela?', ['F4', 'F2', 'F9', 'F11'], 0),
-        ], $corelGeneralBank), $PROVA_INTRO, 'Prova do Módulo 3 concluída!'),
+            q_mcq('Ao segurar e arrastar com a Bézier ao clicar, o CorelDRAW cria:', ['Um nó com alças de curva', 'Um arquivo PDF', 'Uma tabela', 'Um novo documento'], 0),
+            q_mcq('Qual ferramenta similar à Bézier mostra uma prévia da curva antes do clique?', ['Caneta (Pen)', 'Borracha', 'Retângulo', 'Mão'], 0),
+            q_mcq('Ao terminar de vetorizar sobre a foto, o que fazemos com a imagem de referência?', ['Desbloqueamos e ocultamos/removemos', 'Deixamos por cima do vetor', 'Transformamos em fonte', 'Duplicamos 10 vezes'], 0),
+            q_mcq('Para dar zoom rápido na região que está sendo contornada e voltar à visão geral usamos:', ['F2 e F4', 'F8 e F12', 'Ctrl+Q e Ctrl+E', 'Alt+F4'], 0),
+        ], 'Excelente! Você já sabe importar referências e traçar com Bézier!'),
+        'prova' => provaPack('Prova · Módulo 3 — Importação, Referência e Bézier', buildProva30([
+            q_input('Qual atalho importa um bitmap de referência para o documento (Ctrl+I)?', 'Ctrl+I'),
+            q_mcq('Qual o fluxo profissional ao vetorizar um logotipo ou personagem enviado como JPG?', ['Importar (Ctrl+I), Bloquear a referência, Traçar com Bézier em camadas e Desbloquear/Remover no fim', 'Desenhar sem importar', 'Exportar JPG direto sem vetorizar', 'Aumentar o brilho da tela'], 0),
+            q_mcq('Se um contorno desenhado com Bézier não preenche ao clicar com o botão esquerdo na paleta, o que falta?', ['Fechar a curva conectando o nó final ao inicial', 'Pressionar F8', 'Mudar para RGB', 'Reiniciar o PC'], 0),
+            q_mcq('Qual ferramenta cria curvas orgânicas usando pontos de controle externos sem quinas?', ['B-Spline', 'Retângulo', 'Texto', 'Conta-gotas'], 0),
+            q_mcq('Ao concluir o contorno do rosto de um personagem, quanto menos nós você usar:', ['Mais suave, editável e profissional fica a curva', 'Pior fica o arquivo', 'Maior o serrilhado', 'Mais lento fica o PDF'], 0),
+        ], $corelGeneralBank), $PROVA_INTRO, 'Prova do Módulo 3 concluída com sucesso!'),
     ],
+    // MÓDULO 4
     [
         'ordem' => 4,
         'titulo' => '04 · [Basico] Ferramenta Forma (F10), Nós e Conversão em Curvas',
-        'desc' => 'Edição de nós, conversão em curvas arredondadas e controle de alças Bézier.',
-        'resumo' => "Missão 4 — Ferramenta Forma (F10), Nós e Conversão em Curvas\n\nA Ferramenta Forma (F10) é a parceira inseparável da Bézier. Aqui você aprofunda a manipulação de nós, conversão de linhas retas em curvas, uso de nós cúspides, suaves e simétricos e limpeza de imperfeições.\n\nChecklist:\n[ ] Selecionar nós individuais e em grupo com F10\n[ ] Converter linhas retas em curva pela Barra de Propriedades\n[ ] Ajustar curvatura arrastando diretamente o segmento ou as alças\n[ ] Remover nós desnecessários para eliminar pontas ('bicos')",
-        'video' => null,
-        'video_desc' => '',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('F10', 'Ativa a Ferramenta Forma para editar nós e curvas.', 'Atalho principal'),
-            flip('Converter em Curva', 'Transforma um segmento reto em arco manipulável.', 'Barra de Propriedades'),
-            flip('Converter em Linha', 'Transforma um segmento curvo em linha reta.', 'Barra de Propriedades'),
-            flip('Nó Cúspide', 'Permite mover uma alça sem afetar a alça do lado oposto (cantos vivos).', 'Tipo de nó'),
-            flip('Nó Suave', 'Mantém transição contínua e arredondada entre dois segmentos.', 'Tipo de nó'),
-            flip('Nó Simétrico', 'Alças opostas mantêm exatamente o mesmo ângulo e comprimento.', 'Tipo de nó'),
-            flip('Alças de Controle', 'Setas azuis/pontilhadas que definem direção e intensidade da curva.', 'Bézier'),
-            flip('Duplo clique no nó', 'Remove o nó selecionado mantendo a curva o mais próxima possível.', 'Limpeza'),
-            flip('Duplo clique na linha', 'Adiciona um novo nó exatamente no ponto clicado.', 'Edição'),
-            flip('Marquee de nós', 'Arrastar com F10 seleciona vários nós simultaneamente.', 'Seleção'),
+        'desc' => 'Edição cirúrgica de nós (Cúspide, Suave, Simétrico), Ctrl+Q, Faca, Borracha e Segmento Virtual.',
+        'resumo' => "Missão 4 — Ferramenta Forma (F10), Nós e Conversão em Curvas\n\nTraçar com Bézier é metade do caminho; refinar com a Ferramenta Forma (F10) é o que separa o amador do profissional. Aprenda a converter formas em curvas (Ctrl+Q), alternar nós Cúspide, Suave e Simétrico e limpar sobras com Excluir Segmento Virtual.\n\nChecklist:\n[ ] Assistir aos vídeos oficiais de Nós, Ferramenta Forma e Corte/Limpeza\n[ ] Ler o Guia PDF do Módulo 04\n[ ] Praticar os Cards Flip e concluir a Arena 04\n[ ] Realizar o Quiz do Módulo 4",
+        'videos' => [
+            vid('Vídeo 1 · Trabalhando com Curvas e Nós (Passo a Passo) — Créditos: CorelDRAW', 'https://www.youtube.com/embed/7QIadz6YmA8', 'Guia completo oficial de edição de curvas e nós no CorelDRAW.'),
+            vid('Vídeo 2 · Ferramentas de Edição de Forma (F10) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/VrLQRDSwg1Q', 'Como usar Forma, Suavizar, Manchar, Redemoinho e outros recursos.'),
+            vid('Vídeo 3 · Cortar, Faca, Borracha e Edição Precisa — Créditos: CorelDRAW', 'https://www.youtube.com/embed/UcxpcvzN4E8', 'Como dividir, apagar e limpar segmentos vetoriais rapidamente.'),
         ],
-        'quiz' => quizPack('Quiz · Ferramenta Forma e Edição de Nós', [
-            q_input('Qual tecla de função ativa a Ferramenta Forma?', 'F10'),
-            q_mcq('Qual tipo de nó permite criar um canto vivo, movendo cada alça de forma independente?', ['Nó Simétrico', 'Nó Cúspide', 'Nó Bloqueado', 'Nó Bitmap'], 1),
-            q_mcq('Para transformar uma linha reta traçada com Bézier em um arco suave, clicamos em:', ['Converter em Curva', 'Soldar', 'Exportar', 'Agrupar'], 0),
-            q_mcq('Como adicionar um novo nó em um segmento com a Ferramenta Forma?', ['Duplo clique sobre a linha', 'Ctrl+E', 'Botão direito na paleta', 'F4'], 0),
-            q_mcq('Como remover um nó indesejado que está causando um "bico" na curva?', ['Duplo clique no nó ou tecla Delete', 'Ctrl+D', 'F6', 'Ctrl+I'], 0),
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('F10', 'Ativa a Ferramenta Forma para selecionar, mover e editar nós e alças.', 'Atalho'),
+            flip('Ctrl+Q', 'Converte formas geométricas (retângulo, elipse) ou texto em curvas editáveis.', 'Atalho'),
+            flip('Converter em Curva', 'Botão na Barra de Propriedades (F10) que transforma um segmento reto em curva ajustável.', 'Nós'),
+            flip('Nó Cúspide', 'As duas alças se movem de forma independente — ideal para quinas e bicos agudos.', 'Tipo de nó'),
+            flip('Nó Suave', 'As duas alças ficam alinhadas (180°), mas com comprimentos independentes — transição macia.', 'Tipo de nó'),
+            flip('Nó Simétrico', 'Alças alinhadas e com exatamente o mesmo comprimento dos dois lados.', 'Tipo de nó'),
+            flip('Duplo clique no nó (F10)', 'Exclui o nó selecionado.', 'Atalho'),
+            flip('Duplo clique na linha (F10)', 'Adiciona um novo nó exatamente naquele ponto.', 'Atalho'),
+            flip('Excluir Segmento Virtual', 'Apaga instantaneamente linhas que se cruzam até o ponto de intersecção.', 'Ferramenta'),
+            flip('Ferramenta Faca', 'Divide um objeto fechado em duas partes independentes ao traçar um corte.', 'Ferramenta'),
+        ],
+        'quiz' => quizPack('Quiz · Ferramenta Forma (F10) e Edição de Nós', [
+            q_input('Qual tecla ativa a Ferramenta Forma?', 'F10'),
+            q_input('Qual atalho converte um retângulo ou texto em curvas editáveis?', 'Ctrl+Q'),
+            q_mcq('Qual tipo de nó permite mover cada alça de forma independente para criar uma quina aguda?', ['Cúspide', 'Simétrico', 'Suave', 'Bloqueado'], 0),
+            q_mcq('Na Ferramenta Forma (F10), dar duplo clique em um nó existente:', ['Exclui o nó', 'Exporta PNG', 'Gira 90°', 'Muda para CMYK'], 0),
+            q_mcq('Na Ferramenta Forma (F10), dar duplo clique sobre um segmento de linha:', ['Adiciona um novo nó', 'Apaga o objeto', 'Fecha o CorelDRAW', 'Duplica a página'], 0),
             q_match('Associe o tipo de nó ao seu comportamento.', [
-                ['Cúspide', 'Alças independentes (cantos vivos)'],
-                ['Suave', 'Transição contínua entre segmentos'],
-                ['Simétrico', 'Alças iguais dos dois lados'],
-                ['F10', 'Ativa a Ferramenta Forma'],
+                ['Cúspide', 'Alças independentes (quinas/ângulos)'],
+                ['Suave', 'Alças alinhadas com tamanhos independentes'],
+                ['Simétrico', 'Alças alinhadas e exatamente iguais'],
+                ['Ctrl+Q', 'Converter forma/texto em curvas'],
             ]),
-            q_mcq('Para converter vários segmentos retos em curvas de uma só vez:', ['Selecione todos os nós com F10 e clique em Converter em Curva', 'Use a Borracha', 'Pressione F4', 'Converta em Bitmap'], 0),
-            q_mcq('Quanto menos nós bem posicionados uma curva tiver:', ['Mais suave e profissional tende a ficar o traçado', 'Pior fica o arquivo', 'Não aceita cor', 'Impede impressão'], 0),
-            q_mcq('Ao arrastar diretamente o meio de um segmento já convertido em curva:', ['Ele se deforma acompanhando o movimento do mouse', 'O arquivo fecha', 'Muda a cor da página', 'Bloqueia o objeto'], 0),
-            q_mcq('Para editar os nós de um retângulo criado com F6, antes precisamos:', ['Converter em Curvas (Ctrl+Q) ou usar Forma para arredondar cantos', 'Exportar como JPG', 'Aplicar PowerTRACE', 'Duplicar 3 vezes'], 0),
-        ], 'Ótimo! Você domina a edição de nós com a Ferramenta Forma.'),
-        'prova' => null,
+            q_mcq('Qual ferramenta apaga rapidamente sobras de linhas que se cruzam?', ['Excluir Segmento Virtual', 'Conta-gotas', 'Texto', 'Polígono'], 0),
+            q_mcq('Se você tentar puxar um único canto de um Retângulo com F10 e todos os cantos arredondarem juntos, o que precisa fazer para mover só um nó livremente?', ['Converter o retângulo em curvas (Ctrl+Q)', 'Mudar para RGB', 'Apertar F4', 'Exportar JPG'], 0),
+            q_mcq('Qual ferramenta corta um objeto fechado em duas metades vetoriais?', ['Faca', 'Lupa', 'Mão', 'B-Spline'], 0),
+            q_mcq('Para transformar uma linha reta entre dois nós em uma curva moldável no F10, clicamos na linha e escolhemos:', ['Converter em curva na Barra de Propriedades', 'Aparar', 'Soldar', 'Desagrupar'], 0),
+        ], 'Perfeito! Você agora controla cada nó e curva com total precisão!'),
     ],
+    // MÓDULO 5
     [
         'ordem' => 5,
-        'titulo' => '05 · [Intermediario] Modelagem: Aparar (Trim), Intersecção e Cores',
-        'desc' => 'Aparar e Intersecção com Shift, ajustes finos na boca/língua e preenchimento do cachorrinho.',
-        'resumo' => "Missão 5 — Aparar (Trim), Intersecção e Preenchimento\n\nBaseada na Aula 05 (YouTube): avançamos na vetorização do cachorrinho ajustando nós com Zoom + Forma, criando/removendo nós com duplo clique e aplicando as operações booleanas de Aparar (Trim) e Intersecção com a tecla Shift para recortar perfeitamente língua, boca, olhos e rosto bege.\n\nChecklist:\n[ ] Ajustar nós da boca e língua com Forma (F10) e Zoom\n[ ] Selecionar objeto de corte + objeto destino segurando Shift\n[ ] Aplicar Aparar (Trim) e Intersecção na Barra de Propriedades\n[ ] Colorir língua, boca e base bege do rosto",
-        'video' => 'https://www.youtube.com/embed/NiJrvVn3DsE',
-        'video_desc' => 'Aula 05 completa: Ferramenta Forma, remoção de nós, Aparar, Intersecção com Shift e colorização das peças do cachorrinho.',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('Aparar (Trim)', 'Recorta a área do objeto de destino onde o objeto de origem se sobrepõe.', 'Modelagem'),
-            flip('Intersecção', 'Cria um novo objeto exatamente na área comum entre duas formas.', 'Modelagem'),
-            flip('Soldar', 'Funde dois ou mais objetos sobrepostos em uma única forma contínua.', 'Modelagem'),
-            flip('Shift + Seleção', 'Seleciona múltiplos objetos para habilitar Aparar/Soldar/Intersecção.', 'Seleção múltipla'),
-            flip('Ordem no Aparar', '1º objeto selecionado = faca (origem); 2º objeto = peça recortada (destino).', 'Regra de ouro'),
-            flip('Barra de Propriedades (2+ objetos)', 'Exibe automaticamente os botões Soldar, Aparar e Intersecção.', 'Interface'),
-            flip('Zoom + Forma', 'Aproximar bastante garante precisão cirúrgica ao posicionar nós.', 'Boas práticas'),
-            flip('Recorte dos olhos no rosto', 'Seleciona o rosto bege + olho com Shift e aplica Aparar.', 'Aplicação prática'),
-            flip('Língua e boca', 'Peças separadas por Aparar/Intersecção permitem cores diferentes.', 'Colorização'),
-            flip('Quebrar curva / Separar', 'Permite isolar subcaminhos soltos quando necessário.', 'Edição avançada'),
+        'titulo' => '05 · [Intermediario] Modelagem Booleana: Soldar, Aparar, Intersecção e Simplificar',
+        'desc' => 'Operações booleanas de modelagem de formas e criação de ícones e logotipos.',
+        'resumo' => "Missão 5 — Modelagem Booleana (Soldar, Aparar e Intersecção)\n\nEm vez de desenhar tudo ponto a ponto na Bézier, designers experientes constroem formas complexas combinando círculos e retângulos com Soldar, Aparar (Trim), Intersecção e Preenchimento Inteligente.\n\nChecklist:\n[ ] Assistir à Aula 5 do Prof. Elias e aos vídeos oficiais de Modelagem e Ícones\n[ ] Ler o Guia PDF do Módulo 05\n[ ] Testar o Simulador Booleano na Arena 05\n[ ] Concluir Quiz e Prova do Módulo 5",
+        'videos' => [
+            vid('Vídeo Principal · Aula 05: Aparar (Trim), Intersecção e Cores (Prof. Elias)', 'https://www.youtube.com/embed/NiJrvVn3DsE', 'Aula 05 do Prof. Elias Gomes com modelagem booleana aplicada na prática.'),
+            vid('Vídeo Complementar · Soldar, Aparar e Combinar — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/YJfkX-YOVbY', 'Guia oficial detalhado de operações booleanas no CorelDRAW.'),
+            vid('Vídeo Complementar · Criando um Ícone Vetorial — Créditos: CorelDRAW', 'https://www.youtube.com/embed/ZSa7y63B1iE', 'Aplicação prática de formas e modelagem na criação de ícones.'),
         ],
-        'quiz' => quizPack('Quiz · Aula 05 — Aparar, Intersecção e Cores', [
-            q_mcq('Na Aula 05, qual tecla seguramos para selecionar o rosto bege e depois o olho para aparar?', ['Alt', 'Shift', 'Tab', 'Esc'], 1),
-            q_mcq('O que faz o comando Aparar (Trim)?', ['Funde os objetos em um só', 'Remove do objeto de destino a área coberta pelo objeto de origem', 'Muda a cor para vermelho', 'Duplica o objeto'], 1),
-            q_mcq('O que faz o comando Intersecção?', ['Apaga os dois objetos', 'Gera um novo objeto apenas com a região onde eles se sobrepõem', 'Bloqueia a camada', 'Centraliza na página'], 1),
-            q_input('Digite o nome da operação booleana que recorta um objeto usando outro como molde (em português):', 'Aparar'),
-            q_mcq('Quando selecionamos dois ou mais objetos com a ferramenta Seleção, onde aparecem Aparar e Intersecção?', ['Na Barra de Propriedades no topo', 'No relógio do Windows', 'Na ferramenta Borracha', 'No menu Ajuda'], 0),
-            q_match('Associe a operação de modelagem ao resultado.', [
-                ['Soldar', 'Une formas em uma única silhueta'],
-                ['Aparar', 'Recorta um objeto usando outro'],
-                ['Intersecção', 'Mantém apenas a área sobreposta'],
-                ['Shift + Clique', 'Seleciona os objetos participantes'],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('Soldar (Weld)', 'Funde dois ou mais objetos sobrepostos em um único contorno contínuo.', 'Booleana'),
+            flip('Aparar (Trim)', 'Usa o objeto da frente como cortador para morder/recortar o objeto de trás.', 'Booleana'),
+            flip('Intersecção (Intersect)', 'Cria um novo objeto apenas na área onde os objetos selecionados se cruzam.', 'Booleana'),
+            flip('Simplificar', 'Remove áreas sobrepostas escondidas atrás dos objetos frontais.', 'Booleana'),
+            flip('Combinar (Ctrl+L)', 'Une caminhos criando vazados (furos) onde as formas se sobrepõem.', 'Booleana'),
+            flip('Separar (Ctrl+K)', 'Separa subcaminhos de um objeto combinado ou texto.', 'Atalho'),
+            flip('Preenchimento Inteligente', 'Detecta qualquer área fechada por cruzamento de linhas e cria um novo vetor colorido.', 'Ferramenta'),
+            flip('Ordem de Seleção no Aparar', 'O último objeto selecionado (ou o objeto fonte) recorta o objeto alvo.', 'Dica'),
+            flip('Verso menos Frente', 'Mantém apenas o objeto de trás com a área da frente recortada e removida.', 'Booleana'),
+            flip('Frente menos Verso', 'Mantém apenas o objeto da frente com a área de trás recortada.', 'Booleana'),
+        ],
+        'quiz' => quizPack('Quiz · Modelagem Booleana', [
+            q_mcq('Qual operação une duas formas sobrepostas em um único contorno sem linhas internas?', ['Soldar (Weld)', 'Aparar (Trim)', 'Bloquear', 'Agrupar'], 0),
+            q_mcq('Qual operação usa uma forma sobreposta para recortar outra (como a mordida da maçã)?', ['Aparar (Trim)', 'Soldar (Weld)', 'Exportar', 'Zoom'], 0),
+            q_mcq('Qual operação cria um terceiro objeto apenas na zona em comum entre dois objetos?', ['Intersecção', 'Excluir', 'Texto', 'Espiral'], 0),
+            q_input('Qual atalho combina dois objetos criando áreas vazadas onde se cruzam (Ctrl+L)?', 'Ctrl+L'),
+            q_mcq('Qual ferramenta cria um novo vetor colorido clicando dentro de áreas fechadas por linhas cruzadas?', ['Preenchimento Inteligente (Smart Fill)', 'Borracha', 'Faca', 'Mão'], 0),
+            q_match('Associe cada operação booleana ao resultado.', [
+                ['Soldar', 'Funde formas em uma só'],
+                ['Aparar', 'Recorta o objeto alvo usando outro'],
+                ['Intersecção', 'Extrai só a área sobreposta'],
+                ['Combinar (Ctrl+L)', 'Une caminhos criando vazados'],
             ]),
-            q_mcq('Na Aula 05, o professor destaca que aprender vetorização com Bézier, Forma e Aparar também ajuda em:', ['Apenas planilhas', 'Outros softwares de design e animação (Photoshop, Toon Boom, Blender)', 'Instalação de impressora', 'Configuração de roteador'], 1),
-            q_mcq('Para criar a língua vermelha encaixada perfeitamente dentro da boca sem sobras:', ['Usamos Intersecção / Aparar', 'Desenhamos por cima sem fechar', 'Usamos texto F8', 'Exportamos em TXT'], 0),
-            q_mcq('Ao dar dois cliques em dois nós próximos na ferramenta Forma na Aula 05, o objetivo era:', ['Isolar o trecho e remover o excesso sem deformar o resto', 'Fechar o programa', 'Aplicar sombra', 'Mudar para CMYK'], 0),
-            q_mcq('Qual a ordem correta para aparar o olho no rosto bege?', ['Clicar no olho (origem), segurar Shift, clicar no rosto bege (destino) e Aparar', 'Clicar só no fundo', 'Pressionar F4', 'Exportar primeiro'], 0),
-        ], 'Show! Aparar e Intersecção dominados na prática.'),
-        'prova' => provaPack('Prova · Módulo 5 — Modelagem (Aparar e Intersecção)', buildProva30([
-            q_input('Qual tecla seguramos ao clicar em dois objetos para habilitar Aparar/Intersecção?', 'Shift'),
-            q_mcq('Na Aula 05, após desenhar a parte bege do rosto, por que aplicamos Aparar com os olhos?', ['Para vazar o espaço dos olhos corretamente na camada bege', 'Para apagar o arquivo', 'Para converter em JPG', 'Para mudar o tamanho da página'], 0),
-            q_mcq('Se queremos manter apenas a área onde um círculo e um quadrado se cruzam, usamos:', ['Intersecção', 'Soldar', 'Bloquear', 'Zoom'], 0),
-            q_mcq('Se queremos juntar duas peças da mesma cor em uma única forma contínua, usamos:', ['Soldar', 'Aparar', 'Excluir', 'F4'], 0),
-            q_mcq('Na Aula 05, além de cópias exatas, o professor incentiva o aluno a:', ['Modificar cores e detalhes para criar artes autorais e portfólio', 'Nunca mudar as cores', 'Usar apenas 72 dpi', 'Não usar zoom'], 0),
+            q_mcq('Qual a diferença entre Agrupar (Ctrl+G) e Soldar?', ['Agrupar mantém os objetos separados em um pacote; Soldar funde tudo em um único contorno', 'Não há diferença', 'Soldar apaga as cores', 'Agrupar converte em JPG'], 0),
+            q_mcq('Onde aparecem os botões Soldar, Aparar e Intersecção quando 2 ou mais objetos estão selecionados?', ['Na Barra de Propriedades', 'Na Paleta de Cores', 'No Menu Ajuda', 'Na Barra de Rolagem'], 0),
+            q_mcq('Qual operação é ideal para criar um brilho ou sombra interna exata dentro de um personagem sem vazar para fora?', ['Intersecção', 'Impressão em mosaico', 'Bloquear', 'F4'], 0),
+            q_mcq('Para separar um objeto vazado que foi combinado com Ctrl+L, usamos:', ['Ctrl+K (Separar)', 'Ctrl+I', 'F2', 'F8'], 0),
+        ], 'Mandou bem! Modelagem booleana dominada!'),
+        'prova' => provaPack('Prova · Módulo 5 — Operações Booleanas e Ícones', buildProva30([
+            q_mcq('Você desenhou um círculo azul e um retângulo amarelo por cima. Quer que o retângulo recorte um pedaço do círculo. Qual operação usar?', ['Aparar (Trim)', 'Soldar (Weld)', 'Agrupar (Ctrl+G)', 'Exportar PNG'], 0),
+            q_mcq('Para unir 3 círculos formando o desenho de uma nuvem única com um só contorno:', ['Soldar (Weld)', 'Aparar', 'Faca', 'Texto'], 0),
+            q_input('Qual atalho combina formas criando vazados onde há sobreposição (Ctrl+L)?', 'Ctrl+L'),
+            q_mcq('Qual ferramenta agiliza colorir desenhos feitos com várias linhas que se cruzam?', ['Preenchimento Inteligente (Smart Fill)', 'Lupa', 'Régua', 'PowerTRACE'], 0),
+            q_mcq('Para manter apenas a área exata onde um reflexo branco cruza a lente de um óculos:', ['Intersecção (Intersect)', 'Simplificar', 'Desagrupar', 'F4'], 0),
         ], $corelGeneralBank), $PROVA_INTRO, 'Prova do Módulo 5 concluída com sucesso!'),
     ],
+    // MÓDULO 6
     [
         'ordem' => 6,
-        'titulo' => '06 · [Intermediario] Acabamento Vetorial, Ordenação, Conta-gotas e Rabinho',
-        'desc' => 'União de nós, aparagem dos olhos, Ctrl+PageDown, Conta-gotas e remoção de contornos.',
-        'resumo' => "Missão 6 — Acabamento Vetorial, Ordenação, Conta-gotas e Rabinho\n\nBaseada na Aula 06 (YouTube): concluímos o cachorrinho unindo nós abertos na boca, arredondando com alças Bézier, aparando os dois olhos, ordenando peças com Ctrl+PageDown, capturando cores fiéis com o Conta-gotas, removendo os contornos (botão direito no X) e vetorizando o rabinho.\n\nChecklist:\n[ ] Unir nós abertos para permitir preenchimento sólido\n[ ] Aparar os dois olhinhos e ordenar camadas com Ctrl+PageDown\n[ ] Capturar cores com o Conta-gotas de Cor\n[ ] Remover contornos (botão direito no X) e vetorizar o rabinho",
-        'video' => 'https://www.youtube.com/embed/YjGU2QDu8uw',
-        'video_desc' => 'Aula 06 completa: União de nós abertos, alças, aparagem dos olhos, ordenação, Conta-gotas, remoção de contornos e rabinho do cachorrinho.',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('Unir Dois Nós', 'Conecta pontos finais abertos para fechar o caminho vetorial.', 'Ferramenta Forma'),
-            flip('Conta-gotas de Cor', 'Copia a cor exata da imagem de referência e aplica no vetor.', 'Cores'),
-            flip('Botão Direito no X', 'Remove o contorno de todos os objetos selecionados.', 'Acabamento'),
-            flip('Ctrl+PageDown', 'Recua o objeto na pilha para revelar peças menores acima.', 'Ordenação'),
-            flip('Cor temporária (Amarelo)', 'Usar cor contrastante ao traçar ajuda a enxergar sobre linhas pretas.', 'Dica de fluxo'),
-            flip('Olho com brilho', 'Bolinha preta (íris) + bolinha branca (reflexo) sobre o fundo branco.', 'Ilustração'),
-            flip('Alças Bézier', 'Ajustam a suavidade da boca e do rabinho sem criar nós extras.', 'Curvas'),
-            flip('Rabinho + Corpo', 'Traçar com folga interna e aparar depois evita frestas entre peças.', 'Técnica'),
-            flip('Vetor sem contorno', 'Deixa o desenho cartoon com cores vivas e acabamento limpo.', 'Estilo visual'),
-            flip('Shift + Seleção múltipla', 'Permite remover o contorno de várias peças de uma única vez.', 'Produtividade'),
+        'titulo' => '06 · [Intermediario] Cores (RGB vs CMYK), Gradientes, Conta-gotas e Harmonia',
+        'desc' => 'Acabamento vetorial, Conta-gotas, RGB vs CMYK, Preenchimento Gradiente (G) e harmonia de cores.',
+        'resumo' => "Missão 6 — Cores (RGB vs CMYK), Gradientes e Harmonia\n\nCores comunicam emoção antes mesmo de o leitor ler uma palavra. Aqui unimos a Aula 6 do Prof. Elias (acabamento vetorial e Conta-gotas) com teoria cromática essencial de Design Gráfico: RGB para telas, CMYK para impressão, regra 60-30-10 e Gradientes (G).\n\nChecklist:\n[ ] Assistir à Aula 6 do Prof. Elias e aos vídeos oficiais de Cores e Gradientes\n[ ] Ler o Guia PDF do Módulo 06\n[ ] Explorar o Estúdio Cromático na Arena 06\n[ ] Concluir o Quiz do Módulo 6",
+        'videos' => [
+            vid('Vídeo Principal · Aula 06: Acabamento Vetorial, Ordenação e Conta-gotas (Prof. Elias)', 'https://www.youtube.com/embed/YjGU2QDu8uw', 'Aula 06 do Prof. Elias Gomes finalizando a vetorização com Conta-gotas e ordenação.'),
+            vid('Vídeo Complementar · Entendendo RGB, CMYK e Modos de Cor — Créditos: CorelDRAW', 'https://www.youtube.com/embed/p75Iv-JJOSc', 'Explicação oficial sobre quando usar RGB, CMYK, Tons de Cinza e Paletas.'),
+            vid('Vídeo Complementar · Criando Gradientes (Fountain Fill) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/E087ACwZWvM', 'Como criar degradês lineares, radiais e cônicos profissionais.'),
+            vid('Vídeo Complementar · Harmonias de Cores no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/euNecd-PsT8', 'Usando o Docker Estilos de Cor para criar paletas harmônicas.'),
         ],
-        'quiz' => quizPack('Quiz · Aula 06 — Acabamento, Conta-gotas e Ordenação', [
-            q_mcq('Na Aula 06, quando duas pontas de uma linha Bézier não se fecharam, o que fazemos?', ['Unimos os dois nós para fechar o caminho', 'Apagamos o CorelDRAW', 'Exportamos em MP4', 'Usamos F8'], 0),
-            q_mcq('Qual ferramenta foi usada na Aula 06 para pegar a cor exata da referência?', ['Borracha', 'Conta-gotas', 'Polígono', 'Espiral'], 1),
-            q_mcq('Como removemos o contorno de um vetor para deixar apenas as cores vivas e limpas?', ['Botão direito no X (sem cor) da paleta', 'Botão esquerdo no X', 'Ctrl+I', 'F7'], 0),
-            q_input('Qual atalho recua um objeto selecionado para trás de outro (ex: olho tampando brilho)?', 'Ctrl+PageDown'),
-            q_mcq('Por que o professor usou contorno/linha amarela temporariamente ao desenhar o rabinho?', ['Para contrastar com a linha preta do desenho de referência', 'Porque o Corel só desenha em amarelo', 'Para diminuir o arquivo', 'Para ativar RGB'], 0),
-            q_match('Associe a técnica da Aula 06 ao seu objetivo.', [
-                ['Conta-gotas', 'Capturar cor fiel da referência'],
-                ['Botão direito no X', 'Remover contorno dos vetores'],
-                ['Ctrl+PageDown', 'Enviar peça para trás'],
-                ['Unir nós', 'Fechar caminho aberto'],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('RGB', 'Red, Green, Blue (Luz). Padrão obrigatório para telas, web, Instagram e TV.', 'Design / Cor'),
+            flip('CMYK', 'Cyan, Magenta, Yellow, Black (Tinta). Padrão obrigatório para gráfica e impressos.', 'Design / Cor'),
+            flip('Conta-gotas', 'Captura a cor exata de um bitmap ou objeto e aplica no seu vetor.', 'Ferramenta'),
+            flip('Tecla G', 'Ativa o Preenchimento Interativo (Gradiente / Fountain Fill) diretamente na tela.', 'Atalho'),
+            flip('Regra 60-30-10', '60% cor dominante, 30% cor secundária, 10% cor de destaque/CTA.', 'Design'),
+            flip('Cores Análogas', 'Cores vizinhas no círculo cromático — geram harmonia suave e elegante.', 'Design'),
+            flip('Cores Complementares', 'Cores opostas no círculo cromático — geram alto contraste e destaque.', 'Design'),
+            flip('Estilos de Cor', 'Docker que vincula cores do projeto para trocar toda a paleta com 1 clique.', 'CorelDRAW'),
+            flip('Preto Puro (K:100)', 'C:0 M:0 Y:0 K:100 — ideal para textos pequenos impressos sem borrar.', 'Gráfica'),
+            flip('Contorno Hairline / Espessura', 'F12 abre a janela Caneta de Contorno para ajustar espessura, cantos e escala.', 'Atalho'),
+        ],
+        'quiz' => quizPack('Quiz · Cores, Gradientes e Harmonia', [
+            q_input('Qual modo de cor devemos usar para artes que serão impressas em gráfica?', 'CMYK'),
+            q_input('Qual modo de cor devemos usar para posts de Instagram e sites?', 'RGB'),
+            q_input('Qual tecla ativa o Preenchimento Interativo (Gradiente) na tela?', 'G'),
+            q_mcq('Qual ferramenta captura a cor exata de uma foto de referência?', ['Conta-gotas de Cor', 'Faca', 'Borracha', 'Retângulo'], 0),
+            q_mcq('Na regra de design 60-30-10, os 10% correspondem à:', ['Cor de destaque / chamada para ação', 'Cor do papel', 'Espessura da linha', 'Resolução'], 0),
+            q_match('Associe o conceito cromático ao seu significado.', [
+                ['RGB', 'Telas e redes sociais'],
+                ['CMYK', 'Impressão gráfica'],
+                ['Conta-gotas', 'Capturar cor exata de imagem'],
+                ['F12', 'Configurar Caneta de Contorno'],
             ]),
-            q_mcq('Ao desenhar uma peça que encosta em outra maior (como o rabinho no corpo), uma boa técnica é:', ['Ultrapassar um pouco a borda e depois aparar com o corpo para não deixar frestas', 'Deixar um buraco entre eles', 'Usar apenas 72 dpi', 'Não preencher'], 0),
-            q_mcq('Quais cores compõem a estrutura do olho vetorizado na Aula 06?', ['Apenas cinza', 'Branco de fundo, íris preta e bolinha branca de brilho', 'Somente contorno verde', 'Gradiente arco-íris'], 1),
-            q_mcq('O que acontece visualmente ao tirar os contornos de um desenho bem vetorizado?', ['As cores ficam nítidas e o acabamento parece profissional', 'O arquivo é apagado', 'Vira bitmap', 'Perde a escala'], 0),
-            q_mcq('Se um preenchimento não funciona em um objeto recém-desenhado com Bézier, a causa mais provável é:', ['O caminho ainda está com nós abertos', 'Falta memória RAM', 'O monitor está escuro', 'A paleta sumiu'], 0),
-        ], 'Parabéns! Projeto Cachorrinho finalizado com acabamento limpo.'),
-        'prova' => null,
+            q_mcq('Cores opostas no círculo cromático (ex: azul e laranja) são chamadas de:', ['Complementares', 'Monocromáticas', 'Tons de cinza', 'Invisíveis'], 0),
+            q_mcq('Qual vantagem de usar Estilos de Cor no CorelDRAW?', ['Alterar uma cor mestra atualiza todos os objetos vinculados automaticamente', 'Apaga o arquivo', 'Converte para MP3', 'Bloqueia o mouse'], 0),
+            q_mcq('Em textos pequenos impressos (ex: telefone em cartão de visita), recomenda-se usar:', ['Preto puro K:100', 'Preto calçado 400%', 'RGB puro', 'Amarelo claro no branco'], 0),
+            q_mcq('Qual atalho abre a janela detalhada de Caneta de Contorno (espessura, cantos arredondados, atrás do preenchimento)?', ['F12', 'F4', 'F8', 'F2'], 0),
+        ], 'Excelente! Seu olhar cromático está afiado como o de um Diretor de Arte!'),
     ],
+    // MÓDULO 7
     [
         'ordem' => 7,
-        'titulo' => '07 · [Intermediario] Rastreio, Novo Projeto (Ursinho) e Ferramenta Texto',
-        'desc' => 'Transição para o projeto Ursinho, importação de bitmap RGB e formatação de Texto.',
-        'resumo' => "Missão 7 — Rastreio, Novo Projeto (Ursinho) e Ferramenta Texto\n\nBaseada no vídeo 'Curso de Corel - Aula 05 - OK.mp4' (reposicionado aqui como Aula 07 para manter a sequência lógica logo após o término do Cachorrinho na Aula 06 e antes do desenho completo do Ursinho na Aula 09). Aborda busca de referência (clipe do ursinho), importação de bitmap RGB 72 dpi, rastreio/vetorização e uso da Ferramenta Texto (F8) com 'Mudar maiúsculas/minúsculas'.\n\nChecklist:\n[ ] Buscar e importar bitmap RGB de referência do ursinho\n[ ] Comparar o projeto finalizado do Cãozinho com o novo arquivo do Ursinho\n[ ] Criar texto com a Ferramenta Texto (F8)\n[ ] Testar Texto > Mudar maiúsculas/minúsculas",
-        'video' => 'https://drive.google.com/file/d/1MXTw185wPjeMC9kuqhuWq4pfnW6p_upk/preview',
-        'video_desc' => 'Vídeo do Google Drive ("Aula 05 - OK"): transição do arquivo do Cãozinho para o Ursinho, importação RGB 72 dpi, rastreio e Ferramenta Texto (Mudar maiúsculas/minúsculas).',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('F8', 'Ativa a Ferramenta Texto.', 'Atalho de texto'),
-            flip('Texto Artístico', 'Clique simples com F8; ideal para títulos, logos e palavras curtas.', 'Tipos de texto'),
-            flip('Texto de Parágrafo', 'Clique e arraste com F8 formando uma caixa para blocos de texto.', 'Tipos de texto'),
-            flip('Mudar maiúsculas/minúsculas', 'Menu Texto > altera entre MAIÚSCULAS, minúsculas e Título sem redigitar.', 'Formatação'),
-            flip('Bitmap RGB (72 dpi)', 'Imagem padrão de internet usada como base para rastreio/vetorização.', 'Referência'),
-            flip('Ctrl+Q em Texto', 'Converte letras em curvas vetoriais editáveis com a Ferramenta Forma.', 'Tipografia'),
-            flip('Área externa à página', 'Espaço cinza/branco ao redor da folha útil para rascunhos e referências.', 'Fluxo de trabalho'),
-            flip('Vetorizando um cãozinho.cdr', 'Projeto anterior finalizado antes de iniciar o Ursinho.', 'Continuidade'),
-            flip('Rastreio', 'Processo de transformar uma imagem bitmap em formas vetoriais.', 'Conceito'),
-            flip('Alinhar a', 'Recurso moderno do CorelDRAW 2021–2024 para alinhamento preciso.', 'Interface PT-BR'),
+        'titulo' => '07 · [Intermediario] Rastreio, Projeto Ursinho e Tipografia (Artístico, Parágrafo e Caminho)',
+        'desc' => 'Introdução ao Projeto Ursinho e domínio completo da Ferramenta Texto (F8) e Texto no Caminho.',
+        'resumo' => "Missão 7 — Projeto Ursinho e Tipografia Profissional\n\nCombinamos a aula do Prof. Elias (início do projeto Ursinho + Ferramenta Texto) com a Masterclass oficial de Tipografia do CorelDRAW: Texto Artístico (1 clique) vs Texto de Parágrafo (caixa), Ajustar Texto ao Caminho para selos/logos, Quebrar Texto (Ctrl+K) e hierarquia tipográfica.\n\nChecklist:\n[ ] Assistir à aula do Prof. Elias e às aulas oficiais de Tipografia e Texto no Caminho\n[ ] Ler o Guia PDF do Módulo 07\n[ ] Concluir a Arena 07, Quiz e Prova do Módulo 7",
+        'videos' => [
+            vid('Vídeo Principal · Projeto Ursinho e Ferramenta Texto (Prof. Elias)', 'https://drive.google.com/file/d/1MXTw185wPjeMC9kuqhuWq4pfnW6p_upk/preview', 'Aula do Prof. Elias Gomes iniciando o novo projeto (Ursinho) e demonstrando a Ferramenta Texto.'),
+            vid('Vídeo Complementar · Masterclass de Tipografia e Fontes — Créditos: CorelDRAW', 'https://www.youtube.com/embed/AU7Hbt9p1Ak', 'Aula completa oficial sobre tipografia, fontes e composição textual no CorelDRAW.'),
+            vid('Vídeo Complementar · Ajustar Texto ao Caminho — Créditos: CorelDRAW', 'https://www.youtube.com/embed/ZJbEZEM3tlE', 'Tutorial oficial de como ajustar texto artístico e de parágrafo em curvas e círculos.'),
         ],
-        'quiz' => quizPack('Quiz · Aula 07 — Rastreio, Ursinho e Ferramenta Texto', [
-            q_mcq('Qual atalho ativa a Ferramenta Texto no CorelDRAW?', ['F4', 'F6', 'F8', 'F10'], 2),
-            q_mcq('No vídeo, qual recurso do menu Texto altera a palavra "urso" entre maiúsculas e minúsculas sem redigitar?', ['Mudar maiúsculas/minúsculas', 'PowerTRACE', 'Aparar', 'Soldar'], 0),
-            q_mcq('Ao clicar apenas uma vez na tela com a Ferramenta Texto (F8), criamos:', ['Texto Artístico', 'Tabela', 'Bitmap 72 dpi', 'Espiral'], 0),
-            q_input('Digite o atalho da Ferramenta Texto:', 'F8'),
-            q_mcq('Quando baixamos um clipart da internet para vetorizar, ele geralmente chega como:', ['Bitmap RGB (ex: 72 dpi)', 'Arquivo .cdr com camadas', 'Vetor puro CMYK', 'Planilha CSV'], 0),
-            q_match('Associe o tipo/comando de texto à sua função.', [
-                ['F8 + Clique simples', 'Texto Artístico'],
-                ['F8 + Arraste', 'Texto de Parágrafo'],
-                ['Mudar maiúsculas/minúsculas', 'Alternar caixa do texto'],
-                ['Ctrl+Q', 'Converter texto em curvas'],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('F8', 'Ativa a Ferramenta Texto.', 'Atalho'),
+            flip('Texto Artístico', 'Criado com 1 clique na tela — ideal para títulos, logos e frases curtas.', 'Tipografia'),
+            flip('Texto de Parágrafo', 'Criado clicando e arrastando uma caixa — ideal para textos longos, colunas e folders.', 'Tipografia'),
+            flip('Ajustar Texto ao Caminho', 'Menu Texto > Ajustar texto ao caminho faz letras seguirem círculos ou curvas Bézier.', 'Recurso'),
+            flip('Ctrl+K (Quebrar)', 'Separa linhas de um Texto Artístico em objetos independentes (e depois caracteres).', 'Atalho'),
+            flip('Ctrl+Q em Texto', 'Converte as letras em curvas vetoriais editáveis (essencial no fechamento gráfico).', 'Atalho'),
+            flip('Kerning / Espaçamento', 'Ajuste da distância entre pares de letras com a Ferramenta Forma (F10).', 'Design'),
+            flip('Hierarquia Tipográfica', 'Diferenciar Título, Subtítulo e Corpo por tamanho e peso para guiar a leitura.', 'Design'),
+            flip('Regra das 2 Fontes', 'Em um mesmo layout, evite misturar mais de 2 famílias tipográficas distintas.', 'Design'),
+            flip('Fontes Serifadas vs Sem Serifa', 'Serifadas transmitem tradição/editorial; Sem Serifa transmitem modernidade/clareza.', 'Design'),
+        ],
+        'quiz' => quizPack('Quiz · Tipografia e Ferramenta Texto', [
+            q_input('Qual tecla ativa a Ferramenta Texto no CorelDRAW?', 'F8'),
+            q_mcq('Como criamos um Texto Artístico (para títulos e logos)?', ['Com 1 clique simples na tela usando F8', 'Arrastando uma caixa grande', 'Com Ctrl+I', 'Com F4'], 0),
+            q_mcq('Qual tipo de texto permite diagramar colunas e textos longos com quebra automática?', ['Texto de Parágrafo', 'Texto Artístico', 'PowerTRACE', 'Elipse'], 0),
+            q_mcq('Qual comando faz um texto seguir a curva de um círculo para criar um carimbo ou selo?', ['Texto > Ajustar texto ao caminho', 'Objeto > PowerClip', 'Ctrl+E', 'Aparar'], 0),
+            q_input('Qual atalho separa um texto de várias linhas em objetos independentes?', 'Ctrl+K'),
+            q_match('Associe o conceito tipográfico ao seu uso.', [
+                ['F8', 'Ferramenta Texto'],
+                ['Texto Artístico', 'Títulos, logos e selos'],
+                ['Texto de Parágrafo', 'Textos longos e colunas'],
+                ['Ctrl+Q', 'Converter fontes em curvas'],
             ]),
-            q_mcq('Por que o vídeo "Aula 05 - OK" foi organizado como Módulo 07 neste curso?', ['Porque faz a transição entre o fim do Cãozinho (Aula 06) e o desenho do Ursinho (Aula 09)', 'Por acaso', 'Porque não usa CorelDRAW', 'Porque é sobre PHP'], 0),
-            q_mcq('Posso manter referências ou cópias fora da área da página de impressão?', ['Sim, a área externa funciona como mesa de trabalho auxiliar', 'Não, o Corel apaga tudo fora da página', 'Só em inglês', 'Apenas com senha'], 0),
-            q_mcq('Qual a vantagem de converter um texto em curvas (Ctrl+Q) antes de enviar para gráfica?', ['Evita problemas caso a gráfica não tenha a fonte instalada', 'Diminui a qualidade', 'Transforma em áudio', 'Remove todas as cores'], 0),
-            q_mcq('Para criar um texto longo em colunas para um panfleto, usamos:', ['Texto de Parágrafo (arrastando uma caixa)', 'Bézier', 'Conta-gotas', 'Borracha'], 0),
-        ], 'Muito bem! Rastreio e Ferramenta Texto dominados.'),
-        'prova' => null,
+            q_mcq('Qual ferramenta permite puxar o espaçamento entre letras/linhas diretamente na tela?', ['Ferramenta Forma (F10)', 'Conta-gotas', 'Borracha', 'Zoom'], 0),
+            q_mcq('Boa prática de Design: quantas famílias de fontes no máximo devemos combinar em uma peça?', ['2 (ex: uma para título e outra para corpo)', '12 fontes diferentes', '1 fonte por palavra', 'Nenhuma'], 0),
+            q_mcq('Após converter um texto em curvas (Ctrl+Q), ainda é possível corrigir um erro de digitação reescrevendo a palavra?', ['Não, pois virou desenho vetorial; por isso converta só na cópia final', 'Sim, basta apertar F8', 'Sim, automaticamente', 'Depende do monitor'], 0),
+            q_mcq('Para alinhar um texto ajustado ao caminho do lado de dentro ou fora do círculo, ajustamos:', ['Distância do caminho e Espelhar texto na Barra de Propriedades', 'Apenas o zoom', 'Modo CMYK', 'Impressão em mosaico'], 0),
+        ], 'Excelente! Tipografia e hierarquia visual sob controle!'),
+        'prova' => provaPack('Prova · Módulo 7 — Tipografia e Projeto Ursinho', buildProva30([
+            q_input('Qual tecla de função ativa a Ferramenta Texto (F8)?', 'F8'),
+            q_mcq('Ao diagramar o verso de um folder com 3 blocos de texto corrido, devemos usar:', ['Texto de Parágrafo (caixa arrastada)', 'Texto Artístico com 1 clique', 'Polígono', 'Soldar'], 0),
+            q_mcq('Qual menu possui a opção "Ajustar texto ao caminho"?', ['Texto', 'Bitmaps', 'Ajuda', 'Janela'], 0),
+            q_input('Qual atalho quebra um texto de 3 linhas em 3 objetos separados (Ctrl+K)?', 'Ctrl+K'),
+            q_mcq('Por que devemos manter uma cópia editável do texto antes de aplicar Ctrl+Q?', ['Porque após Ctrl+Q o texto vira curvas vetoriais e não pode mais ser editado como fonte', 'Porque Ctrl+Q apaga o arquivo', 'Porque muda de RGB para CMYK', 'Não precisa manter cópia'], 0),
+        ], $corelGeneralBank), $PROVA_INTRO, 'Prova do Módulo 7 concluída com sucesso!'),
     ],
+    // MÓDULO 8
     [
         'ordem' => 8,
-        'titulo' => '08 · [Intermediario] PowerTRACE, Limpeza de Nós e Preparação de Clipart',
-        'desc' => 'Vetorização automática com PowerTRACE vs manual, redução de nós e Gerenciador de Objetos.',
-        'resumo' => "Missão 8 — PowerTRACE, Limpeza de Nós e Preparação de Clipart\n\nAntes de encarar o desenho detalhado do Ursinho no Módulo 09, entendemos quando usar o PowerTRACE (rastreio automático de bitmaps) versus vetorização manual com Bézier, como desagrupar peças rastreadas (Ctrl+U) e como usar 'Reduzir nós' para deixar curvas limpas.\n\nChecklist:\n[ ] Comparar Rastreio Rápido e Rastreio de Contorno (Logotipo Detalhado / Clipart)\n[ ] Desagrupar objetos rastreados com Ctrl+U e remover fundo branco\n[ ] Aplicar Reduzir Nós na Barra de Propriedades\n[ ] Organizar peças no Gerenciador de Objetos",
-        'video' => null,
-        'video_desc' => '',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('PowerTRACE', 'Ferramenta nativa que converte bitmaps em vetores automaticamente.', 'Vetorização automática'),
-            flip('Rastreio de Contorno', 'Modo mais preciso (Logotipo, Logotipo Detalhado, Clipart).', 'PowerTRACE'),
-            flip('Ctrl+U', 'Desagrupa objetos agrupados (essencial após o PowerTRACE).', 'Atalho'),
-            flip('Ctrl+G', 'Agrupa múltiplos objetos selecionados em uma unidade.', 'Atalho'),
-            flip('Reduzir Nós', 'Botão na Ferramenta Forma que simplifica curvas com excesso de pontos.', 'Limpeza vetorial'),
-            flip('Excluir cor de fundo', 'Opção no PowerTRACE que já remove o fundo branco automaticamente.', 'Produtividade'),
-            flip('Manual vs Automático', 'Logotipos simples/personagens limpos ficam melhores com Bézier manual.', 'Critério técnico'),
-            flip('Gerenciador de Objetos', 'Janela de encaixe para visualizar camadas, grupos e bloqueios.', 'Organização'),
-            flip('Suavidade', 'Controle do PowerTRACE que suaviza cantos serrilhados do bitmap.', 'Configuração'),
-            flip('Detalhe', 'Controle do PowerTRACE que define quantos elementos pequenos preservar.', 'Configuração'),
+        'titulo' => '08 · [Intermediario] PowerClip, Sombras, Transparência, Contorno e Efeitos',
+        'desc' => 'Mascaramento não-destrutivo com PowerClip, Transparência Linear, Sombra realista, Contorno e Mistura.',
+        'resumo' => "Missão 8 — PowerClip, Sombras, Transparência e Efeitos\n\nEleve o nível visual das suas artes! Aprenda a enquadrar fotos dentro de qualquer forma ou texto com PowerClip, criar fusões suaves com Transparência Linear, aplicar Sombras realistas com difusão suave e usar Contorno e Mistura (Blend).\n\nChecklist:\n[ ] Assistir aos vídeos oficiais de PowerClip, Transparência, Sombras e Mistura\n[ ] Ler o Guia PDF do Módulo 08\n[ ] Concluir a Arena 08 e o Quiz do Módulo 8",
+        'videos' => [
+            vid('Vídeo 1 · PowerClip no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/bF4H9-AvnRQ', 'Como colocar fotos e objetos dentro de recipientes vetoriais de forma não-destrutiva.'),
+            vid('Vídeo 2 · Ferramenta Transparência — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/SOB3Ha0koC0', 'Transparência uniforme, gradiente linear e modos de mesclagem.'),
+            vid('Vídeo 3 · Sombras Projetadas e Sombras Internas — Créditos: CorelDRAW', 'https://www.youtube.com/embed/Ehd5fwNmWYA', 'Como criar profundidade realista com sombras suaves.'),
+            vid('Vídeo 4 · Ferramenta Mistura (Blend) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/WRHi8pxHxOo', 'Transições progressivas de formas e cores com a ferramenta Mistura.'),
         ],
-        'quiz' => quizPack('Quiz · PowerTRACE e Limpeza de Nós', [
-            q_mcq('Qual recurso do CorelDRAW converte bitmaps em vetores automaticamente?', ['PowerTRACE', 'PageDown', 'TextTool', 'MeshGrid'], 0),
-            q_input('Qual atalho desagrupa objetos após um rastreio automático?', 'Ctrl+U'),
-            q_input('Qual atalho agrupa vários objetos selecionados?', 'Ctrl+G'),
-            q_mcq('Qual comando da Ferramenta Forma simplifica curvas com muitos pontos gerados pelo rastreio?', ['Reduzir nós', 'Aumentar DPI', 'Bloquear', 'Exportar'], 0),
-            q_mcq('Quando a vetorização MANUAL com Bézier é preferível ao PowerTRACE?', ['Quando a imagem tem baixa resolução, gradientes ou precisa de curvas perfeitas e poucos nós', 'Nunca', 'Só em arquivos de texto', 'Apenas para imprimir em A4'], 0),
-            q_match('Associe o recurso à sua função.', [
-                ['PowerTRACE', 'Rastreio automático de bitmap'],
-                ['Ctrl+U', 'Desagrupar objetos'],
-                ['Ctrl+G', 'Agrupar objetos'],
-                ['Reduzir nós', 'Limpar excesso de pontos na curva'],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('PowerClip', 'Insere fotos ou vetores dentro de um recipiente vetorial mantendo tudo editável.', 'Recurso'),
+            flip('Editar PowerClip', 'Ctrl + clique no objeto (ou botão Editar) entra no recipiente para reposicionar o conteúdo.', 'Atalho'),
+            flip('Transparência Linear', 'Faz uma imagem desaparecer gradualmente para se fundir ao fundo.', 'Efeito'),
+            flip('Modos de Mesclagem', 'Multiplicar, Tela, Sobrepor — alteram como a transparência interage com o fundo.', 'Efeito'),
+            flip('Sombra (Drop Shadow)', 'Adiciona profundidade 3D; ajuste Difusão (Feathering) e Opacidade para parecer natural.', 'Efeito'),
+            flip('Sombra de Bloco', 'Cria sombras sólidas vetoriais ideais para letreiros e serigrafia (sem degradê).', 'Efeito'),
+            flip('Contorno (Contour)', 'Gera cópias concêntricas internas ou externas de uma forma ou texto (efeito adesivo).', 'Efeito'),
+            flip('Mistura (Blend)', 'Cria etapas intermediárias entre dois objetos distintos.', 'Efeito'),
+            flip('Envelope', 'Deforma objetos e textos usando uma grade elástica de nós.', 'Efeito'),
+            flip('Copiar Propriedades de', 'Menu Editar > Copiar propriedades de... copia sombra ou preenchimento de outro objeto.', 'Produtividade'),
+        ],
+        'quiz' => quizPack('Quiz · PowerClip, Sombras e Efeitos', [
+            q_input('Qual recurso do CorelDRAW coloca uma foto dentro de um círculo ou texto mantendo-a editável?', 'PowerClip'),
+            q_mcq('Como entrar dentro de um objeto PowerClip para mover a foto interna?', ['Ctrl + clique no objeto (ou botão Editar PowerClip)', 'Apertar Delete', 'Pressionar F4', 'Exportar JPG'], 0),
+            q_mcq('Para fundir suavemente a borda de uma foto com o fundo de um banner, usamos:', ['Ferramenta Transparência em modo Gradiente Linear', 'Ferramenta Faca', 'Ctrl+Q', 'Soldar'], 0),
+            q_mcq('O que deixa uma Sombra Projetada mais realista e profissional?', ['Aumentar a difusão (esfumaçado) e reduzir a opacidade', 'Deixar 100% preta e dura', 'Usar 5 sombras sobrepostas', 'Desligar o contorno'], 0),
+            q_mcq('Qual efeito cria uma borda branca concêntrica perfeita ao redor de um adesivo ou título?', ['Ferramenta Contorno (Contour)', 'Borracha', 'Zoom', 'Impressão em mosaico'], 0),
+            q_match('Associe cada ferramenta de efeito ao seu resultado.', [
+                ['PowerClip', 'Enquadrar foto dentro de forma vetorial'],
+                ['Transparência Linear', 'Fusão suave da imagem com o fundo'],
+                ['Sombra de Bloco', 'Sombra sólida vetorial para serigrafia/corte'],
+                ['Mistura (Blend)', 'Etapas intermediárias entre dois objetos'],
             ]),
-            q_mcq('No PowerTRACE, qual modo costuma preservar melhor ilustrações e cliparts coloridos?', ['Rastreio de Contorno > Clipart ou Logotipo Detalhado', 'Linha artística 1-bit apenas', 'Modo texto', 'Sem rastreio'], 0),
-            q_mcq('Qual janela de encaixe mostra todas as camadas e objetos do documento em árvore?', ['Gerenciador de Objetos', 'Calculadora', 'Prompt de Comando', 'Navegador'], 0),
-            q_mcq('Após aplicar PowerTRACE e clicar em OK, o vetor resultante normalmente vem:', ['Agrupado (precisa desagrupar com Ctrl+U para editar peças)', 'Bloqueado permanentemente', 'Em áudio', 'Sem nós'], 0),
-            q_mcq('Remover o fundo branco diretamente nas opções do PowerTRACE:', ['Economiza tempo evitando ter que deletar peça por peça depois', 'Apaga o desenho todo', 'Muda para 3D', 'Desativa o mouse'], 0),
-        ], 'Excelente! Você sabe escolher e limpar vetores com precisão.'),
-        'prova' => null,
+            q_mcq('Qual efeito permite curvar e distorcer um texto dentro do formato de uma bandeira ou gota?', ['Envelope', 'Conta-gotas', 'PowerTRACE', 'Régua'], 0),
+            q_mcq('Para remover uma foto de dentro de um PowerClip sem apagá-la, usamos:', ['Extrair conteúdo', 'Excluir nó', 'Ctrl+Q', 'F8'], 0),
+            q_mcq('O modo de mesclagem "Multiplicar" na Transparência é muito útil para:', ['Remover visualmente fundos brancos de sombras ou texturas sobre cores', 'Aumentar o peso do arquivo', 'Converter em PDF', 'Mudar o idioma'], 0),
+            q_mcq('Qual atalho aplica rapidamente os mesmos efeitos/preenchimentos de outro objeto?', ['Copiar propriedades de (Menu Editar)', 'F4', 'F2', 'Ctrl+I'], 0),
+        ], 'Show! Seus layouts agora têm profundidade e acabamento de agência!'),
     ],
+    // MÓDULO 9 (ESPECIAL: REMOÇÃO DE FUNDO + REMOVE.BG)
     [
         'ordem' => 9,
-        'titulo' => '09 · [Avancado] Projeto Prático Completo: Desenhando o Ursinho',
-        'desc' => 'Vetorização do Ursinho: olhos rotacionados com brilhos, patas com Reduzir Nós e orelhas.',
-        'resumo' => "Missão 9 — Projeto Prático Completo: Desenhando o Ursinho\n\nBaseada na Aula 09 (Google Drive, 43 min): vetorizamos o Ursinho marrom sobre o bitmap de referência. Construímos os olhos com elipses rotacionadas e pontos brancos de brilho, contornamos patas e braços usando a Ferramenta Forma com 'Reduzir nós', e modelamos as orelhas combinando formas marrom e bege com recorte/intersecção.\n\nChecklist:\n[ ] Vetorizar os olhos do ursinho com elipses rotacionadas e brilhos\n[ ] Traçar patas/braços e aplicar Reduzir nós na Barra de Propriedades\n[ ] Modelar as orelhas com sobreposição marrom/bege e recorte/intersecção\n[ ] Conferir simetria, camadas e remoção de contornos",
-        'video' => 'https://drive.google.com/file/d/1KlwjkOa2Lt_vPPHK7AKWnHHGzp24lLjF/preview',
-        'video_desc' => 'Aula 09 completa (Google Drive): Vetorizando um ursinho — olhos com elipses rotacionadas e brilhos, patas com Reduzir nós e modelagem das orelhas.',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('Dois cliques no objeto', 'Exibe as alças curvas nos cantos para rotacionar (como nos olhos do ursinho).', 'Transformação'),
-            flip('Brilho no olho', 'Círculos brancos sem contorno dão vida e expressão ao personagem.', 'Ilustração'),
-            flip('Reduzir Nós (Forma)', 'Na Aula 09, suaviza o contorno orgânico das patas e braços do ursinho.', 'Otimização'),
-            flip('Orelha em duas camadas', 'Forma externa marrom + parte interna bege recortada/sobreposta.', 'Modelagem'),
-            flip('Vetorizando um ursinho.cdr', 'Arquivo de projeto dedicado ao segundo personagem do curso.', 'Projeto'),
-            flip('Elipse rotacionada', 'Mais rápida e simétrica que Bézier para olhos ovais inclinados.', 'Produtividade'),
-            flip('Curvas orgânicas', 'Exigem poucos nós suaves para evitar aspecto "amassado".', 'Vetorização'),
-            flip('Recorte de orelha', 'Aparar ou Intersecção garante que o bege interno siga a borda exata.', 'Precisão'),
-            flip('Camada de referência', 'Bitmap RGB mantido bloqueado por baixo durante todo o desenho.', 'Fluxo de trabalho'),
-            flip('Consistência de estilo', 'Aplicar ou remover contornos de forma uniforme em todo o personagem.', 'Acabamento'),
+        'titulo' => '09 · [Intermediario] Remoção de Fundo de Imagens no CorelDRAW + remove.bg',
+        'desc' => '4 métodos completos para retirar fundo de imagens no CorelDRAW e fluxo ágil com remove.bg.',
+        'resumo' => "Missão 9 — Remoção de Fundo de Imagens no CorelDRAW + remove.bg\n\nAtendendo a um dos pedidos mais importantes dos alunos: como tirar fundo de imagens com qualidade profissional!\n\nNeste módulo você aprende os 4 métodos:\n1. Fluxo ultrarrápido com IA via site remove.bg (https://www.remove.bg/) — ideal para pessoas, cabelos e produtos complexos: remova o fundo em segundos, baixe em PNG transparente e importe no CorelDRAW com Ctrl+I.\n2. Recorte cirúrgico no próprio CorelDRAW com Bézier/Caneta + PowerClip (ideal para garrafas, caixas e formas definidas).\n3. Corel PHOTO-PAINT (Cutout Lab e Remoção de Fundo com IA) incluso na suíte CorelDRAW.\n4. PowerTRACE marcando \"Remover cor do fundo\" para logos com fundo sólido.\n\nChecklist:\n[ ] Assistir ao vídeo oficial da CorelDRAW em PT-BR sobre remoção de fundo com IA\n[ ] Assistir aos vídeos de PHOTO-PAINT, PowerClip e remove.bg\n[ ] Abrir e testar o site https://www.remove.bg/\n[ ] Concluir Arena 09, Quiz e Prova do Módulo 9",
+        'videos' => [
+            vid('Vídeo 1 · Remoção de Fundo com IA e Mascaramento (Oficial PT-BR) — Créditos: CorelDRAW', 'https://www.youtube.com/embed/9VoNw0ZaocE', 'Vídeo oficial do canal CorelDRAW em Português sobre remoção de plano de fundo com IA.'),
+            vid('Vídeo 2 · Remoção de Fundo no Corel PHOTO-PAINT — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/9w2aaDguVA0', 'Tutorial oficial usando Máscaras e Cutout Lab no Corel PHOTO-PAINT.'),
+            vid('Vídeo 3 · Retirando o Fundo da Imagem com PowerClip — Créditos: Lenildo Brittes', 'https://www.youtube.com/embed/wvFPLBeLcDU', 'Passo a passo prático em Português usando Bézier + PowerClip dentro do CorelDRAW.'),
+            vid('Vídeo 4 · Limpeza Rápida de Fotos de Produto com IA — Créditos: CorelDRAW', 'https://www.youtube.com/embed/3YWMqe269sA', 'Demonstração oficial de recorte automático de fundo em fotos de e-commerce.'),
         ],
-        'quiz' => quizPack('Quiz · Aula 09 — Desenhando o Ursinho', [
-            q_mcq('Na Aula 09, como fazemos aparecer as alças de rotação para inclinar os olhos elípticos do ursinho?', ['Dando um segundo clique no objeto já selecionado', 'Pressionando F4', 'Usando a Borracha', 'Apertando Ctrl+I'], 0),
-            q_mcq('Qual recurso da Ferramenta Forma foi usado nas patas/braços do ursinho para deixar o traço mais limpo?', ['Reduzir nós', 'Texto em curvas', 'Exportar JPG', 'Impressão Mosaico'], 0),
-            q_mcq('Para dar expressão e vida aos olhos do ursinho, o que é adicionado sobre a íris escura?', ['Pequenos círculos brancos de brilho sem contorno', 'Um quadrado verde', 'Texto artístico', 'Linha de dimensão'], 0),
-            q_mcq('Como foi construída a orelha do ursinho na Aula 09?', ['Sobreposição da forma marrom externa com a parte interna bege recortada/modelada', 'Apenas com um triângulo reto', 'Com a ferramenta Espiral', 'Sem preenchimento'], 0),
-            q_input('Qual tecla mantém o círculo de brilho do olho perfeitamente redondo ao desenhar com Elipse?', 'Ctrl'),
-            q_match('Associe cada parte do ursinho à técnica usada na Aula 09.', [
-                ['Olhos ovais inclinados', 'Elipse + rotação (2º clique)'],
-                ['Brilho ocular', 'Círculos brancos sem contorno'],
-                ['Patas e braços', 'Forma + Reduzir nós'],
-                ['Orelha interna bege', 'Sobreposição + recorte/intersecção'],
+        'ref' => 'https://www.remove.bg/',
+        'extra_links' => [
+            ['titulo' => 'Documentação Corel PHOTO-PAINT (Recorte e Máscaras)', 'url' => $REF_COREL, 'desc' => 'Referência oficial CorelDRAW Graphics Suite PT-BR.'],
+        ],
+        'cards' => [
+            flip('remove.bg', 'Site gratuito/online (https://www.remove.bg/) com IA para remover fundo de fotos em segundos.', 'Ferramenta Web'),
+            flip('PNG Transparente', 'Formato obrigatório ao baixar do remove.bg para preservar a transparência no CorelDRAW.', 'Formato'),
+            flip('Bézier + PowerClip', 'Método nativo no CorelDRAW: contorne o objeto com Bézier e coloque a foto dentro via PowerClip.', 'Método Corel'),
+            flip('Corel PHOTO-PAINT', 'Editor de bitmaps da suíte CorelDRAW; abre com 1 clique no botão "Editar Bitmap".', 'Software'),
+            flip('Cutout Lab (PHOTO-PAINT)', 'Laboratório de Recorte ideal para bordas complexas como cabelos e pelos.', 'Recurso'),
+            flip('Máscara de Seleção IA', 'Recurso moderno do PHOTO-PAINT que detecta automaticamente o assunto principal.', 'IA'),
+            flip('PowerTRACE (Remover Fundo)', 'Remove automaticamente o fundo branco sólido ao vetorizar um logotipo simples.', 'Vetorização'),
+            flip('Sombra Realista Pós-Recorte', 'Após recortar uma pessoa ou produto, adicione uma elipse escura com Transparência/Desfoque no chão para integrar ao cenário.', 'Dica de Design'),
+            flip('Contorno de Halo Branco', 'Se restar borda branca em uma foto recortada, ajuste o PowerClip levemente para dentro (1–2 px).', 'Acabamento'),
+            flip('JPG vs PNG no Recorte', 'JPG NÃO suporta transparência (sempre coloca fundo sólido); use sempre PNG ou .CPT/.PSD.', 'Formato'),
+        ],
+        'quiz' => quizPack('Quiz · Remoção de Fundo (CorelDRAW + remove.bg)', [
+            q_input('Ao baixar uma foto sem fundo no site remove.bg para usar no CorelDRAW, qual formato mantém o fundo transparente?', 'PNG'),
+            q_mcq('Qual site externo recomendamos neste módulo para remover fundos complexos (cabelos, pessoas, produtos) com IA em segundos?', ['remove.bg (https://www.remove.bg/)', 'paint.txt', 'excel.com', 'notepad.org'], 0),
+            q_mcq('Como fazer um recorte preciso e não-destrutivo diretamente dentro do CorelDRAW sem sair do programa?', ['Contornar com Bézier/Caneta + Object > PowerClip > Colocar dentro do recipiente', 'Mudar para CMYK', 'Apertar F4', 'Usar Texto de Parágrafo'], 0),
+            q_mcq('Qual aplicativo da suíte CorelDRAW possui o Cutout Lab (Laboratório de Recorte) para bitmaps?', ['Corel PHOTO-PAINT', 'Corel Font Manager', 'Bloco de Notas', 'Calculadora'], 0),
+            q_mcq('Por que NÃO devemos salvar uma imagem recortada em formato JPG se quisermos fundo transparente?', ['Porque JPG não suporta transparência e preenche o fundo com branco sólido', 'Porque JPG é vetorial', 'Porque JPG só abre em Mac', 'Porque apaga as cores RGB'], 0),
+            q_match('Associe cada cenário ao melhor método de remoção de fundo.', [
+                ['Foto de pessoa/cabelo com pressa', 'remove.bg + importar PNG'],
+                ['Produto com bordas limpas no Corel', 'Contorno Bézier + PowerClip'],
+                ['Edição avançada de máscara bitmap', 'Corel PHOTO-PAINT (Cutout Lab / IA)'],
+                ['Logo simples com fundo branco', 'PowerTRACE (Remover cor do fundo)'],
             ]),
-            q_mcq('Por que usar elipses rotacionadas para olhos em vez de traçar tudo na Bézier?', ['Garante simetria geométrica perfeita em segundos', 'Porque Bézier não faz curvas', 'Porque elipse não aceita cor', 'Para diminuir a tela'], 0),
-            q_mcq('Se a parte bege da orelha sumir atrás da forma marrom maior, qual atalho traz ela para frente?', ['Ctrl+PageUp', 'Ctrl+PageDown', 'Ctrl+E', 'F6'], 0),
-            q_mcq('Antes de finalizar o ursinho para portfólio, devemos:', ['Desbloquear/ocultar o bitmap de referência e conferir cores e contornos', 'Deixar o bitmap na frente do vetor', 'Converter tudo em texto', 'Apagar os olhos'], 0),
-            q_mcq('A prática do Cachorrinho (Aulas 03–06) somada ao Ursinho (Aulas 07–09) consolida:', ['Vetorização completa de personagens, modelagem booleana e acabamento', 'Apenas instalação do Windows', 'Edição de planilhas', 'Programação SQL'], 0),
-        ], 'Incrível! Você concluiu a vetorização completa do Ursinho!'),
-        'prova' => provaPack('Prova · Módulo 9 — Projeto Avançado (Ursinho)', buildProva30([
-            q_mcq('Na Aula 09, qual ferramenta é usada na Barra de Propriedades para limpar pontos extras nas patas do ursinho?', ['Reduzir nós', 'F6', 'Ctrl+I', 'Mudar maiúsculas/minúsculas'], 0),
-            q_mcq('Como ativar rapidamente o modo de rotação de uma elipse já selecionada?', ['Clicar mais uma vez no centro do objeto selecionado', 'Apertar Delete', 'Pressionar F8', 'Botão direito na paleta'], 0),
-            q_input('Qual atalho traz um objeto um nível para frente na ordem de camadas (ex: Ctrl+PageUp)?', 'Ctrl+PageUp'),
-            q_mcq('Qual vantagem de construir a orelha do ursinho com duas formas modeladas (marrom + bege)?', ['Permite editar e colorir cada área com precisão vetorial limpa', 'Aumenta o serrilhado', 'Impede exportar PDF', 'Trava o CorelDRAW'], 0),
-            q_mcq('Ao concluir a vetorização de um personagem sobre bitmap, o que fazemos com o bitmap original?', ['Desbloqueamos e ocultamos/removemos para deixar apenas o vetor puro', 'Deixamos por cima cobrindo o vetor', 'Duplicamos 10 vezes', 'Transformamos em fonte'], 0),
+            q_mcq('Após importar o PNG transparente do remove.bg no CorelDRAW, qual atalho usamos?', ['Ctrl+I (Importar)', 'Ctrl+Q', 'F8', 'F12'], 0),
+            q_mcq('Qual dica de Design faz uma pessoa ou produto recortado parecer realmente integrado ao novo fundo?', ['Criar uma sombra de contato suave abaixo dos pés/base do objeto', 'Aumentar o contorno para 10 mm vermelho', 'Deixar flutuando sem sombra nenhuma', 'Pixelizar a imagem'], 0),
+            q_mcq('No CorelDRAW, clicar em "Editar Bitmap" na Barra de Propriedades abre a imagem diretamente no:', ['Corel PHOTO-PAINT', 'Navegador Chrome', 'PowerPoint', 'Excel'], 0),
+            q_mcq('Se um recorte feito com PowerClip deixar um fiozinho do fundo antigo na borda, como corrigir?', ['Editar os nós do recipiente com F10 trazendo-os levemente para dentro', 'Apagar o CorelDRAW', 'Converter texto em curvas', 'Imprimir em mosaico'], 0),
+        ], 'Sensacional! Você agora domina 4 formas profissionais de remover fundos!'),
+        'prova' => provaPack('Prova · Módulo 9 — Remoção de Fundo e Composição', buildProva30([
+            q_input('Qual formato de imagem deve ser baixado do remove.bg para preservar transparência (PNG)?', 'PNG'),
+            q_mcq('Qual combinação nativa do CorelDRAW permite recortar uma garrafa de uma foto mantendo a foto editável dentro da máscara?', ['Contorno com Bézier + PowerClip', 'Faca + Soldar', 'Texto + Ctrl+K', 'Zoom + F4'], 0),
+            q_mcq('O recurso Cutout Lab (Laboratório de Recorte) faz parte de qual programa da suíte?', ['Corel PHOTO-PAINT', 'Corel CAPTURE', 'WordPad', 'Paint'], 0),
+            q_mcq('Ao usar PowerTRACE em um logo com fundo branco chapado, qual opção elimina o fundo automaticamente?', ['Remover cor do fundo', 'Escala de cinza', 'Inverter cores', 'Sangria 3 mm'], 0),
+            q_mcq('Qual o papel do site https://www.remove.bg/ no fluxo de trabalho de um designer?', ['Acelerar o recorte automático de pessoas/produtos via IA para importar em PNG no CorelDRAW', 'Substituir o arquivo .cdr', 'Fechar PDF/X-4 para gráfica', 'Criar fontes OpenType'], 0),
         ], $corelGeneralBank), $PROVA_INTRO, 'Prova do Módulo 9 concluída com sucesso!'),
     ],
+    // MÓDULO 10
     [
         'ordem' => 10,
-        'titulo' => '10 · [Avancado] Exportação, Fechamento de Arquivo e Portfólio',
-        'desc' => 'Preparação para gráfica (CMYK, sangria, Ctrl+Q, PDF) e web (RGB, PNG, SVG).',
-        'resumo' => "Missão 10 — Exportação, Fechamento de Arquivo e Portfólio\n\nFechando a trilha de CorelDRAW 2021–2024: aprendemos a entregar nossos projetos (Cachorrinho, Ursinho e peças comerciais) corretamente tanto para impressão gráfica (CMYK, sangria, textos em curvas Ctrl+Q, Publicar em PDF) quanto para redes sociais e web (RGB, Exportar Ctrl+E em PNG com transparência ou SVG).\n\nChecklist:\n[ ] Converter textos em curvas (Ctrl+Q) antes de fechar para gráfica\n[ ] Conferir modo de cor (CMYK para impressão, RGB para telas)\n[ ] Exportar PNG com fundo transparente via Ctrl+E\n[ ] Publicar versão vetorial em PDF e concluir a Prova Final",
-        'video' => null,
-        'video_desc' => '',
-        'ref' => 'https://product.corel.com/help/CorelDRAW/540223850/Main/PT-BR/Documentation/wwhelp/wwhimpl/js/html/wwhelp.htm',
-        'cards' => [
-            flip('CMYK', 'Ciano, Magenta, Amarelo e Preto — padrão obrigatório para gráfica.', 'Modo de cor'),
-            flip('RGB', 'Vermelho, Verde e Azul — padrão para telas, web e redes sociais.', 'Modo de cor'),
-            flip('Ctrl+E', 'Abre a janela Exportar (PNG, JPG, SVG, etc.).', 'Atalho de exportação'),
-            flip('PNG Transparente', 'Formato ideal para aplicar personagens vetoriais sobre outros fundos na web.', 'Exportação web'),
-            flip('SVG', 'Formato vetorial padrão da web (ícones e ilustrações responsivas).', 'Exportação vetorial'),
-            flip('Publicar em PDF', 'Gera PDF vetorial de alta fidelidade para gráfica ou visualização.', 'Impressão/Entrega'),
-            flip('Ctrl+Q (Fechamento)', 'Converte todas as fontes em curvas para não faltar fonte na gráfica.', 'Fechamento de arquivo'),
-            flip('Sangria (Bleed)', 'Margem extra (geralmente 3 mm) para evitar filetes brancos no corte gráfico.', 'Gráfica'),
-            flip('300 dpi', 'Resolução recomendada ao rasterizar bitmaps para impressão.', 'Qualidade'),
-            flip('Salvar .cdr', 'Sempre mantenha o arquivo mestre .cdr editável no seu portfólio.', 'Boas práticas'),
+        'titulo' => '10 · [Intermediario] PowerTRACE, Limpeza de Nós e Vetorização de Logos',
+        'desc' => 'Converter JPG em vetor com PowerTRACE, desagrupar (Ctrl+U) e otimizar curvas.',
+        'resumo' => "Missão 10 — PowerTRACE e Vetorização Profissional\n\nAprenda a converter bitmaps de boa resolução em vetores editáveis usando o PowerTRACE (Rastreio de Contorno > Logotipo Detalhado), desagrupar com Ctrl+U, limpar fragmentos e reduzir excesso de nós com F10 — e saiba identificar quando redesenhar manualmente na Bézier é melhor.\n\nChecklist:\n[ ] Assistir aos vídeos oficiais de PowerTRACE e Conversão JPG para Vetor\n[ ] Ler o Guia PDF do Módulo 10\n[ ] Concluir a Arena 10 e o Quiz do Módulo 10",
+        'videos' => [
+            vid('Vídeo 1 · Como Converter JPG em Vetor no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/RHjLQO251Fg', 'Guia oficial completo usando PowerTRACE passo a passo.'),
+            vid('Vídeo 2 · Converter Raster em Vetor Monocromático — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/eVN9_8j6g4k', 'Ideal para logotipos de 1 cor, carimbos, laser e serigrafia.'),
+            vid('Vídeo 3 · Converter Bitmaps em Vetores com IA — Créditos: CorelDRAW', 'https://www.youtube.com/embed/ykhgvxUba3I', 'Melhorando imagens antes do rastreio com recursos de IA.'),
         ],
-        'quiz' => quizPack('Quiz · Exportação e Fechamento de Arquivo', [
-            q_mcq('Qual padrão de cores deve ser usado quando a arte vai para impressão em gráfica?', ['RGB', 'CMYK', 'HEX', 'HSV'], 1),
-            q_input('Qual atalho exporta uma arte para PNG, JPG ou SVG no CorelDRAW?', 'Ctrl+E'),
-            q_input('Qual atalho converte textos em curvas antes de enviar para a gráfica?', 'Ctrl+Q'),
-            q_mcq('Para salvar um personagem vetorizado sem fundo branco (fundo transparente) para redes sociais, exportamos em:', ['PNG com transparência', 'TXT', 'BMP 1-bit', 'WAV'], 0),
-            q_mcq('O que é sangria no fechamento de arquivo para gráfica?', ['Margem de segurança extra além da linha de corte', 'Erro de memória', 'Tipo de fonte', 'Filtro de cor'], 0),
-            q_match('Associe o formato/conceito ao seu uso ideal.', [
-                ['CMYK', 'Impressão gráfica'],
-                ['RGB', 'Telas e redes sociais'],
-                ['PNG', 'Imagem web com fundo transparente'],
-                ['.cdr', 'Arquivo mestre editável do CorelDRAW'],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('PowerTRACE', 'Motor de rastreio automático que converte bitmaps em curvas vetoriais.', 'Ferramenta'),
+            flip('Logotipo Detalhado', 'Predefinição do Rastreio de Contorno ideal para marcas, ícones e cliparts.', 'PowerTRACE'),
+            flip('Ctrl+U', 'Desagrupa o resultado do PowerTRACE para editar ou apagar peças isoladas.', 'Atalho'),
+            flip('Reduzir Nós', 'Controle na Barra de Propriedades (F10) que simplifica curvas serrilhadas.', 'Limpeza'),
+            flip('Remover Cor do Fundo', 'Caixa no PowerTRACE que já apaga o fundo branco/sólido ao vetorizar.', 'PowerTRACE'),
+            flip('Upsampling / IA', 'Aumenta a nitidez de uma imagem pequena antes de aplicar o PowerTRACE.', 'Pré-tratamento'),
+            flip('Mesclar Cores', 'No PowerTRACE, reduz tons parecidos para evitar dezenas de objetos quase iguais.', 'PowerTRACE'),
+            flip('Quando Redesenhar Manualmente', 'Fotos muito pequenas, borradas ou com degradês complexos ficam melhores na Bézier.', 'Critério'),
+            flip('F4 após Rastreio', 'Ajuda a localizar sobras invisíveis perdidas fora da página.', 'Dica'),
+            flip('Agrupar Final (Ctrl+G)', 'Após limpar o vetor rastreado, agrupe tudo para não perder peças.', 'Fluxo'),
+        ],
+        'quiz' => quizPack('Quiz · PowerTRACE e Vetorização Limpa', [
+            q_mcq('Qual recurso converte automaticamente um logotipo JPG nítido em vetor no CorelDRAW?', ['PowerTRACE (Rastreio de Contorno)', 'PowerClip', 'Impressão Mesclada', 'Tabela'], 0),
+            q_input('Qual atalho desagrupa o vetor gerado pelo PowerTRACE para limpar partes indesejadas?', 'Ctrl+U'),
+            q_mcq('Quando o cliente envia uma imagem minúscula e borrada (100x100 px), qual a melhor escolha?', ['Redesenhar manualmente com Bézier e formas geométricas', 'Usar PowerTRACE com 500 cores', 'Entregar borrado', 'Salvar em TXT'], 0),
+            q_mcq('Na Barra de Propriedades da Ferramenta Forma (F10), qual opção limpa pontos extras mantendo o formato?', ['Reduzir nós', 'Aumentar página', 'Converter em bitmap', 'Zoom'], 0),
+            q_mcq('Para evitar ter que apagar o fundo branco peça por peça após o PowerTRACE, marcamos:', ['Remover cor do fundo', 'Adicionar borda', 'Espelhar', 'Inverter'], 0),
+            q_match('Associe a ação ao resultado no PowerTRACE.', [
+                ['Logotipo Detalhado', 'Melhor preset para marcas e ícones'],
+                ['Ctrl+U', 'Desagrupar peças após o rastreio'],
+                ['Reduzir nós', 'Suavizar curvas com excesso de pontos'],
+                ['Ctrl+G', 'Agrupar vetor limpo no final'],
             ]),
-            q_mcq('Por que devemos manter o arquivo .cdr original mesmo após exportar PDF e PNG?', ['Para poder editar nós, cores e tamanhos no futuro sem refazer do zero', 'Porque PNG não abre no navegador', 'Porque PDF apaga o HD', 'Não precisa manter'], 0),
-            q_mcq('Qual formato exportado pelo CorelDRAW mantém natureza vetorial escalável diretamente em navegadores web?', ['SVG', 'JPG', 'GIF', 'BMP'], 0),
-            q_mcq('Ao exportar um bitmap para impressão em alta qualidade, a resolução padrão recomendada é:', ['12 dpi', '72 dpi', '300 dpi', '10 dpi'], 2),
-            q_mcq('Publicar em PDF no CorelDRAW permite:', ['Entregar arte vetorial pronta para impressão ou apresentação profissional', 'Desinstalar fontes', 'Criar vídeos', 'Compilar PHP'], 0),
-        ], 'Parabéns! Você concluiu todos os módulos do curso de CorelDRAW!'),
-        'prova' => provaPack('Prova Final · CorelDRAW em Missão (Módulo 10)', buildProva30([
-            q_input('Qual atalho abre a janela Exportar (Ctrl+E)?', 'Ctrl+E'),
+            q_mcq('Qual opção dentro do PowerTRACE ajuda a juntar tons quase idênticos de azul em uma única cor?', ['Mesclar cores / Reduzir número de cores', 'Aumentar suavidade para 0', 'Deletar tudo', 'Converter para CMYK depois'], 0),
+            q_mcq('Por que arquivos com excesso de nós são ruins para plotters de recorte e laser?', ['Porque a lâmina treme, demora mais e pode rasgar o vinil', 'Porque ficam bonitos demais', 'Porque usam RGB', 'Não faz diferença'], 0),
+            q_mcq('O recurso Upsampling com IA antes do PowerTRACE serve para:', ['Melhorar a definição de bitmaps de baixa resolução antes de rastrear', 'Apagar fontes', 'Exportar áudio', 'Bloquear camadas'], 0),
+            q_mcq('Um vetor rastreado ainda pode ter suas cores trocadas na paleta?', ['Sim, após desagrupar (Ctrl+U) cada objeto recebe qualquer cor vetorial', 'Não, vira imagem travada', 'Só em preto e branco', 'Apenas no Photoshop'], 0),
+        ], 'Excelente! Você agora sabe extrair vetores limpos de bitmaps!'),
+    ],
+    // MÓDULO 11
+    [
+        'ordem' => 11,
+        'titulo' => '11 · [Avancado] Projeto Prático Completo: Vetorizando o Ursinho do Zero',
+        'desc' => 'Ilustração completa de personagem em camadas com elipses, rotação, ordenação e brilho.',
+        'resumo' => "Missão 11 — Projeto Prático Completo: Desenhando o Ursinho\n\nColocando tudo em prática! Na Aula 09 do Prof. Elias, construímos o Ursinho completo do zero: orelhas duplas, cabeça, focinho, olhos com brilho, corpo, patas com redução de nós e ordenação de camadas.\n\nChecklist:\n[ ] Assistir à Aula 09 do Prof. Elias e ao vídeo complementar de Ilustração\n[ ] Ler o Guia PDF do Módulo 11\n[ ] Concluir a Arena 11, Quiz e Prova do Módulo 11",
+        'videos' => [
+            vid('Vídeo Principal · Aula 09: Desenhando o Ursinho (Prof. Elias)', 'https://drive.google.com/file/d/1KlwjkOa2Lt_vPPHK7AKWnHHGzp24lLjF/preview', 'Projeto prático completo conduzido pelo Prof. Elias Gomes vetorizando o Ursinho.'),
+            vid('Vídeo Complementar · Técnicas de Ilustração Vetorial Parte 2 — Créditos: CorelDRAW', 'https://www.youtube.com/embed/ktMzv-GxWAU', 'Técnicas oficiais de ilustração avançada, luz, sombra e acabamento.'),
+        ],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('2º Clique no Objeto', 'Ativa as alças de rotação e inclinação para posicionar orelhas e braços.', 'Atalho visual'),
+            flip('Espelhar Horizontalmente', 'Cria rapidamente a orelha, olho ou pata oposta com simetria perfeita.', 'Barra de Propriedades'),
+            flip('Ctrl+PageUp / PageDown', 'Coloca a cabeça à frente do corpo e as orelhas atrás da cabeça.', 'Camadas'),
+            flip('Brilho nos Olhos', 'Pequenas elipses brancas sem contorno dão vida imediata a qualquer mascote.', 'Ilustração'),
+            flip('Orelha em 2 Camadas', 'Forma externa marrom + forma interna bege cria profundidade limpa e editável.', 'Modelagem'),
+            flip('F10 + Reduzir Nós', 'Limpa pontos extras nas curvas das patas e barriga.', 'Acabamento'),
+            flip('Conta-gotas no Mascote', 'Captura exatamente os tons de pelo, focinho e sombra da referência.', 'Cores'),
+            flip('Remover Contorno (X)', 'Estilo flat/moderno: retire contornos pretos pesados quando a paleta já dá contraste.', 'Design'),
+            flip('Desbloquear Referência', 'Ao finalizar, desbloqueie e remova a imagem bitmap original.', 'Limpeza'),
+            flip('Ctrl+G (Agrupar)', 'Agrupe todo o personagem para mover e escalar sem desmontar.', 'Finalização'),
+        ],
+        'quiz' => quizPack('Quiz · Ilustração de Personagem (Ursinho)', [
+            q_mcq('Como ativar rapidamente o modo de rotação em uma elipse já selecionada?', ['Clicar mais uma vez no centro (X) do objeto', 'Apertar F8', 'Pressionar Delete', 'Clicar com botão direito na paleta'], 0),
+            q_input('Qual atalho traz a cabeça do ursinho um nível para frente sobre o corpo?', 'Ctrl+PageUp'),
+            q_mcq('Qual o melhor método para fazer as duas orelhas do ursinho perfeitamente simétricas?', ['Criar uma, duplicar (+ ou Ctrl+D) e usar Espelhar Horizontalmente', 'Desenhar à mão livre duas vezes', 'Usar PowerTRACE', 'Converter em bitmap'], 0),
+            q_mcq('O que dá expressão e "vida" instantânea aos olhos de um personagem vetorial?', ['Pequenos pontos/elipses de brilho branco sem contorno', 'Contorno de 10 mm', 'Texto de parágrafo', 'Sangria de 3 mm'], 0),
+            q_mcq('Na Aula 09, qual ferramenta é usada para limpar excesso de pontos nas curvas das patas?', ['Reduzir nós na Barra de Propriedades (F10)', 'F6', 'Ctrl+I', 'Mudar maiúsculas'], 0),
+            q_match('Associe a parte do Ursinho à técnica usada.', [
+                ['Orelhas inclinadas', '2º clique no objeto para rotacionar'],
+                ['Cabeça sobre o corpo', 'Ordenação (Ctrl+PageUp / PageDown)'],
+                ['Lado esquerdo e direito iguais', 'Duplicar + Espelhar Horizontalmente'],
+                ['Finalização', 'Remover referência + Agrupar (Ctrl+G)'],
+            ]),
+            q_mcq('Por que construir a orelha com duas formas (marrom externa + bege interna)?', ['Permite editar e recolorir cada parte de forma independente e limpa', 'Trava o arquivo', 'Impede exportar PNG', 'Aumenta o serrilhado'], 0),
+            q_mcq('Ao concluir a vetorização sobre um bitmap bloqueado, devemos:', ['Desbloquear e remover o bitmap para entregar apenas o vetor puro', 'Deixar o bitmap por cima', 'Converter o vetor em TXT', 'Apagar o vetor'], 0),
+            q_mcq('Qual vantagem de agrupar (Ctrl+G) o ursinho no final?', ['Mover, redimensionar e copiar o mascote inteiro sem perder olhos ou nariz', 'Converter em CMYK', 'Apagar o fundo', 'Abrir a internet'], 0),
+            q_mcq('Se quiser usar o ursinho em fundo transparente em um post, exportamos como:', ['PNG com transparência (Ctrl+E)', 'JPG com fundo branco', 'BMP 1-bit', 'DOCX'], 0),
+        ], 'Incrível! Seu Ursinho vetorial está pronto para portfólio!'),
+        'prova' => provaPack('Prova · Módulo 11 — Projeto Avançado (Ursinho)', buildProva30([
+            q_mcq('Na Aula 09, como inclinamos facilmente uma elipse para formar a orelha do ursinho?', ['Clicando novamente no centro do objeto selecionado para exibir as alças de rotação', 'Pressionando F8', 'Com Ctrl+I', 'Com F4'], 0),
+            q_input('Qual atalho sobe um objeto um nível na ordem de empilhamento (Ctrl+PageUp)?', 'Ctrl+PageUp'),
+            q_mcq('Qual ferramenta limpa nós redundantes nas curvas das patas?', ['Reduzir nós (Ferramenta Forma F10)', 'F7', 'Ctrl+E', 'PowerClip'], 0),
+            q_mcq('Para garantir simetria exata entre o braço esquerdo e direito do mascote:', ['Duplicar e aplicar Espelhar Horizontalmente', 'Usar Borracha', 'Converter em bitmap', 'Usar Impressão em mosaico'], 0),
+            q_mcq('Qual a última etapa antes de salvar o arquivo mestre do mascote?', ['Desbloquear e remover a imagem de referência e agrupar (Ctrl+G) o vetor final', 'Deixar a foto original por cima', 'Transformar em texto', 'Deletar todas as cores'], 0),
+        ], $corelGeneralBank), $PROVA_INTRO, 'Prova do Módulo 11 concluída com sucesso!'),
+    ],
+    // MÓDULO 12
+    [
+        'ordem' => 12,
+        'titulo' => '12 · [Avancado] Design Gráfico na Prática: Identidade Visual, Logos e Redes Sociais',
+        'desc' => 'Princípios de Design (contraste, grid, espaço negativo), criação de logo e templates para Instagram.',
+        'resumo' => "Missão 12 — Design Gráfico na Prática: Logos e Redes Sociais\n\nAgora você pensa como Designer Gráfico e Diretor de Arte! Aprenda a criar logotipos profissionais com Stefan Lindblad (canal oficial CorelDRAW), montar templates reutilizáveis para Instagram (1080x1080 e 1080x1350 px em RGB) e aplicar contraste, grid e espaço negativo.\n\nChecklist:\n[ ] Assistir aos vídeos oficiais de Criação de Logo, Template Instagram e Pôster\n[ ] Ler o Guia PDF do Módulo 12\n[ ] Concluir a Arena 12 e o Quiz do Módulo 12",
+        'videos' => [
+            vid('Vídeo 1 · Como Criar seu Próprio Logo no CorelDRAW — Créditos: CorelDRAW (Stefan Lindblad)', 'https://www.youtube.com/embed/7CKEIXVT4Ac', 'Aula completa oficial do ilustrador Stefan Lindblad sobre criação de logotipos.'),
+            vid('Vídeo 2 · Criando Template para Instagram no CorelDRAW — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/v2abr_iP8lI', 'Configuração de medidas em pixels, RGB e layout para redes sociais.'),
+            vid('Vídeo 3 · Criando um Pôster de Impacto — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/yfvReux7n2I', 'Composição, hierarquia visual e contraste em peças promocionais.'),
+        ],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('Espaço Negativo (Respiro)', 'Áreas vazias intencionais que valorizam a marca e facilitam a leitura.', 'Design'),
+            flip('Contraste Visual', 'Diferença clara de cor, tamanho ou peso entre fundo, título e texto.', 'Design'),
+            flip('Grid (Grade)', 'Linhas-guia que garantem alinhamento consistente entre todos os elementos.', 'Design'),
+            flip('Feed Instagram (Retrato)', '1080 x 1350 px (proporção 4:5) em RGB — ocupa mais espaço na tela do celular.', 'Redes Sociais'),
+            flip('Story / Reels Capa', '1080 x 1920 px (9:16) em RGB — respeite margens superior/inferior.', 'Redes Sociais'),
+            flip('SVG para Web', 'Formato vetorial escalável ideal para logos e ícones em sites responsivos.', 'Exportação'),
+            flip('Proporção Áurea / Simplicidade', 'Bons logos funcionam bem tanto grandes quanto reduzidos em um ícone de app.', 'Branding'),
+            flip('Versões do Logo', 'Entregue versão principal, monocromática (preta/branca) e ícone reduzido.', 'Branding'),
+            flip('Alinhamento à Grade de Pixels', 'Evita bordas borradas ao exportar ícones e banners digitais.', 'Web'),
+            flip('Proximidade', 'Agrupe informações relacionadas (ex: ícone + telefone) para leitura rápida.', 'Design'),
+        ],
+        'quiz' => quizPack('Quiz · Identidade Visual e Redes Sociais', [
+            q_input('Qual modo de cor é usado em artes para Instagram, Facebook e sites?', 'RGB'),
+            q_mcq('Qual a medida em pixels mais recomendada hoje para posts verticais de feed no Instagram (proporção 4:5)?', ['1080 x 1350 px', '100 x 100 px', '5000 x 500 px', '90 x 50 mm'], 0),
+            q_mcq('Por que designers deixam "espaço negativo" (margens livres) ao redor de títulos e logos?', ['Para dar respiro visual, elegância e facilitar a leitura', 'Porque acabou a tinta', 'Por bug do software', 'Para diminuir a resolução'], 0),
+            q_input('Qual formato vetorial exportado pelo CorelDRAW é padrão nativo em sites para logos e ícones?', 'SVG'),
+            q_mcq('Qual teste todo logotipo profissional precisa passar antes de ser aprovado?', ['Funcionar legível tanto em tamanho gigante quanto reduzido em um ícone pequeno', 'Ter 15 cores diferentes', 'Ter texto de 5 linhas dentro', 'Só funcionar em RGB'], 0),
+            q_match('Associe o princípio de Design ao seu objetivo.', [
+                ['Contraste', 'Destacar o título principal do fundo'],
+                ['Proximidade', 'Agrupar elementos relacionados'],
+                ['Alinhamento (Grid)', 'Organizar visualmente blocos e colunas'],
+                ['Espaço Negativo', 'Respiro para não poluir a arte'],
+            ]),
+            q_mcq('Qual medida em pixels corresponde ao formato Story / Reels (9:16)?', ['1080 x 1920 px', '1080 x 1080 px', '800 x 600 px', '210 x 297 mm'], 0),
+            q_mcq('Ao entregar uma identidade visual ao cliente, quais variações do logotipo são recomendadas?', ['Principal colorida + versão positiva (preta) + negativa (branca)', 'Apenas um print no WhatsApp', 'Somente versão em baixa resolução', 'Apenas arquivo .txt'], 0),
+            q_mcq('Num post promocional, qual elemento deve ter o maior peso visual?', ['A chamada/oferta principal (Headline)', 'O rodapé com endereço', 'A borda decorativa', 'O número da página'], 0),
+            q_mcq('Para criar linhas-guia rápidas no CorelDRAW, podemos:', ['Arrastar a partir das réguas superior e lateral', 'Apertar Delete', 'Usar a Borracha', 'Mudar para CMYK'], 0),
+        ], 'Brilhante! Você domina a criação de marcas e peças digitais!'),
+    ],
+    // MÓDULO 13
+    [
+        'ordem' => 13,
+        'titulo' => '13 · [Avancado] Produção Gráfica: Cartões, Flyers, Papelaria e Dados Variáveis',
+        'desc' => 'Medidas gráficas em mm, área de segurança, cartão de visitas, flyer de negócios e Impressão Mesclada.',
+        'resumo' => "Missão 13 — Produção Gráfica: Cartões, Flyers e Papelaria\n\nHora de produzir peças reais para clientes locais e empresas! Configure documentos em milímetros (cartão 90x50 mm, flyer A5/A4), respeite a margem de segurança de 3 a 5 mm para a guilhotina, use preto puro K:100 em textos pequenos e automatize crachás/certificados com Impressão Mesclada.\n\nChecklist:\n[ ] Assistir aos vídeos de Cartão de Visita, Flyer de Negócios e Dados Variáveis\n[ ] Ler o Guia PDF do Módulo 13\n[ ] Concluir a Arena 13 e o Quiz do Módulo 13",
+        'videos' => [
+            vid('Vídeo 1 · Criando um Cartão de Visitas Profissional — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/caJbQ96drsI', 'Configuração, layout frente/verso e preparação para gráfica.'),
+            vid('Vídeo 2 · Criando um Flyer de Negócios no CorelDRAW — Créditos: Clube do Design', 'https://www.youtube.com/embed/FINJQjLAN9o', 'Aula completa em Português construindo um flyer comercial do zero.'),
+            vid('Vídeo 3 · Impressão com Dados Variáveis (Print Merge) — Créditos: Corel Discovery Center', 'https://www.youtube.com/embed/zh0t6zMH1sQ', 'Como gerar centenas de crachás, convites ou certificados automaticamente.'),
+        ],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('Unidade em Gráfica', 'Trabalhe sempre em Milímetros (mm) ou Centímetros (cm), nunca em pixels.', 'Gráfica'),
+            flip('Cartão de Visita Padrão', '90 x 50 mm (tamanho final aproximado 88 x 48 mm após refilamento).', 'Medidas'),
+            flip('Margem de Segurança', 'Mantenha textos e logos a pelo menos 3 a 5 mm para dentro da linha de corte.', 'Gráfica'),
+            flip('Frente e Verso no Corel', 'Use Página 1 (Frente) e Página 2 (Verso) no mesmo arquivo .cdr.', 'Organização'),
+            flip('Preto Puro K:100', 'C:0 M:0 Y:0 K:100 evita borrão de registro em textos pequenos de 7–9 pt.', 'Gráfica'),
+            flip('Preto Calçado (Áreas Grandes)', 'C:30 M:30 Y:30 K:100 deixa grandes fundos pretos mais intensos na impressão.', 'Gráfica'),
+            flip('Impressão Mesclada', 'Importa CSV/Excel para gerar crachás, boletos ou certificados em lote.', 'Automação'),
+            flip('Flyer A5', '148 x 210 mm — formato popular e econômico para panfletos.', 'Medidas'),
+            flip('Folha A4', '210 x 297 mm — padrão para timbrados, certificados e cartazes.', 'Medidas'),
+            flip('Duplo Clique na Ferramenta Retângulo', 'Cria instantaneamente um retângulo do tamanho exato da página atual!', 'Truque Pro'),
+        ],
+        'quiz' => quizPack('Quiz · Produção Gráfica e Papelaria', [
+            q_mcq('Qual unidade de medida deve ser usada ao criar cartões de visita e flyers para gráfica?', ['Milímetros (mm) ou Centímetros (cm)', 'Pixels (px)', 'Segundos', 'Bits'], 0),
+            q_mcq('Qual a medida padrão comercial de um cartão de visitas no Brasil?', ['90 x 50 mm', '1080 x 1080 px', '500 x 500 mm', '10 x 10 mm'], 0),
+            q_mcq('A que distância mínima da borda de corte devemos manter textos e logotipos importantes?', ['3 a 5 mm para dentro (margem de segurança)', '0 mm encostado na linha', '40 mm', 'Não precisa margem'], 0),
+            q_mcq('Qual recurso do CorelDRAW lê uma planilha CSV para gerar 300 crachás com nomes diferentes automaticamente?', ['Impressão Mesclada (Print Merge)', 'PowerClip', 'Borracha', 'Conta-gotas'], 0),
+            q_mcq('O que acontece ao dar DUPLO CLIQUE no ícone da Ferramenta Retângulo (F6) na Caixa de Ferramentas?', ['Cria um retângulo exatamente do tamanho da página', 'Fecha o CorelDRAW', 'Apaga tudo', 'Muda para RGB'], 0),
+            q_match('Associe a medida/conceito ao seu uso gráfico.', [
+                ['90 x 50 mm', 'Cartão de visitas padrão'],
+                ['210 x 297 mm', 'Folha A4'],
+                ['148 x 210 mm', 'Flyer A5'],
+                ['C:0 M:0 Y:0 K:100', 'Preto puro para textos pequenos'],
+            ]),
+            q_mcq('Por que NÃO usar preto com 4 cores (C:100 M:100 Y:100 K:100) em textos miúdos de 8pt?', ['Porque qualquer microdesvio na máquina de impressão borra as letras e excesso de tinta rasga o papel', 'Porque fica transparente', 'Porque não imprime preto', 'Porque muda para SVG'], 0),
+            q_mcq('Onde organizamos a Frente e o Verso de um cartão de visita no mesmo arquivo .cdr?', ['Página 1 (Frente) e Página 2 (Verso)', 'Em dois arquivos .txt', 'Tudo empilhado no mesmo lugar', 'Fora da página'], 0),
+            q_mcq('Para alinhar rapidamente o fundo colorido à área exata da página antes de expandir a sangria, qual truque ajuda?', ['Duplo clique na Ferramenta Retângulo', 'F8', 'F2', 'Ctrl+K'], 0),
+            q_mcq('Em um flyer comercial, qual informação nunca pode faltar com boa legibilidade?', ['Oferta/serviço claro + contato/CTA + hierarquia visual', 'Apenas uma imagem sem texto', 'Texto em 4pt cinza claro', '10 fontes diferentes'], 0),
+        ], 'Excelente! Você está pronto para atender clientes de gráfica e papelaria!'),
+    ],
+    // MÓDULO 14
+    [
+        'ordem' => 14,
+        'titulo' => '14 · [Avancado] Fechamento de Arquivo, Pré-Impressão (CMYK, Sangria, PDF/X) e Portfólio',
+        'desc' => 'Checklist completo de Pré-Voo (Preflight): sangria 3 mm, Ctrl+Q, 300 dpi, PDF/X-4, PNG/SVG e portfólio.',
+        'resumo' => "Missão 14 — Fechamento de Arquivo, Pré-Impressão e Portfólio\n\nFechando com chave de ouro os 14 módulos! Aprenda o protocolo profissional de fechamento para gráfica (CMYK, sangria de 3 mm, textos em curvas Ctrl+Q, bitmaps a 300 dpi, Publicar em PDF/X) e exportação multi-canal para web (RGB, PNG transparente e SVG via Ctrl+E).\n\nChecklist Final:\n[ ] Assistir ao Guia Definitivo de Fechamento para Gráfica (PT-BR) e vídeos oficiais\n[ ] Ler o Guia PDF do Módulo 14\n[ ] Vencer o Boss Final na Arena 14\n[ ] Concluir o Quiz e a Prova Final do curso",
+        'videos' => [
+            vid('Vídeo 1 · Como Fechar PDF para Gráfica no CorelDRAW (Guia Definitivo) — Créditos: Design de Conversão', 'https://www.youtube.com/embed/CoPJN5r2hxA', 'Aula completa em Português sobre fechamento de PDF gráfico sem erros.'),
+            vid('Vídeo 2 · Preparando Designs para Impressão — Créditos: CorelDRAW', 'https://www.youtube.com/embed/VKl3-KFWKuI', 'Checklist oficial de pré-impressão no CorelDRAW.'),
+            vid('Vídeo 3 · Pré-Impressão PDF/X-4 — Créditos: CorelDRAW', 'https://www.youtube.com/embed/SzatLNAjFCo', 'Padrão profissional PDF/X-4 mantendo transparências e cores fiéis.'),
+            vid('Vídeo 4 · Exportando Múltiplos Arquivos ao Mesmo Tempo — Créditos: CorelDRAW', 'https://www.youtube.com/embed/y-AAmVmv0as', 'Docker Exportar para entregar PNG, SVG e JPG em lote para portfólio e web.'),
+        ],
+        'ref' => $REF_COREL,
+        'cards' => [
+            flip('Sangria (Bleed)', 'Extensão de 3 mm além da linha de corte para evitar filetes brancos na guilhotina.', 'Gráfica'),
+            flip('Ctrl+Q no Fechamento', 'Converte todas as fontes em curvas na cópia final para não faltar fonte na gráfica.', 'Fechamento'),
+            flip('300 dpi', 'Resolução obrigatória para fotos e efeitos rasterizados em impressão de qualidade.', 'Gráfica'),
+            flip('PDF/X-1a / PDF/X-4', 'Padrões internacionais de PDF gráfico que travam fontes, cores CMYK e sangria.', 'Entrega'),
+            flip('Ctrl+E (Exportar)', 'Exporta versões para web e redes sociais (PNG transparente, JPG, SVG).', 'Atalho'),
+            flip('PNG Transparente', 'Entrega ideal de logos, ursinhos e recortes sobre qualquer fundo digital.', 'Web'),
+            flip('SVG', 'Vetor escalável para sites e aplicativos.', 'Web'),
+            flip('Rasterizar Efeitos Pesados', 'Converter sombras/transparências complexas em bitmap CMYK 300 dpi evita erros no RIP da gráfica.', 'Truque Pro'),
+            flip('Cópia Mestre .CDR', 'Sempre guarde o .cdr original com textos editáveis antes de converter em curvas!', 'Boas práticas'),
+            flip('Portfólio Profissional', 'Apresente seus projetos (Ursinho, Logo, Cartão, Flyer) em mockups limpos e organizados.', 'Carreira'),
+        ],
+        'quiz' => quizPack('Quiz · Fechamento de Arquivo e Portfólio', [
+            q_mcq('Qual padrão de cores deve ser conferido antes de fechar um PDF para gráfica?', ['CMYK', 'RGB', 'HEX', 'HSV'], 0),
+            q_input('Qual atalho exporta uma arte para PNG, JPG ou SVG no CorelDRAW?', 'Ctrl+E'),
+            q_input('Qual atalho converte textos em curvas na cópia de fechamento para gráfica?', 'Ctrl+Q'),
+            q_mcq('O que é sangria (bleed) no fechamento gráfico?', ['Margem de segurança de ~3 mm além da linha de corte para evitar bordas brancas', 'Erro de memória', 'Tipo de fonte', 'Filtro de zoom'], 0),
+            q_mcq('Qual resolução padrão para bitmaps dentro de flyers e cartões impressos?', ['300 dpi', '72 dpi', '15 dpi', '10 dpi'], 0),
+            q_match('Associe cada formato ao seu uso profissional.', [
+                ['PDF/X-4', 'Entrega vetorial fechada para gráfica'],
+                ['PNG Transparente', 'Imagem web sem fundo branco'],
+                ['SVG', 'Vetor responsivo para sites'],
+                ['.CDR Mestre', 'Arquivo editável guardado no portfólio'],
+            ]),
+            q_mcq('Por que devemos salvar uma cópia antes de converter todos os textos em curvas?', ['Para poder editar textos futuramente no .cdr original sem redigitar tudo', 'Porque Ctrl+Q apaga o HD', 'Porque PNG não abre', 'Não precisa'], 0),
+            q_mcq('Para entregar o Ursinho ou um Logo sem fundo branco para o cliente usar no Instagram, exportamos em:', ['PNG com transparência', 'TXT', 'BMP 1-bit', 'WAV'], 0),
+            q_mcq('Qual o benefício do Docker Exportar no CorelDRAW?', ['Exportar múltiplos objetos e formatos (PNG, SVG, JPG) em lote com 1 clique', 'Desinstalar fontes', 'Criar vídeos', 'Compilar PHP'], 0),
+            q_mcq('Qual conjunto resume o fechamento perfeito para gráfica?', ['CMYK + 300 dpi + Sangria 3 mm + Textos em curvas (Ctrl+Q) + PDF/X', 'RGB + 72 dpi + sem sangria', 'Print de tela no Word', 'Apenas JPG'], 0),
+        ], 'Parabéns!! Você concluiu todos os 14 módulos do curso CorelDRAW em Missão!'),
+        'prova' => provaPack('Prova Final · CorelDRAW em Missão (Módulo 14)', buildProva30([
+            q_input('Qual atalho abre a janela Exportar para PNG/JPG/SVG (Ctrl+E)?', 'Ctrl+E'),
             q_input('Qual atalho converte textos em curvas no fechamento gráfico (Ctrl+Q)?', 'Ctrl+Q'),
-            q_mcq('Para entregar o Ursinho e o Cachorrinho em fundo transparente para uso em posts e sites, qual formato escolhemos?', ['PNG com transparência', 'JPG', 'DOCX', 'MP3'], 0),
-            q_mcq('Qual conjunto de 3 passos resume um bom fechamento para gráfica?', ['Converter textos em curvas, conferir CMYK e aplicar sangria', 'Usar RGB, 72 dpi e não salvar .cdr', 'Apagar contornos e fechar sem salvar', 'Exportar em GIF animado'], 0),
-            q_mcq('Ao longo dos 10 módulos deste curso, você aprendeu a trabalhar em qual ambiente?', ['CorelDRAW Graphics Suite 2021–2024 (PT-BR)', 'Bloco de Notas', 'Excel apenas', 'AutoCAD 2000'], 0),
-        ], $corelGeneralBank), $PROVA_INTRO, 'Parabéns!! Você concluiu a Prova Final do curso CorelDRAW em Missão!'),
+            q_mcq('Qual conjunto de passos garante um fechamento profissional para gráfica?', ['Conferir CMYK, aplicar sangria 3 mm, garantir 300 dpi e converter textos em curvas (Ctrl+Q)', 'Usar RGB e 72 dpi', 'Enviar sem sangria em GIF', 'Mandar print de tela'], 0),
+            q_mcq('Para remover o fundo de uma foto complexa rapidamente via web e importar com transparência no CorelDRAW, qual fluxo usamos?', ['remove.bg -> baixar PNG transparente -> Ctrl+I no CorelDRAW', 'Salvar como TXT', 'Converter em 10 dpi', 'Usar apenas F4'], 0),
+            q_mcq('Ao longo dos 14 módulos deste curso, você dominou qual ambiente e área?', ['CorelDRAW Graphics Suite (2021–2024 PT-BR) + Design Gráfico completo', 'Apenas Bloco de Notas', 'Somente planilhas', 'AutoCAD 2000'], 0),
+        ], $corelGeneralBank), $PROVA_INTRO, 'PARABÉNS!! Você concluiu a Prova Final do curso CorelDRAW em Missão!'),
     ],
 ];
 
 foreach ($modulesData as $m) {
     $aulaId = upsertAula($cursoId, $m['ordem'], $m['titulo'], $m['desc']);
     $ord = 1;
+    $keptTitles = [];
 
-    upsertConteudo($aulaId, 'Resumo da missão', 'texto', $m['resumo'], null, $m['desc'], $ord++, 0);
+    $tResumo = 'Resumo da missão';
+    $keptTitles[] = $tResumo;
+    upsertConteudo($aulaId, $tResumo, 'texto', $m['resumo'], null, $m['desc'], $ord++, 0);
 
-    if (!empty($m['video'])) {
-        upsertConteudo($aulaId, 'Vídeo da aula', 'video', $m['video'], null, $m['video_desc'], $ord++, 0);
+    foreach ($m['videos'] as $v) {
+        $keptTitles[] = $v['titulo'];
+        upsertConteudo($aulaId, $v['titulo'], 'video', $v['url'], null, $v['desc'], $ord++, 0);
     }
 
     $pdfPath = sprintf('cursos/coreldraw/modulo-%02d.pdf', $m['ordem']);
-    upsertConteudo($aulaId, 'Guia · ' . preg_replace('/^\d+\s*·\s*\[[^\]]+\]\s*/', '', $m['titulo']), 'pdf', null, $pdfPath, 'Material de apoio em PDF (CorelDRAW 2021–2024 PT-BR).', $ord++, 1);
+    $tPdf = 'Guia · ' . preg_replace('/^\d+\s*·\s*\[[^\]]+\]\s*/', '', $m['titulo']);
+    $keptTitles[] = $tPdf;
+    upsertConteudo($aulaId, $tPdf, 'pdf', null, $pdfPath, 'Material de apoio em PDF (CorelDRAW 2021–2024 PT-BR).', $ord++, 1);
 
     $deck = [
         'kind' => 'flip_deck',
@@ -653,15 +905,40 @@ foreach ($modulesData as $m) {
         'memo' => $MEMO,
         'cards' => $m['cards'],
     ];
+    $keptTitles[] = $deck['titulo'];
     upsertConteudo($aulaId, $deck['titulo'], 'texto', json_encode($deck, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), null, 'Baralho interativo de memorização.', $ord++, 0);
 
-    upsertConteudo($aulaId, 'Referencia oficial', 'link', $m['ref'], null, 'Documentação oficial do CorelDRAW em Português (PT-BR).', $ord++, 0);
+    $tArena = sprintf('Arena %02d · Desafio Interativo CorelDRAW', $m['ordem']);
+    $keptTitles[] = $tArena;
+    upsertConteudo($aulaId, $tArena, 'link', '/arena-corel/index.php?modulo=' . $m['ordem'], null, 'Arena interativa com laboratório visual, XP, carinhas e estrelas ⭐.', $ord++, 0);
 
+    $tRef = ($m['ordem'] === 9) ? 'Ferramenta Web · remove.bg (Remover Fundo)' : 'Referencia oficial';
+    $refDesc = ($m['ordem'] === 9)
+        ? 'Site oficial remove.bg para remover fundo de imagens com IA e baixar PNG transparente.'
+        : 'Documentação oficial do CorelDRAW em Português (PT-BR).';
+    $keptTitles[] = $tRef;
+    upsertConteudo($aulaId, $tRef, 'link', $m['ref'], null, $refDesc, $ord++, 0);
+
+    if (!empty($m['extra_links'])) {
+        foreach ($m['extra_links'] as $el) {
+            $keptTitles[] = $el['titulo'];
+            upsertConteudo($aulaId, $el['titulo'], 'link', $el['url'], null, $el['desc'], $ord++, 0);
+        }
+    }
+
+    $keptTitles[] = $m['quiz']['titulo'];
     upsertConteudo($aulaId, $m['quiz']['titulo'], 'quiz', json_encode($m['quiz'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), null, 'Quiz interativo de fixação.', $ord++, 0);
 
     if (!empty($m['prova'])) {
+        $keptTitles[] = $m['prova']['titulo'];
         upsertConteudo($aulaId, $m['prova']['titulo'], 'prova', json_encode($m['prova'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), null, 'Prova objetiva do módulo (anti-fraude ativo).', $ord++, 0);
     }
+
+    // Remove conteúdos obsoletos deste módulo para manter a grade limpa
+    DB::table('conteudos')
+        ->where('aula_id', $aulaId)
+        ->whereNotIn('titulo', $keptTitles)
+        ->delete();
 }
 
 $totalAulas = DB::table('aulas')->where('curso_id', $cursoId)->count();

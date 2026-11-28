@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!url) {
             return false;
         }
-        return /\/arena-php(\/|$)/i.test(String(url)) || /arena-php/i.test(String(url));
+        return /\/arena-(php|corel)(\/|$)/i.test(String(url)) || /arena-(php|corel)/i.test(String(url));
     }
 
     function arenaLaunchUrl(url, embed) {
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
             +     '<a class="btn btn-ghost" href="' + launchUrl + '" target="_blank" rel="noopener">' + escapeHtml(label || 'Abrir Arena em nova aba') + '</a>'
             +   '</div>'
             +   '<div class="arena-launch__slot">'
-            +     '<iframe class="arena-embed__frame" src="' + embedUrl + '" title="Arena PHP" allow="fullscreen" loading="eager"></iframe>'
+            +     '<iframe class="arena-embed__frame" src="' + embedUrl + '" title="Arena Interativa" allow="fullscreen" loading="eager"></iframe>'
             +   '</div>'
             + '</div>';
     }
@@ -1338,6 +1338,26 @@ document.addEventListener('DOMContentLoaded', function () {
     if (items.length > 0) {
         selectItem(items[0]);
     }
+
+    window.addEventListener('message', function (event) {
+        if (event.origin !== window.location.origin || !event.data || event.data.type !== 'arena-corel-complete') {
+            return;
+        }
+        if (!activeButton) {
+            return;
+        }
+        const activeData = parseContentData(activeButton);
+        if (!activeData || !isArenaUrl(activeData.url || '')) {
+            return;
+        }
+        const cid = activeButton.getAttribute('data-content-id');
+        if (cid && getProgressValue(activeButton) < 100) {
+            setProgressValue(activeButton, 100);
+            recalcModuleProgress(activeButton.getAttribute('data-module-id'));
+            updateProgress(cid, 100, { force: true, notice: false });
+            showSaveNotice('Arena concluída! +10 XP registrados no curso.', 'success');
+        }
+    });
 
     document.addEventListener('visibilitychange', function () {
         if (document.visibilityState !== 'hidden') {

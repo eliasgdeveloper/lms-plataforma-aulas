@@ -14,16 +14,43 @@ class ArenaSsoController extends Controller
         abort_unless($user, 403);
 
         $target = (string) $request->query('to', '/arena-php/desafio.php');
-        if (! str_starts_with($target, '/arena-php/')) {
+        $isCorel = str_starts_with($target, '/arena-corel/');
+        if (! $isCorel && ! str_starts_with($target, '/arena-php/')) {
             $target = '/arena-php/' . ltrim($target, '/');
         }
 
-        $path = parse_url($target, PHP_URL_PATH) ?: '/arena-php/desafio.php';
-        if (! str_starts_with($path, '/arena-php/')) {
+        $path = parse_url($target, PHP_URL_PATH) ?: ($isCorel ? '/arena-corel/index.php' : '/arena-php/desafio.php');
+        if (! str_starts_with($path, '/arena-php/') && ! str_starts_with($path, '/arena-corel/')) {
             $path = '/arena-php/desafio.php';
         }
         $query = parse_url($target, PHP_URL_QUERY);
         $destination = $path . ($query ? '?' . $query : '');
+
+        if ($isCorel) {
+            $fallbackUser = trim((string) ($user->username ?? ''));
+            if ($fallbackUser === '') {
+                $fallbackUser = explode('@', (string) ($user->email ?? 'aluno'))[0] ?: ('aluno_' . $user->id);
+            }
+            $arenaUser = [
+                'username' => $fallbackUser,
+                'name' => trim((string) ($user->name ?? '')) ?: $fallbackUser,
+                'role' => (string) ($user->role ?? 'aluno'),
+            ];
+            $payload = [
+                'u' => $arenaUser['username'],
+                'n' => $arenaUser['name'],
+                'r' => $arenaUser['role'],
+                'uid' => (int) $user->id,
+                'exp' => time() + 300,
+                'to' => $destination,
+            ];
+            $json = json_encode($payload, JSON_UNESCAPED_UNICODE);
+            $b64 = rtrim(strtr(base64_encode($json), '+/', '-_'), '=');
+            $appKey = (string) (env('APP_KEY') ?: config('app.key'));
+            $sig = hash_hmac('sha256', $b64, $appKey);
+
+            return redirect()->to('/arena-corel/sso_consume.php?token=' . rawurlencode($b64 . '.' . $sig));
+        }
 
         $arenaUser = $this->mapArenaUser(
             $user->name ?? '',
