@@ -68,7 +68,7 @@ $payload = [
     'enunciado' => $enunciado,
     'saida_esperada' => $saida,
     'quiz_intro' => 'Estas perguntas treinam a memória do código que você acabou de fazer. Sem pressa: cada acerto grava o padrão na cabeça — isso vale ouro na carreira PHP.',
-    'soon_message' => 'O módulo 5 ainda continua. Em breve teremos mais desafios, quiz, testes, provas e conteúdos por aqui — esta matéria é muito importante 😊 Você está indo bem, e repetir código de propósito ajuda a memorizar para a carreira PHP.',
+    'soon_message' => 'O módulo 5 ainda continua. Em breve teremos mais Desafios e Quiz por aqui — você está indo bem, e repetir código de propósito ajuda a memorizar para a carreira PHP.',
     'questions' => [
         [
             'q' => 'Arraste cada ferramenta até o papel dela neste fechamento de caixa.',

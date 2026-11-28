@@ -5,6 +5,7 @@ Os arquivos originais na raiz foram preservados.
 
 ## Estrutura de documentacao
 
+- **[docs/CANONICO_PRODUCAO_E_LOCAL.md](docs/CANONICO_PRODUCAO_E_LOCAL.md) — Fonte canônica: produção (`cursosdecodar.com.br`), SSH, GitHub e pasta local mais atualizada**
 - [docs/structure/ESTRUTURA_DO_PROJETO_LMS.md](docs/structure/ESTRUTURA_DO_PROJETO_LMS.md)
 - [docs/solutions/2026-02-07_diagnostico_rotas.md](docs/solutions/2026-02-07_diagnostico_rotas.md)
 - [docs/roadmaps/ROADMAP_ADMIN_SISTEMA.md](docs/roadmaps/ROADMAP_ADMIN_SISTEMA.md)

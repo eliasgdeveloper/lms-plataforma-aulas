@@ -21,6 +21,8 @@ canary-credentials.local.md
 /storage/*.key
 /storage/pail
 /vendor
+/database/*.sqlite
+/public/arena-php/desafio/data/progress_*.json
 Homestead.json
 Homestead.yaml
 Thumbs.db

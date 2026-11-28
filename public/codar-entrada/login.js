@@ -26,13 +26,11 @@
         });
     }
 
-    // Mantém a marca no primeiro viewport, sem atrapalhar âncoras (#em-breve).
+    // Mantém a marca no primeiro viewport (autofocus do formulário não deve roubar o scroll).
     if ("scrollRestoration" in history) {
         history.scrollRestoration = "manual";
     }
-    if (!window.location.hash) {
-        window.scrollTo(0, 0);
-    }
+    window.scrollTo(0, 0);
 
     var reveals = document.querySelectorAll(".reveal");
     if (reveals.length) {
