@@ -243,7 +243,7 @@
     function updateHeaderAndBadges() {
         const xp = (progress.completed_steps.length * 25) + (progress.stars.length * 50);
         els.xpPill.textContent = xp + ' XP';
-        els.starsPill.textContent = progress.stars.length + '/14 ⭐';
+        els.starsPill.textContent = progress.stars.length + '/32 ⭐';
         els.avatar.textContent = progress.avatar || '🐣';
 
         els.badgeGrid.innerHTML = '';

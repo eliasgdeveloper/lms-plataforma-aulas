@@ -58,7 +58,7 @@ $payload = [
         </div>
         <div class="stats">
             <span class="pill xp" id="xp-pill">0 XP</span>
-            <span class="pill stars" id="stars-pill">0/14 ⭐</span>
+            <span class="pill stars" id="stars-pill">0/32 ⭐</span>
             <span class="pill saved" id="save-pill">salvo</span>
             <?php if (!$isEmbed): ?>
             <span class="pill"><a href="<?php echo htmlspecialchars($backToCourse, ENT_QUOTES, 'UTF-8'); ?>">Voltar ao curso</a></span>
@@ -124,6 +124,6 @@ $payload = [
     <script>
         window.COREL_ARENA_DATA = <?php echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
     </script>
-    <script src="/arena-corel/arena-corel.js?v=20261128a"></script>
+    <script src="/arena-corel/arena-corel.js?v=20261128c"></script>
 </body>
 </html>
