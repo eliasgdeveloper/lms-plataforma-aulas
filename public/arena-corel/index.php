@@ -45,7 +45,7 @@ $payload = [
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/arena-corel/arena-corel.css?v=20261128a">
+    <link rel="stylesheet" href="/arena-corel/arena-corel.css?v=20261128b">
 </head>
 <body>
     <header class="topbar">

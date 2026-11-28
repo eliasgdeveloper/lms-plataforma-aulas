@@ -144,5 +144,5 @@
 <script>
     window.__COURSE_CONTENTS__ = @json($courseContentsPayload);
 </script>
-<script src="{{ asset('pages/aluno_curso_conteudo/script.js') }}?v=20261004d" defer></script>
+<script src="{{ asset('pages/aluno_curso_conteudo/script.js') }}?v=20261128b" defer></script>
 @endpush
