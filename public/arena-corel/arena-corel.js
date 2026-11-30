@@ -401,7 +401,7 @@
         await saveProgress();
         renderStepList();
 
-        if (allDone) {
+        if (allDoneInMod) {
             try {
                 if (window.parent && window.parent !== window) {
                     window.parent.postMessage({
