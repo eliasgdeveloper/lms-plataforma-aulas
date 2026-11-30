@@ -1025,7 +1025,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 html = flipFromFile;
             } else {
                 const lower = String(fileUrl || url || '').toLowerCase();
-                if (lower.endsWith('.svg') || lower.endsWith('.png') || lower.endsWith('.jpg') || lower.endsWith('.jpeg') || lower.endsWith('.webp')) {
+                if (lower.endsWith('.mp3') || lower.endsWith('.wav') || lower.endsWith('.ogg')) {
+                    const audioSrc = escapeHtml(fileUrl || url);
+                    html = ''
+                        + '<div class="tip-card audio-lesson-card">'
+                        +   '<p class="tip-card__eyebrow">🎧 Áudio Aula · Resumo em Podcast</p>'
+                        +   '<h3 style="margin:0 0 8px 0;">' + escapeHtml(data.title || 'Áudio Aula') + '</h3>'
+                        +   (data.description ? '<p style="margin:0 0 14px 0;color:#475569;font-size:14px;">' + escapeHtml(data.description) + '</p>' : '')
+                        +   '<audio controls preload="metadata" style="width:100%;margin-bottom:12px;" src="' + audioSrc + '"></audio>'
+                        +   '<div class="content-actions"><a class="btn" href="' + audioSrc + '" download>Baixar áudio (MP3)</a></div>'
+                        + '</div>';
+                } else if (lower.endsWith('.svg') || lower.endsWith('.png') || lower.endsWith('.jpg') || lower.endsWith('.jpeg') || lower.endsWith('.webp')) {
                     html = '<div class="content-placeholder"><img src="' + escapeHtml(fileUrl || url) + '" alt="Material visual" style="max-width:100%;border-radius:12px"></div>';
                 } else if (isArenaUrl(url) || (url && (url.startsWith('/') || url.startsWith('http')))) {
                     if (isArenaUrl(url)) {
@@ -1313,8 +1323,16 @@ document.addEventListener('DOMContentLoaded', function () {
         const currentProgress = getProgressValue(button);
         const type = (data.type || '').toLowerCase();
 
+        const isCorelCourse = Number(window.__COURSE_ID__) === 4;
         if (type === 'video') {
-            attachVideoProgress(button);
+            if (isCorelCourse) {
+                if (currentProgress < 100) {
+                    setProgressValue(button, 100);
+                    sendProgressIfNeeded(data.id, 100);
+                }
+            } else {
+                attachVideoProgress(button);
+            }
         } else if (type === 'quiz' || type === 'prova' || type === 'desafio') {
             // Quiz/prova/desafio só consolidam ao enviar.
         } else if (type === 'link' && isArenaUrl(data.url || '')) {
@@ -1339,19 +1357,68 @@ document.addEventListener('DOMContentLoaded', function () {
         selectItem(items[0]);
     }
 
+    function markArenaModuleCompleted(moduloNum) {
+        const modInt = Number(moduloNum);
+        let updatedAny = false;
+        const modRegex = Number.isFinite(modInt) && modInt > 0
+            ? new RegExp('[?&]modulo=0*' + modInt + '(&|$)')
+            : null;
+        const padMod = Number.isFinite(modInt) && modInt > 0
+            ? 'arena ' + String(modInt).padStart(2, '0')
+            : '';
+
+        items.forEach(function (btn) {
+            const d = readItemData(btn);
+            if (!isArenaUrl(d.url || '')) {
+                return;
+            }
+            const urlMatch = modRegex && modRegex.test(String(d.url || ''));
+            const titleMatch = padMod && String(d.title || '').toLowerCase().indexOf(padMod) === 0;
+            if (urlMatch || titleMatch) {
+                const cid = btn.getAttribute('data-content-id');
+                if (cid && getProgressValue(btn) < 100) {
+                    setProgressValue(btn, 100);
+                    recalcModuleProgress(btn.getAttribute('data-module-id'));
+                    updateProgress(cid, 100, { force: true, notice: false });
+                    updatedAny = true;
+                }
+            }
+        });
+
+        if (!updatedAny && activeButton && preview && preview.classList.contains('content-preview--arena')) {
+            const cid = activeButton.getAttribute('data-content-id');
+            if (cid && getProgressValue(activeButton) < 100) {
+                setProgressValue(activeButton, 100);
+                recalcModuleProgress(activeButton.getAttribute('data-module-id'));
+                updateProgress(cid, 100, { force: true, notice: false });
+                updatedAny = true;
+            }
+        }
+
+        if (updatedAny) {
+            recalcOverall();
+        }
+        return updatedAny;
+    }
+
     window.addEventListener('message', function (event) {
-        if (event.origin !== window.location.origin || !event.data || event.data.type !== 'arena-corel-complete') {
+        if (event.origin !== window.location.origin || !event.data) {
             return;
         }
-        if (!activeButton || !preview || !preview.classList.contains('content-preview--arena')) {
-            return;
-        }
-        const cid = activeButton.getAttribute('data-content-id');
-        if (cid && getProgressValue(activeButton) < 100) {
-            setProgressValue(activeButton, 100);
-            recalcModuleProgress(activeButton.getAttribute('data-module-id'));
-            updateProgress(cid, 100, { force: true, notice: false });
-            showSaveNotice('Arena concluída! +10 XP registrados no curso.', 'success');
+        if (event.data.type === 'arena-corel-complete') {
+            const changed = markArenaModuleCompleted(event.data.modulo);
+            if (Array.isArray(event.data.completed_modules)) {
+                event.data.completed_modules.forEach(function (m) {
+                    markArenaModuleCompleted(m);
+                });
+            }
+            if (changed) {
+                showSaveNotice('Arena concluída! +10 XP registrados no curso.', 'success');
+            }
+        } else if (event.data.type === 'arena-corel-sync' && Array.isArray(event.data.completed_modules)) {
+            event.data.completed_modules.forEach(function (m) {
+                markArenaModuleCompleted(m);
+            });
         }
     });
 

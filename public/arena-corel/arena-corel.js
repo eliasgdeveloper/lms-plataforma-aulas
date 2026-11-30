@@ -401,6 +401,17 @@
         await saveProgress();
         renderStepList();
 
+        if (allDone) {
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({
+                        type: 'arena-corel-complete',
+                        modulo: moduloId,
+                        completed_modules: progress.completed_modules || []
+                    }, window.location.origin);
+                }
+            } catch (e) {}
+        }
         if (justCompletedModule) {
             playTone('win');
             launchConfetti();
@@ -410,11 +421,6 @@
             els.modalTitle.textContent = `Estrela do Módulo ${moduloId} Desbloqueada!`;
             els.modalText.textContent = `Parabéns, ${D.firstName}! Você conquistou a carinha "${m.badge_name}", +50 XP bônus na Arena e +10 XP no LMS!`;
             els.overlay.classList.add('open');
-            try {
-                if (window.parent && window.parent !== window) {
-                    window.parent.postMessage({ type: 'arena-corel-complete', modulo: moduloId }, window.location.origin);
-                }
-            } catch (e) {}
         } else {
             playTone('ok');
             els.feedback.className = 'feedback ok';
@@ -460,4 +466,12 @@
     });
 
     renderCurrentStep();
+    try {
+        if (window.parent && window.parent !== window && Array.isArray(progress.completed_modules) && progress.completed_modules.length > 0) {
+            window.parent.postMessage({
+                type: 'arena-corel-sync',
+                completed_modules: progress.completed_modules
+            }, window.location.origin);
+        }
+    } catch (e) {}
 })();

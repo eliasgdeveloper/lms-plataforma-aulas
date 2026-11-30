@@ -142,7 +142,8 @@
     }
 @endphp
 <script>
+    window.__COURSE_ID__ = {{ (int) $curso->id }};
     window.__COURSE_CONTENTS__ = @json($courseContentsPayload);
 </script>
-<script src="{{ asset('pages/aluno_curso_conteudo/script.js') }}?v=20261128b" defer></script>
+<script src="{{ asset('pages/aluno_curso_conteudo/script.js') }}?v=20261130a" defer></script>
 @endpush

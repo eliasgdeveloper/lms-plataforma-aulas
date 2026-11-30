@@ -124,6 +124,6 @@ $payload = [
     <script>
         window.COREL_ARENA_DATA = <?php echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
     </script>
-    <script src="/arena-corel/arena-corel.js?v=20261128c"></script>
+    <script src="/arena-corel/arena-corel.js?v=20261130a"></script>
 </body>
 </html>

@@ -205,6 +205,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('F4', 'Enquadra todos os objetos da página na janela de visualização.', 'Atalho'),
             flip('Barra de Propriedades', 'Barra dinâmica que exibe opções específicas da ferramenta ou objeto selecionado.', 'Interface'),
             flip('CorelDRAW Graphics Suite', 'Conjunto completo que inclui CorelDRAW (vetor), PHOTO-PAINT (bitmap) e Font Manager.', 'Conceito'),
+            flip('Ctrl + S', 'Salva o projeto atual em .CDR. Use versões incrementais para projetos grandes.', 'Atalho'),
+            flip('Ctrl + O', 'Abre um arquivo .CDR ou compatível existente no computador.', 'Atalho'),
+            flip('F2', 'Ativa a ferramenta Zoom com um clique; botão direito reduz o zoom.', 'Atalho'),
+            flip('Barra de Status', 'Exibe coordenadas do cursor, dicas da ferramenta ativa e cor do objeto.', 'Interface'),
+            flip('Boas-vindas (Welcome)', 'Tela inicial com documentos recentes, modelos e criação rápida.', 'Interface'),
         ],
         'quiz' => quizPack('Quiz 01 · Introdução ao CorelDRAW, .CDR e Primeiros Passos', [
             q_mcq('Qual é a extensão nativa dos projetos editáveis do CorelDRAW?', ['PSD', 'CDR', 'AI', 'DOCX'], 1),
@@ -239,6 +244,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Botão \'+\' da Barra', 'Permite exibir ou ocultar ferramentas específicas na Caixa de Ferramentas.', 'Interface'),
             flip('F8 na Abertura', 'Segurar F8 ao iniciar o CorelDRAW restaura o Workspace padrão de fábrica.', 'Atalho'),
             flip('Paleta de Cores', 'Faixa lateral direita: clique esquerdo aplica preenchimento; clique direito aplica contorno.', 'Interface'),
+            flip('Ctrl + J', 'Abre diretamente a janela de Opções do CorelDRAW e Workspace.', 'Atalho'),
+            flip('Barra Padrão', 'Contém ícones rápidos de Novo, Abrir, Salvar, Imprimir, Desfazer e Zoom.', 'Interface'),
+            flip('Paleta de Documentos', 'Faixa inferior que armazena todas as cores já utilizadas no arquivo atual.', 'Interface'),
+            flip('Desfazer (Ctrl + Z)', 'Reverte a última ação; o CorelDRAW permite dezenas de níveis de histórico.', 'Atalho'),
+            flip('Refazer (Ctrl + Shift + Z)', 'Reaplica uma ação que foi desfeita com Ctrl + Z.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 02 · Interface, Workspace, Tema Escuro e Barra de Ferramentas', [
             q_mcq('Onde ficam acoplados os painéis de Objetos, Propriedades e Efeitos no CorelDRAW?', ['Na Barra de Status', 'Nas Janelas de Encaixe (Dockers)', 'Na Paleta de Documentos', 'No Menu Ajuda'], 1),
@@ -274,6 +284,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('300 DPI', 'Resolução padrão recomendada para impressão gráfica nítida em cartões, flyers e revistas.', 'Pré-Impressão'),
             flip('72 DPI / PPI', 'Resolução típica para exibição em telas, web e redes sociais.', 'Digital'),
             flip('PNG vs JPG', 'PNG suporta fundo transparente sem perda; JPG comprime fotos sem transparência.', 'Formatos'),
+            flip('72 / 96 PPI', 'Resolução típica para telas, redes sociais e interfaces digitais.', 'Digital'),
+            flip('Escala Infinita', 'Propriedade matemática do vetor: amplia para outdoor sem pixelar.', 'Conceito'),
+            flip('Pixelação', 'Distorção em blocos visível ao ampliar imagens bitmap além do tamanho original.', 'Bitmap'),
+            flip('Exportar Web', 'PNG (fundo transparente) ou JPG (fotos) para entrega digital.', 'Formato'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 03 · Vetor vs. Bitmap, DPI, Resolução e Formatos de Arquivo', [
             q_mcq('Qual formato é vetorial e escala para um outdoor de 9 metros sem pixelizar?', ['JPG 72 DPI', 'Vetor (.CDR / .SVG / PDF vetorial)', 'PNG 500x500px', 'BMP'], 1),
@@ -309,6 +324,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Milímetros vs Pixels', 'Use milímetros/centímetros para impressão gráfica e pixels para telas e redes sociais.', 'Unidades'),
             flip('Múltiplas Páginas', 'Permite criar frente/verso ou catálogos inteiros dentro de um mesmo arquivo .CDR.', 'Documento'),
             flip('Ocultar Borda da Página', 'Opção em Exibir > Página para trabalhar em área livre sem sombra ou borda.', 'Workspace'),
+            flip('Réguas (Ctrl + Shift + R)', 'Exibem medidas em mm, cm ou px nas bordas da área de trabalho.', 'Interface'),
+            flip('Alinhar às Guias (Alt + Z)', 'Ativa/desativa o encaixe magnético de objetos nas linhas-guia.', 'Atalho'),
+            flip('Sangria (Bleed)', 'Margem extra de 3 mm a 5 mm além do corte para evitar filetes brancos.', 'Pré-Impressão'),
+            flip('Orientação da Página', 'Alterna entre Retrato (vertical) e Paisagem (horizontal) na Barra de Propriedades.', 'Layout'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 04 · Configuração de Página, Réguas, Linhas-Guia e Workspace', [
             q_mcq('Qual unidade de medida é padrão para peças gráficas impressas (cartões, flyers, A4)?', ['Pixels', 'Milímetros ou Centímetros', 'Pontos de tela', 'Bytes'], 1),
@@ -357,6 +377,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Pivô de Rotação', 'Centro (círculo) que pode ser arrastado para girar o objeto ao redor de outro ponto.', 'Transformação'),
             flip('Painel Transformar (Alt+F7)', 'Aplica posição, rotação, escala e cópias exatas com precisão numérica.', 'Precisão'),
             flip('Espelhar Horizontal/Vertical', 'Inverte o objeto na Barra de Propriedades mantendo simetria.', 'Transformação'),
+            flip('Espaço (Seleção)', 'Alterna rapidamente entre a ferramenta atual e a ferramenta Seleção.', 'Atalho'),
+            flip('Shift + Clique', 'Seleciona múltiplos objetos ou redimensiona proporcionalmente a partir do centro.', 'Atalho'),
+            flip('Duplo Clique na Seleção', 'Alterna as alças do objeto de redimensionamento para rotação e inclinação.', 'Ferramenta'),
+            flip('Tecla \'+\' (NumPad)', 'Cria uma cópia exata do objeto selecionado exatamente na mesma posição.', 'Atalho'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 05 · Caixa de Ferramentas, Atalhos, Seleção e Transformações', [
             q_mcq('Qual atalho duplica objetos e repete transformações consecutivas no CorelDRAW?', ['Ctrl + Z', 'Ctrl + D', 'Ctrl + B', 'Alt + F4'], 1),
@@ -391,6 +416,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Cadeado de Cantos', 'Na Barra de Propriedades, permite arredondar os 4 cantos juntos ou individualmente.', 'Formas'),
             flip('Filete / Chanfro / Vieira', 'Docker para arredondar ou chanfrar cantos de qualquer objeto já convertido em curvas.', 'Edição'),
             flip('Y (Polígono)', 'Ativa a ferramenta Polígono para criar triângulos, hexágonos e estrelas.', 'Atalho'),
+            flip('F6 (Retângulo)', 'Ativa a ferramenta Retângulo; segure Ctrl para desenhar quadrado perfeito.', 'Ferramenta'),
+            flip('F7 (Elipse)', 'Ativa a ferramenta Elipse; segure Ctrl para desenhar círculo perfeito.', 'Ferramenta'),
+            flip('Pixel Art com Grade', 'Usa a Grade de Documentos + preenchimento inteligente para arte em blocos.', 'Técnica'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 06 · Formas Geométricas, Cantos Arredondados e Pixel Art', [
             q_mcq('Qual tecla ativa a ferramenta Elipse no CorelDRAW?', ['F5', 'F6', 'F7', 'F8'], 2),
@@ -425,6 +455,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('L, R, T, B', 'Alinham respectivamente à Esquerda (Left), Direita (Right), Topo (Top) e Base (Bottom).', 'Atalho'),
             flip('Ctrl + G / Ctrl + U', 'Agrupa (Ctrl+G) ou desagrupa (Ctrl+U) múltiplos objetos selecionados.', 'Atalho'),
             flip('Ctrl + K (Separar)', 'Quebra à parte objetos combinados ou texto artístico em linhas/letras.', 'Atalho'),
+            flip('Tecla C / E', 'C centraliza horizontalmente; E centraliza verticalmente os objetos selecionados.', 'Atalho'),
+            flip('Shift + PageUp / PageDown', 'Envia o objeto selecionado para a frente de tudo ou para trás de tudo.', 'Atalho'),
+            flip('Painel Objetos (Dockers)', 'Permite renomear, ocultar (olho), bloquear e reordenar camadas.', 'Interface'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 07 · Alinhamento, Distribuição e Painel de Objetos (Camadas)', [
             q_mcq('Qual tecla centraliza um objeto selecionado no meio exato da página?', ['A', 'C', 'P', 'M'], 2),
@@ -459,6 +494,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Somente Selecionados', 'Caixa essencial na janela Exportar para não exportar elementos fora da área desejada.', 'Exportação'),
             flip('Compatibilidade de Versão', 'Ao salvar .CDR, é possível escolher versões anteriores (ex.: X7, 2020) para abrir em outro PC.', 'Salvamento'),
             flip('EPS / AI / PDF', 'Formatos de intercâmbio vetorial entre CorelDRAW, Illustrator e gráficas.', 'Formatos'),
+            flip('Ctrl + I (Importar)', 'Insere imagens, PDFs, EPS ou arquivos AI dentro do documento atual.', 'Atalho'),
+            flip('Ctrl + E (Exportar)', 'Exporta a arte selecionada ou a página inteira para PNG, JPG, SVG ou PDF.', 'Atalho'),
+            flip('Publicar em PDF', 'Gera PDF vetorial com controle de fontes em curvas, sangria e perfil CMYK.', 'Exportação'),
+            flip('Ctrl + Q (Converter em Curvas)', 'Transforma textos e formas em nós editáveis para evitar falta de fontes.', 'Atalho'),
+            flip('Compatibilidade AI/EPS', 'Ao importar vetores externos, verifique agrupamentos e máscaras de corte.', 'Fluxo'),
         ],
         'quiz' => quizPack('Quiz 08 · Importação (AI/EPS/PDF) e Exportação Básica (CDR, JPG, PNG, PDF)', [
             q_mcq('Qual atalho abre a janela de Importação de arquivos no CorelDRAW?', ['Ctrl + O', 'Ctrl + I', 'Ctrl + E', 'Ctrl + S'], 1),
@@ -505,6 +545,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Mídia Artística (I)', 'Aplica pincéis, aspersores e traços caligráficos vetoriais sobre curvas.', 'Ilustração'),
             flip('Fechar Curva', 'Clicar exatamente no nó inicial fecha o caminho permitindo aplicar preenchimento.', 'Técnica'),
             flip('Menos Nós = Mais Fluidez', 'Princípio fundamental da vetorização limpa: posicione nós apenas nos extremos das curvas.', 'Regra de Ouro'),
+            flip('F10 (Ferramenta Forma)', 'Seleciona e move nós, ajusta alças de curvatura e converte linha em curva.', 'Ferramenta'),
+            flip('Nó Cúspide', 'Permite mover uma alça de curva independentemente da outra (quinas vivas).', 'Curvas'),
+            flip('Nó Suave / Simétrico', 'Mantém transição contínua e tangente entre dois segmentos curvos.', 'Curvas'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 09 · Curvas, Bézier, Caneta e Mídia Artística', [
             q_mcq('Qual prática garante curvas vetoriais mais suaves e profissionais na Bézier?', ['Colocar o máximo de nós possível', 'Usar o menor número de nós nos extremos das curvas', 'Usar apenas linhas retas', 'Rasterizar o desenho'], 1),
@@ -538,6 +583,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Mapeamento de Tela', 'Configuração do driver da mesa para corresponder exatamente à área do monitor.', 'Configuração'),
             flip('Traço Caligráfico', 'Tipo de pincel na Mídia Artística ideal para arte-final com caneta.', 'Ilustração'),
             flip('Botões da Caneta', 'Podem ser mapeados para Ctrl+Z ou Pan (arrastar tela) acelerando o fluxo.', 'Produtividade'),
+            flip('Pressão da Caneta', 'Controla a espessura variável do traço conforme a força aplicada na mesa.', 'Hardware'),
+            flip('Suavização de Traço', 'Reduz tremores manuais ao desenhar à mão livre com Mídia Artística.', 'Propriedade'),
+            flip('Caligrafia Digital', 'Combina ângulo de pena e pressão para letterings e ilustrações orgânicas.', 'Técnica'),
+            flip('Driver Wacom / Mesa', 'Deve estar atualizado e com Windows Ink configurado para evitar atrasos.', 'Setup'),
+            flip('Atalhos na Caneta', 'Configure os botões da caneta para Desfazer (Ctrl+Z) e Pan (H).', 'Produtividade'),
         ],
         'quiz' => quizPack('Quiz 10 · Mesa Digitalizadora e Pressão de Traço no CorelDRAW', [
             q_mcq('Qual recurso da mesa digitalizadora permite variar a espessura do traço pela força da mão?', ['DPI', 'Sensibilidade à Pressão', 'Sangria', 'PowerClip'], 1),
@@ -571,6 +621,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Intersecção', 'Gera um novo objeto apenas com a região onde os objetos originais se sobrepõem.', 'Booleana'),
             flip('Simplificar', 'Apara automaticamente áreas ocultas atrás de objetos frontais sem destruir a camada da frente.', 'Booleana'),
             flip('Ctrl + L (Combinar)', 'Combina objetos criando vazados onde há sobreposição (essencial para letras como \'O\' e \'A\').', 'Atalho'),
+            flip('Símbolos (Ctrl + F3)', 'Instâncias vinculadas: editar o símbolo mestre atualiza todas as cópias.', 'Recurso'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
+            flip('F4 (Enquadrar)', 'Ajusta o zoom para mostrar todos os objetos da página na tela.', 'Atalho'),
+            flip('Barra de Propriedades', 'Atualiza dinamicamente com os controles exatos da ferramenta ou seleção atual.', 'Interface'),
         ],
         'quiz' => quizPack('Quiz 11 · Modelagem Booleana: Soldar, Aparar, Intersecção e Símbolos', [
             q_mcq('Qual operação booleana une dois objetos em uma única silhueta contínua?', ['Aparar', 'Soldar', 'Intersecção', 'Quebrar'], 1),
@@ -605,6 +660,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Pantone', 'Sistema de cores especiais (tintas prontas padronizadas) para fidelidade absoluta de marca.', 'Padrão'),
             flip('Código HEX (#RRGGBB)', 'Notação hexadecimal usada em web design, CSS e identidades digitais.', 'Digital'),
             flip('Preto Calçado vs 100% K', 'Textos pequenos pretos devem ser 100% K (C:0 M:0 Y:0 K:100) para não borrar na impressão.', 'Pré-Impressão'),
+            flip('CMYK', 'Ciano, Magenta, Amarelo e Preto: modelo subtrativo obrigatório para gráfica.', 'Cor'),
+            flip('RGB', 'Vermelho, Verde e Azul: modelo aditivo para monitores, web e redes sociais.', 'Cor'),
+            flip('Pantone (Spot Color)', 'Sistema de cores especiais pré-misturadas para fidelidade exata de marca.', 'Cor'),
+            flip('Gerenciamento de Cores', 'Evita diferenças drásticas entre o monitor e o material impresso.', 'Pré-Impressão'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 12 · Sistemas de Cores: CMYK, RGB, Pantone e Códigos HEX', [
             q_mcq('Qual sistema de cores deve ser usado para artes destinadas à impressão em gráfica?', ['RGB', 'CMYK', 'HEX', 'HSV'], 1),
@@ -653,6 +713,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Localizar e Substituir Cores', 'Troca uma cor inteira por outra em centenas de objetos de uma só vez.', 'Produtividade'),
             flip('Cores Complementares', 'Cores opostas no círculo cromático que geram alto contraste e destaque.', 'Harmonia'),
             flip('Cores Análogas', 'Cores vizinhas no círculo cromático que transmitem suavidade e unidade visual.', 'Harmonia'),
+            flip('Localizar e Substituir', 'Troca uma cor específica por outra em todo o documento de uma só vez.', 'Produtividade'),
+            flip('Regra 60-30-10', 'Proporção clássica de design: 60% cor dominante, 30% secundária, 10% destaque.', 'Design'),
+            flip('Paletas Personalizadas', 'Crie e salve paletas exclusivas para cada cliente ou identidade visual.', 'Fluxo'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 13 · Paletas, Conta-gotas, Substituição e Harmonia de Cores', [
             q_mcq('Qual ferramenta captura a cor exata de uma referência para aplicar em outro objeto?', ['Lupa', 'Conta-gotas', 'Aparar', 'Envelope'], 1),
@@ -687,6 +752,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Gradiente Linear vs Radial', 'Linear transita em linha reta; Radial irradia do centro para as bordas.', 'Tipos'),
             flip('Efeito Metálico (Ouro/Prata)', 'Criado alternando paradas claras e escuras em um gradiente linear inclinado.', 'Técnica'),
             flip('Copiar Preenchimento', 'Permite copiar o degradê pronto de um objeto para outros rapidamente.', 'Produtividade'),
+            flip('Ferramenta Preenchimento (G)', 'Arraste sobre o objeto para criar e ajustar degradês interativamente na tela.', 'Atalho'),
+            flip('Degradê Linear vs. Radial', 'Linear segue uma direção reta; Radial irradia do centro para as bordas.', 'Gradiente'),
+            flip('Degradê Cônico', 'Cria reflexos circulares perfeitos para simular metais, ouro e cromados.', 'Acabamento'),
+            flip('Pontos de Cor Interativos', 'Clique duas vezes na linha do degradê para inserir novas paradas de cor.', 'Técnica'),
+            flip('Efeito Metálico Realista', 'Alterna tons claros, médios e escuros em sequência para simular brilho.', 'Design'),
         ],
         'quiz' => quizPack('Quiz 14 · Degradês (Gradientes) e Acabamentos Metálicos', [
             q_mcq('Qual tecla ativa o Preenchimento Interativo para ajustar degradês direto no objeto?', ['D', 'G', 'F10', 'T'], 1),
@@ -720,6 +790,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Texto Artístico', 'Ideal para títulos, logotipos e frases curtas com aplicação livre de efeitos.', 'Tipografia'),
             flip('Texto de Parágrafo', 'Ideal para blocos longos, colunas, livros e diagramação com fluxo entre caixas.', 'Tipografia'),
             flip('WhatTheFont', 'Ferramenta online para descobrir o nome da fonte usada em uma imagem ou logotipo.', 'Pesquisa'),
+            flip('Serifa vs. Sans-Serif', 'Serifadas transmitem tradição/editorial; sem serifa passam modernidade e clareza.', 'Design'),
+            flip('Hierarquia Tipográfica', 'Contraste de peso, tamanho e espaçamento para guiar a leitura do usuário.', 'Design'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
+            flip('F4 (Enquadrar)', 'Ajusta o zoom para mostrar todos os objetos da página na tela.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 15 · Tipografia: Texto Artístico, Parágrafo e Identificação de Fontes', [
             q_mcq('Como criar uma caixa de Texto de Parágrafo com a ferramenta Texto (F8)?', ['Apenas um clique simples', 'Clicando e arrastando para formar uma caixa', 'Pressionando Ctrl+Q', 'Usando PowerClip'], 1),
@@ -754,6 +829,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Ctrl + K após Caminho', 'Separa o texto da curva-base mantendo o formato curvado.', 'Atalho'),
             flip('Redesenho de Letras', 'Vetorização manual com Bézier e Forma quando a fonte original não existe ou é customizada.', 'Vetorização'),
             flip('Ajustar Objetos ao Caminho', 'Docker para distribuir ícones ou ornamentos ao longo de uma curva.', 'Efeitos'),
+            flip('Separar Texto (Ctrl + K)', 'Desvincula o texto da curva guia para edição independente.', 'Atalho'),
+            flip('Kerning e Tracking', 'Ajuste fino de espaçamento entre pares de letras (F10 no texto).', 'Tipografia'),
+            flip('Redesenho de Fonte', 'Técnica de vetorizar letras personalizadas com Bézier e Forma (F10).', 'Lettering'),
+            flip('Converter Texto em Curvas', 'Garante que o arquivo abra igual em qualquer gráfica sem instalar a fonte.', 'Pré-Impressão'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 16 · Texto ao Caminho, Redesenho de Fontes e Lettering', [
             q_mcq('Qual menu usamos para curvar um texto ao redor de um círculo no CorelDRAW?', ['Efeitos > Mistura', 'Texto > Ajustar texto ao caminho', 'Bitmaps > Rastrear', 'Arquivo > Importar'], 1),
@@ -800,6 +880,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Extrair Conteúdo', 'Remove a foto de dentro do recipiente PowerClip mantendo ambos intactos.', 'Edição'),
             flip('Efeito Pop-Out 3D', 'Combina PowerClip na base com parte recortada sobreposta acima da borda.', 'Técnica'),
             flip('Centralizar Conteúdo', 'Opção para centralizar automaticamente a imagem colocada no recipiente.', 'Configuração'),
+            flip('Editar PowerClip', 'Segure Ctrl e clique no objeto para editar o conteúdo interno rapidamente.', 'Atalho'),
+            flip('Ajuste Proporcional', 'Centralizar, Preencher Quadro ou Ajustar Proporcionalmente dentro do PowerClip.', 'Propriedade'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
+            flip('F4 (Enquadrar)', 'Ajusta o zoom para mostrar todos os objetos da página na tela.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 17 · PowerClip, Pop-Out 3D e Enquadramento de Fotos', [
             q_mcq('Qual recurso do CorelDRAW coloca uma foto dentro de uma forma vetorial de modo não-destrutivo?', ['Aparar', 'PowerClip', 'PowerTRACE', 'Envelope'], 1),
@@ -835,6 +920,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Contorno Interativo', 'Cria cópias concêntricas internas ou externas (ótimo para bordas de adesivos e letreiros).', 'Efeitos'),
             flip('Sombra Projetada', 'Gera sombra suave realista; pode ser separada do objeto com Ctrl+K.', 'Efeitos'),
             flip('Bloquear Sombra (Block Shadow)', 'Cria sombra sólida vetorial estilo retrô/3D ideal para recorte e estamparia.', 'Efeitos'),
+            flip('Escala com Objeto', 'Opção essencial no F12 para o contorno aumentar/diminuir junto com o desenho.', 'Pré-Impressão'),
+            flip('Sombra (Drop Shadow)', 'Adiciona sombra projetada com controle de opacidade, desfoque e direção.', 'Efeito'),
+            flip('Block Shadow', 'Cria sombra sólida vetorial ideal para serigrafia, recorte e lettering.', 'Efeito'),
+            flip('Transparência Uniforme / Gradiente', 'Mescla objetos suavemente sobre fundos usando modos de mesclagem.', 'Efeito'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 18 · Contornos, Sombras, Block Shadow e Transparência', [
             q_mcq('Qual opção na janela da Caneta de Contorno (F12) evita que a borda distorça ao redimensionar o logo?', ['Atrás do preenchimento', 'Escalar com objeto', 'Overprint', 'Sem preenchimento'], 1),
@@ -869,6 +959,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Bézier + PowerClip', 'Técnica manual mais precisa para recortar produtos de contornos rígidos em alta resolução.', 'Técnica'),
             flip('Ferramenta Cortar (Crop)', 'Remove áreas externas indesejadas de fotos e bitmaps rapidamente.', 'Ferramenta'),
             flip('PNG Transparente', 'Formato ideal para importar imagens já recortadas no remove.bg para o CorelDRAW.', 'Fluxo'),
+            flip('Laboratório de Recorte', 'Recurso nativo do Corel PHOTO-PAINT para recortar cabelos e bordas complexas.', 'Recorte'),
+            flip('Máscara Vetorial (Bézier + PowerClip)', 'Técnica de recorte cirúrgico manual para produtos e embalagens.', 'Técnica'),
+            flip('Sombra de Contato', 'Adicione uma elipse suave abaixo do objeto recortado para integrá-lo ao cenário.', 'Design'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 19 · Remoção de Fundo de Imagens no CorelDRAW + remove.bg', [
             q_mcq('Qual recurso nativo do CorelDRAW oculta rapidamente um fundo de cor sólida em um bitmap?', ['PowerTRACE', 'Máscara de Cor de Bitmap', 'Envelope', 'Impressão Mesclada'], 1),
@@ -904,6 +999,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Distorção', 'Aplica efeitos Empurrar/Puxar, Zíper ou Torcer em formas vetoriais.', 'Efeitos'),
             flip('Extrusão', 'Projeta profundidade 3D vetorial com ponto de fuga, iluminação e chanfro.', '3D'),
             flip('Ctrl + K em Efeitos', 'Separa o grupo de efeito (Mistura, Extrusão, Sombra) para edição individual.', 'Atalho'),
+            flip('Envelope', 'Deforma vetores e textos como se estivessem sobre uma malha elástica.', 'Efeito'),
+            flip('Extrusão Vetorial', 'Simula volume 3D com ponto de fuga, bisel e iluminação sobre formas 2D.', 'Efeito 3D'),
+            flip('Distorção (Empurrar/Zíper/Torcer)', 'Transforma formas simples em selos, explosões e padrões orgânicos.', 'Efeito'),
+            flip('Separar Grupo de Efeito (Ctrl + K)', 'Converte o efeito dinâmico em objetos independentes para edição final.', 'Atalho'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 20 · Efeitos Avançados: Mistura, Distorção, Envelope e Extrusão 3D', [
             q_mcq('Qual ferramenta cria uma sequência gradual de formas e cores intermediárias entre dois objetos?', ['PowerClip', 'Mistura (Blend)', 'Conta-gotas', 'Aparar'], 1),
@@ -952,6 +1052,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Suavização de Cantos', 'Controle no PowerTRACE que evita curvas serrilhadas ou excesso de nós.', 'Ajuste'),
             flip('Remover Fundo no Rastreio', 'Exclui automaticamente o branco do fundo já durante a vetorização.', 'Produtividade'),
             flip('Limitação com Degradês', 'PowerTRACE funciona melhor em cores chapadas; degradês geram muitas faixas de nós.', 'Boas Práticas'),
+            flip('Rastreio por Contorno (Logotipo)', 'Modo ideal do PowerTRACE para marcas, ícones e artes com cores chapadas.', 'Configuração'),
+            flip('Controle de Detalhe e Suavização', 'Equilibra fidelidade da imagem contra excesso de nós vetoriais.', 'Propriedade'),
+            flip('Remover Cor de Fundo', 'Opção dentro do PowerTRACE que já limpa o branco ao redor do vetor.', 'Recurso'),
+            flip('Limpeza Pós-Rastreio', 'Soldar cores iguais e reduzir nós com F10 deixa o vetor leve para corte.', 'Boas Práticas'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 21 · PowerTRACE: Rastreio e Vetorização Automática de Bitmaps', [
             q_mcq('Qual ferramenta automática do CorelDRAW converte um bitmap em curvas vetoriais?', ['PowerClip', 'PowerTRACE (Rastrear Bitmap)', 'Impressão Mesclada', 'Block Shadow'], 1),
@@ -987,6 +1092,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Redução de Nós', 'Na Ferramenta Forma (F10), selecione nós e use \'Reduzir nós\' para limpar o vetor.', 'Limpeza'),
             flip('Simetria no Redesenho', 'Desenhe apenas metade de um logo simétrico, duplique, espelhe e solde!', 'Técnica'),
             flip('Logo Pixelado vs Vetor', 'Vetorização manual garante bordas nítidas e cores exatas para qualquer impressão.', 'Qualidade'),
+            flip('Bloqueio de Referência', 'Clique direito > Bloquear na imagem guia impede que ela saia do lugar.', 'Fluxo'),
+            flip('Transparência na Guia', 'Reduzir a opacidade do esboço facilita enxergar os nós da Bézier por cima.', 'Técnica'),
+            flip('Simetria Espelhada', 'Desenhe metade do logotipo simétrico, duplique, espelhe e solde.', 'Produtividade'),
+            flip('Menos Nós, Curva Melhor', 'Vetores profissionais usam o mínimo de nós possível nos pontos extremos.', 'Regra de Ouro'),
+            flip('Teste em P&B', 'Todo bom logotipo deve funcionar perfeitamente em preto e branco puro.', 'Identidade Visual'),
         ],
         'quiz' => quizPack('Quiz 22 · Vetorização Manual de Logotipos, Esboços e Recorte', [
             q_mcq('O que devemos fazer com a imagem de referência antes de redesenhar um logo por cima?', ['Aplicar Extrusão', 'Bloquear o objeto', 'Exportar em JPG', 'Converter em texto'], 1),
@@ -1021,6 +1131,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Ordenação de Camadas', 'Organizar cada parte do desenho (fundo, corpo, detalhes) evita confusão na pintura.', 'Organização'),
             flip('Gradientes na Pintura', 'Substituir cores chapadas por degradês suaves cria profundidade profissional.', 'Pintura'),
             flip('Agrupamento por Partes', 'Agrupar (Ctrl+G) olhos, cabeça e corpo facilita ajustes finais de proporção.', 'Produtividade'),
+            flip('Planejamento por Camadas', 'Separe rascunho, linhas principais, preenchimentos e sombras em camadas.', 'Organização'),
+            flip('Ordem de Empilhamento', 'Use Ctrl+PageUp/PageDown para posicionar sobreposições com precisão.', 'Atalho'),
+            flip('Luz e Sombra Vetorial', 'Crie formas secundárias mais claras e escuras com PowerClip para volume.', 'Ilustração'),
+            flip('Paleta Restrita', 'Definir 4 a 6 cores base antes de colorir mantém harmonia na ilustração.', 'Design'),
+            flip('Revisão em Aramado (Wireframe)', 'Modo Exibir > Aramado revela linhas soltas ou nós duplicados ocultos.', 'Diagnóstico'),
         ],
         'quiz' => quizPack('Quiz 23 · Projeto Prático: Desenho Vetorial do Zero (4 Partes)', [
             q_mcq('Qual é a melhor ordem de trabalho em uma ilustração vetorial completa?', ['Pintar antes de desenhar', 'Blocagem -> Traçado -> Pintura -> Luz/Sombra', 'Exportar antes de vetorizar', 'Usar apenas 1 camada'], 1),
@@ -1053,6 +1168,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Contorno Externo Limpo', 'Duplicar a silhueta e soldar cria uma borda externa perfeita estilo adesivo.', 'Técnica'),
             flip('Conta-gotas na Referência', 'Captura as cores exatas da imagem original do personagem.', 'Cores'),
             flip('Revisão no Aramado', 'Sempre cheque o projeto em Exibir > Aramado para garantir formas fechadas.', 'Qualidade'),
+            flip('Formas Base (Blocagem)', 'Construa cabeça, orelhas e corpo do Ursinho com elipses antes de refinar.', 'Método'),
+            flip('Aparar e Soldar no Personagem', 'Una partes do contorno e recorte encaixes limpos sem linhas sobrepostas.', 'Booleana'),
+            flip('Expressão Facial', 'Pequenos brilhos brancos nos olhos e alinhamento simétrico dão vida ao mascote.', 'Ilustração'),
+            flip('Contorno Variável', 'Ajuste espessuras diferentes para silhueta externa e detalhes internos.', 'Acabamento'),
+            flip('Fechamento do Mascote', 'Agrupe (Ctrl+G) e teste em fundos claros e escuros antes de entregar.', 'Entrega'),
         ],
         'quiz' => quizPack('Quiz 24 · Projeto Prático Completo: Vetorizando o Ursinho + Ilustração', [
             q_mcq('Qual detalhe simples dá vida e brilho imediato aos olhos de um personagem vetorial?', ['Deixar sem preenchimento', 'Pequenos círculos brancos de reflexo', 'Aplicar PowerTRACE', 'Usar CMYK 400%'], 1),
@@ -1102,6 +1222,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Laboratório de Ajuste', 'Ferramenta rápida para corrigir brilho, contraste, saturação e temperatura de cor.', 'Tratamento'),
             flip('Substituir Cor', 'Permite trocar a cor de roupas, produtos ou fundos mantendo sombras e texturas.', 'Edição'),
             flip('.CPT', 'Formato nativo editável do Corel PHOTO-PAINT que preserva camadas e máscaras.', 'Formato'),
+            flip('Curvas e Níveis', 'Ajustes tonais essenciais para corrigir contraste, sombras e altas-luzes.', 'Tratamento'),
+            flip('Ferramenta Clone', 'Remove imperfeições e objetos indesejados copiando texturas vizinhas.', 'Retoque'),
+            flip('Integração Sem Perda', 'Ao salvar no PHOTO-PAINT, a imagem atualiza automaticamente no .CDR.', 'Fluxo'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
+            flip('Ctrl + S (Salvar)', 'Salve seu projeto em .CDR frequentemente para preservar camadas e histórico.', 'Atalho'),
         ],
         'quiz' => quizPack('Quiz 25 · Corel PHOTO-PAINT e Tratamento de Fotos na Suíte Corel', [
             q_mcq('Qual aplicativo da suíte Corel é especializado em edição e tratamento de fotos?', ['Corel Font Manager', 'Corel PHOTO-PAINT', 'Corel CAPTURE', 'Corel CONNECT'], 1),
@@ -1139,6 +1264,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('CorelDRAW Web', 'Versão executada diretamente no navegador para criações e edições rápidas na nuvem.', 'Nuvem'),
             flip('CorelDRAW Go', 'Ferramenta simplificada e intuitiva da Corel para designs rápidos.', 'Ecossistema'),
             flip('Imagem para Vetor com IA', 'Aprimora esboços desenhados à mão antes de convertê-los em curvas limpas.', 'Fluxo'),
+            flip('CorelDRAW Web / Go', 'Versão em nuvem no navegador para revisões rápidas e edições em qualquer lugar.', 'Plataforma'),
+            flip('Upscaling com IA', 'Ampliação inteligente de bitmaps com redução de ruído e nitidez de bordas.', 'IA'),
+            flip('Rastreio Assistido por IA', 'Melhora a separação de bordas e redução de artefatos JPEG antes do vetor.', 'IA'),
+            flip('Estilos Artísticos', 'Filtros neurais para transformar fotos em esboços, aquarela ou ilustração.', 'IA'),
+            flip('Fluxo Híbrido Nuvem', 'Compartilhe links de revisão com clientes diretamente da suíte Corel.', 'Colaboração'),
         ],
         'quiz' => quizPack('Quiz 26 · Inteligência Artificial no CorelDRAW 2026 e CorelDRAW Web/Go', [
             q_mcq('O que devemos sempre fazer após gerar um ícone ou logo com IA no CorelDRAW?', ['Exportar sem olhar', 'Revisar e limpar os nós vetoriais', 'Converter em GIF', 'Aumentar para 1000 DPI'], 1),
@@ -1175,6 +1305,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Grid Geométrico', 'Malha construtiva de círculos e retângulos que traz proporção e equilíbrio ao símbolo.', 'Construção'),
             flip('Manual de Identidade Visual', 'Documento que define regras de uso da marca: versões, área de respiro, cores e tipografia.', 'Entrega'),
             flip('Teste em 1 Cor', 'Validar se o logo continua legível em preto sólido sem degradês ou sombras.', 'Regra de Ouro'),
+            flip('Área de Proteção (Respiro)', 'Espaço mínimo livre ao redor da marca baseado em um módulo do próprio logo.', 'Manual da Marca'),
+            flip('Redução Mínima', 'Tamanho menor em mm/px em que o logotipo ainda permanece legível.', 'Identidade'),
+            flip('Versões da Marca', 'Principal, horizontal, vertical, monocromática e negativa.', 'Manual da Marca'),
+            flip('Briefing e Conceito', 'Todo logotipo nasce de pesquisa de público, valores e diferenciação.', 'Design'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 27 · Fundamentos de Logotipos, Grid Geométrico e Identidade Visual', [
             q_mcq('Qual documento reúne as regras de aplicação, cores, tipografia e área de proteção de uma marca?', ['Cartão de Visitas', 'Manual de Identidade Visual', 'Flyer', 'PowerTRACE'], 1),
@@ -1213,6 +1348,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Tipografia da Marca', 'Escolha de fontes principais e de apoio que reflitam a personalidade do negócio.', 'Design'),
             flip('Pacote de Entrega', 'CDR em curvas + PDF vetorial + SVG + PNG transparente em alta resolução.', 'Profissionalismo'),
             flip('Redução Mínima', 'Tamanho mínimo em mm/px em que o logotipo ainda permanece legível.', 'Regras'),
+            flip('Monograma e Símbolo', 'Combinação de iniciais tipográficas com ícone memorável e simples.', 'Logotipo'),
+            flip('Espaço Negativo', 'Uso inteligente do fundo vazio para formar uma segunda leitura visual.', 'Criatividade'),
+            flip('Alinhamento Óptico', 'Ajuste visual fino além da matemática para formas triangulares ou curvas.', 'Design'),
+            flip('Apresentação em Mockup', 'Aplique o logo em fachadas, cartões e embalagens para encantar o cliente.', 'Portfólio'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 28 · Criação de Logotipos na Prática (Projetos Guiados)', [
             q_mcq('Quais versões essenciais um logotipo profissional deve possuir na entrega final?', ['Apenas 1 JPG colorido', 'Horizontal, vertical/reduzida e monocromática', 'Somente arquivo .DOC', 'Apenas versão 3D'], 1),
@@ -1265,6 +1405,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('1280 x 720 px', 'Dimensão padrão 16:9 para Thumbnails do YouTube.', 'YouTube'),
             flip('Sublimação de Caneca', 'Gabarito padrão ~21x9,5 cm, sempre impresso ESPELHADO para transferência térmica.', 'Estamparia'),
             flip('Padrão de Estampa (Raport)', 'Preenchimento de padrão vetorial ou bitmap que se repete sem emendas visíveis.', 'Estamparia'),
+            flip('1080 x 1080 / 1080 x 1350', 'Dimensões padrão de feed quadrado e retrato (4:5) para Instagram.', 'Redes Sociais'),
+            flip('1280 x 720 (Thumbnail)', 'Proporção 16:9 com tipografia gigante e alto contraste para YouTube.', 'Redes Sociais'),
+            flip('Zona Segura de Stories', 'Evite textos nos 250 px superiores e inferiores (1080 x 1920).', 'Layout'),
+            flip('Sublimação (Canecas/Camisetas)', 'Exige modo de cor adequado, espelhamento no papel transfer e alta nitidez.', 'Estamparia'),
+            flip('Separação de Cores (Silk)', 'Serigrafia usa chapados sólidos ou retículas sem degradês complexos.', 'Estamparia'),
         ],
         'quiz' => quizPack('Quiz 29 · Redes Sociais, Thumbnails, Estampas, Camisetas e Canecas', [
             q_mcq('Qual a dimensão vertical padrão (9:16) em pixels para Stories e Reels do Instagram?', ['800 x 600', '1080 x 1920', '1280 x 720', '500 x 500'], 1),
@@ -1304,6 +1449,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Dimensão Paralela', 'Ferramenta de cotagem técnica que exibe medidas reais em plantas e embalagens.', 'Técnico'),
             flip('Plotter de Recorte', 'Exige vetor fechado limpo, sem preenchimentos sobrepostos ou nós duplicados.', 'Produção'),
             flip('Cartão Duplo', 'Layout de 4 faces com vinco central exigindo atenção à leitura após dobrado.', 'Gráfica'),
+            flip('Cartão de Visita (90 x 50 mm)', 'Formato padrão brasileiro com sangria de 3 mm (96 x 56 mm total).', 'Gráfica'),
+            flip('Margem de Segurança (5 mm)', 'Mantenha textos e logos longe da linha de corte para não serem refilados.', 'Pré-Impressão'),
+            flip('Ferramenta Dimensão Paralela', 'Insere cotas técnicas reais em projetos de móveis, fachadas e embalagens.', 'Técnico'),
+            flip('Verniz Localizado', 'Máscara em 100% Preto (K) em página separada indicando área de brilho.', 'Acabamento'),
+            flip('Faca Especial (Corte)', 'Linha em cor Spot dedicada com espessura mínima indicando dobra ou corte.', 'Acabamento'),
         ],
         'quiz' => quizPack('Quiz 30 · Produção Gráfica: Cartões de Visita, Cotas Técnicas e Impressos', [
             q_mcq('Qual é a medida padrão (sem sangria) de um cartão de visitas tradicional no Brasil?', ['50 x 30 mm', '90 x 50 mm', '210 x 297 mm', '100 x 150 mm'], 1),
@@ -1356,6 +1506,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Mesclar para Novo Documento', 'Cria um .CDR multipágina com todos os registros prontos para conferência ou PDF.', 'Fluxo'),
             flip('Imposição em Folha Única', 'Combinar Impressão Mesclada com layout de impressão para caber várias etiquetas numa A4.', 'Produtividade'),
             flip('Diagramação Multipágina', 'Uso de páginas mestras, numeração automática e colunas para livros e jornais.', 'Editorial'),
+            flip('Impressão Mesclada (Data Merge)', 'Conecta planilhas CSV/TXT ao CorelDRAW para gerar centenas de crachás/convites.', 'Automação'),
+            flip('Campos Dinâmicos', 'Marcadores como <Nome> e <Codigo> substituídos automaticamente por linha.', 'Automação'),
+            flip('Numeração Sequencial', 'Gera rifas, ingressos e etiquetas numeradas sem digitação manual.', 'Produtividade'),
+            flip('Páginas Mestras', 'Elementos fixos (cabeçalho, rodapé, numeração) replicados em catálogos.', 'Editorial'),
+            flip('Estilos de Objeto e Texto', 'Atualize títulos ou caixas em todo o livro alterando um único estilo.', 'Editorial'),
         ],
         'quiz' => quizPack('Quiz 31 · Dados Variáveis (Impressão Mesclada), Automação e Projetos Editoriais', [
             q_mcq('Qual recurso do CorelDRAW preenche nomes de certificados ou números de rifas automaticamente?', ['PowerTRACE', 'Impressão Mesclada (Print Merge)', 'Mídia Artística', 'Envelope'], 1),
@@ -1409,6 +1564,11 @@ Créditos das vídeo-aulas de apoio em PT-BR: canal Coisas de Designer (David Ne
             flip('Ink Limit 240%–300%', 'Limite máximo de soma das tintas CMYK para não manchar nem atrasar secagem no papel.', 'Gráfica'),
             flip('Verniz Localizado', 'Máscara separada em 100% K (Preto puro) indicando exatamente onde aplicar brilho UV.', 'Acabamento'),
             flip('Portfólio Profissional', 'Seleção comentada dos melhores projetos (Behance/Instagram/site) para conquistar clientes.', 'Carreira'),
+            flip('Checklist de Pré-Impressão', 'Fontes em curvas, imagens CMYK 300 DPI, sangria 3 mm e sem efeitos RGB.', 'Pré-Impressão'),
+            flip('Sobreimpressão (Overprint)', 'Evite texto branco em overprint (ele desaparece na impressão!).', 'Diagnóstico'),
+            flip('Portfólio Estratégico', 'Mostre processo, antes/depois, aplicação em mockups e resultado.', 'Carreira'),
+            flip('Precificação de Design', 'Calcule horas, complexidade, direitos de uso e valor percebido pelo cliente.', 'Mercado'),
+            flip('Vetor vs. Bitmap', 'Vetor usa curvas matemáticas (nítido em qualquer tamanho); Bitmap usa grade de pixels.', 'Conceito'),
         ],
         'quiz' => quizPack('Quiz 32 · Fechamento de Arquivo, Pré-Impressão, Portfólio e Mercado', [
             q_mcq('Qual padrão de PDF é o mais exigido por gráficas para garantir cores CMYK e pré-impressão segura?', ['PDF Web', 'PDF/X-1a', 'PNG-24', 'DOCX'], 1),
@@ -1459,6 +1619,16 @@ foreach ($modulesData as $m) {
     $tPdf = 'Guia · ' . preg_replace('/^\d+\s*·\s*\[[^\]]+\]\s*/', '', $m['titulo']);
     $keptTitles[] = $tPdf;
     upsertConteudo($aulaId, $tPdf, 'pdf', null, $pdfPath, 'Apostila em PDF em Português do Brasil alinhada ao módulo.', $ord++, 1);
+
+    $writtenPdfPath = sprintf('cursos/coreldraw/aula-escrita-%02d.pdf', $m['ordem']);
+    $tWrittenPdf = 'Aula Escrita Ilustrada · ' . preg_replace('/^\d+\s*·\s*\[[^\]]+\]\s*/', '', $m['titulo']);
+    $keptTitles[] = $tWrittenPdf;
+    upsertConteudo($aulaId, $tWrittenPdf, 'pdf', null, $writtenPdfPath, 'Aula escrita completa e ilustrada com diagramas, passo a passo e glossário do módulo.', $ord++, 1);
+
+    $audioPath = sprintf('cursos/coreldraw/audio-%02d.mp3', $m['ordem']);
+    $tAudio = sprintf('Áudio Aula %02d · Resumo em Podcast (MP3)', $m['ordem']);
+    $keptTitles[] = $tAudio;
+    upsertConteudo($aulaId, $tAudio, 'arquivo', null, $audioPath, 'Áudio-aula estilo podcast/audiobook resumindo os principais conceitos e atalhos deste módulo.', $ord++, 1);
 
     $deck = [
         'kind' => 'flip_deck',
