@@ -1026,7 +1026,8 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 const lower = String(fileUrl || url || '').toLowerCase();
                 if (lower.endsWith('.mp3') || lower.endsWith('.wav') || lower.endsWith('.ogg')) {
-                    const audioSrc = escapeHtml(fileUrl || url);
+                    const rawAudio = fileUrl || url;
+                    const audioSrc = escapeHtml(rawAudio + (rawAudio.includes('?') ? '&' : '?') + 'v=20261130c');
                     html = ''
                         + '<div class="tip-card audio-lesson-card">'
                         +   '<p class="tip-card__eyebrow">🎧 Áudio Aula · Resumo em Podcast</p>'
